@@ -39,6 +39,10 @@ h3{font-size:14px;color:var(--gold);margin:0 0 8px}
 .par a{display:block;text-decoration:none;color:inherit;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .par a:last-child{border-bottom:0}
 .par .pn{color:var(--gold);font-size:12px}
+.alt a{display:block;text-decoration:none;color:inherit;padding:10px 0;border-bottom:1px solid var(--line)}
+.alt a:last-child{border-bottom:0}
+.alt .pn{color:var(--gold);font-size:12px;display:block;margin-bottom:4px}
+.alt .altx{color:var(--matn);font-size:16px;line-height:1.95}
 .nm{font-size:22px;color:var(--teal);margin:0 0 2px}
 .sub{color:var(--dim);font-size:13px;margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -132,6 +136,15 @@ function viewHadith(n){
     if(md){var cnt=PAR[g].length;
       out+='<div class="card"><h3>مدار الحديث</h3><div class="mad"><b>'+esc((NAR[md[0]]||{}).n||md[0])+'</b> — يلتقي عليه '+ar(md[1])+' من '+ar(cnt)+' طرق في هذه المجموعة.</div></div>';}
     out+='<div class="card par"><h3>الطرق الأخرى ('+ar(PAR[g].length)+')</h3>'+PAR[g].map(function(x){var o=H[byN[x]];return '<a href="#/h/'+x+'"><span class="pn">الحديث '+ar(x)+'</span><div>'+esc((o.m||'').slice(0,110))+'…</div></a>'}).join('')+'</div>';
+    if(others.length){
+      var norm=function(o){return (((o.m||'')+' '+(o.x||'')).replace(/\s+/g,' ').trim())};
+      var mine=norm(h);
+      var diff=others.filter(function(x){return norm(H[byN[x]])!==mine});
+      out+='<div class="card alt"><h3>الألفاظ الأخرى</h3>';
+      if(!diff.length){out+='<div class="sub">لا اختلاف في المتن.</div>';}
+      else{out+=diff.map(function(x){var o=H[byN[x]];return '<a href="#/h/'+x+'"><span class="pn">الحديث '+ar(x)+'</span><div class="altx">'+esc(o.m||'')+(o.x?' '+esc(o.x):'')+'</div></a>'}).join('');}
+      out+='</div>';
+    }
   } else out+='<div class="card"><h3>الطرق الأخرى</h3><div class="sub">لا طريق آخر مطابق في هذه المجموعة.</div></div>';
   var pv=H[i-1],nx=H[i+1];
   out+='<div class="pn" style="display:flex;gap:8px;margin-top:8px">'+(pv?'<a class="btn" style="width:auto;flex:1;text-decoration:none" href="#/h/'+pv.n+'">‹ '+ar(pv.n)+'</a>':'<span style="flex:1"></span>')+(nx?'<a class="btn" style="width:auto;flex:1;text-decoration:none" href="#/h/'+nx.n+'">'+ar(nx.n)+' ›</a>':'')+'</div>';
