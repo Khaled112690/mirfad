@@ -727,7 +727,7 @@ function viewNarrList(){
   var tabKeys=Object.keys(tabs).sort();
   var out='<div class="ptitle">الرواة</div>';
   var _hid=0;for(var i=0;i<RIJ.length;i++){if(RIJ[i][23])_hid++}
-  out+='<div class="stat">'+ar(RIJ.length)+' ترجمة — من «الهداية والإرشاد» للكلاباذي و«معرفة رجال البخاري» لابن النحات، مدموجة مع تقريب التهذيب وتهذيب الكمال'+(_hid?' · '+ar(_hid)+' مدخلًا مكسورًا في المصدر مش معروض':'')+'</div>';
+  out+='<div class="stat">'+ar(RIJ.length)+' ترجمة — من «الهداية والإرشاد» للكلاباذي و«معرفة رجال البخاري» لابن النحات، مدموجة مع تقريب التهذيب وتهذيب الكمال'+(_hid?' · '+ar(_hid)+' مدخلًا مكسورًا في المصدر لم يُعرض':'')+'</div>';
   out+='<div class="card nfilt">';
   out+='<input type="text" id="nq" placeholder="ابحث بالاسم أو الكنية أو النسبة">';
   out+='<label class="chk"><span>«خ» فقط (روى له البخاري)</span><input type="checkbox" id="nkh"></label>';
@@ -837,7 +837,7 @@ function narrPage(r,key,ri){
     } else {
       out+='<div class="empty">لا ترجمة مطابقة لهذا الاسم في ملف الرواة (تقريب التهذيب وتهذيب الكمال).</div>';
     }
-    out+='<div class="leg">الاسم معروض كما ورد في السند، وما اتخترعش له ترجمة.</div></div>';
+    out+='<div class="leg">الاسم معروض كما ورد في السند، ولم تُخترع له ترجمة.</div></div>';
   }
   if(r){
     out+='<div class="ng">';
@@ -896,7 +896,7 @@ function narrPage(r,key,ri){
 function viewNotebook(){
   var a=nbGet();
   var out='<div class="ptitle">دفتر البحث</div><div class="stat">محفوظ على هذا الجهاز — '+ar(a.length)+' حديثًا</div><div class="card">';
-  if(!a.length){out+='<div class="empty">الدفتر فاضي. افتح أي حديث واضغط «إضافة إلى الدفتر».</div>'}
+  if(!a.length){out+='<div class="empty">الدفتر فارغ. افتح أي حديث واضغط «إضافة إلى الدفتر».</div>'}
   else out+=a.map(function(s){
     var h=nbFind(s);if(!h)return '';
     return '<div class="nb2"><div class="t"><a class="x" href="'+uH(bkOf(h),h.n)+'">الحديث '+ar(h.n)+'</a><button class="rm" data-n="'+s+'">حذف</button></div><div class="s">'+esc((h.m||'').slice(0,150))+(h.m&&h.m.length>150?'…':'')+'</div></div>';
