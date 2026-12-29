@@ -89,6 +89,28 @@ h2.sec{font-size:14px;color:var(--navy);margin:16px 4px 8px;font-weight:700}
  .hd .hi{font-size:13.5px}
  .babh{font-size:15.5px}
 }
+/* صفحة الحديث بالتبويبات */
+.htabs{display:flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 8px;margin:0 0 12px}
+.htab{background:transparent;border:0;font-family:inherit;font-size:15px;color:#5c6771;padding:9px 18px;cursor:pointer;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+.htab.on{color:var(--navy);font-weight:700;border-bottom-color:var(--navy);background:#f7f9fa}
+.hsearch{margin-inline-start:auto;background:transparent;border:0;font-size:19px;color:var(--navy);cursor:pointer;padding:2px 10px;line-height:1}
+.khrow{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.kha{color:var(--navy);font-weight:700;text-decoration:none;font-size:14.5px}
+.khn{color:var(--navy);font-size:14px}
+.khp{color:var(--dim);font-size:13px}
+.khx{margin-inline-start:auto;background:transparent;border:0;color:#8b96a1;font-size:16px;cursor:pointer;padding:2px 10px;transition:transform .2s}
+.khx.on{transform:rotate(-90deg)}
+.khd{display:none;padding:12px 8px;background:#fafbfc;border-bottom:1px solid var(--line);font-size:14.5px;line-height:2;color:var(--matn)}
+.khd.on{display:block}
+.mkrow{display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;text-decoration:none;color:inherit;font-size:13.5px;cursor:pointer}
+.mkrow:hover{background:#f5f7f8}
+.mkrow.on{background:#edf1f5;font-weight:700;color:var(--navy)}
+.mkp{color:var(--navy)}
+.mkn{margin-inline-start:auto;color:var(--dim);font-size:12.5px}
+.mkrm{background:transparent;border:0;color:#a8b1b9;font-size:16px;cursor:pointer;padding:0 2px;line-height:1}
+.mkx{display:none}
+@media(max-width:1020px){.mkx{display:block}}
+@media(max-width:700px){.htab{font-size:14px;padding:8px 12px}.htabs{padding:4px 6px}.hsearch{font-size:17px}}
 .kcrumb{display:none;color:var(--dim);font-size:13px;margin:0 0 6px}
 @media(max-width:1020px){.kcrumb{display:block}}
 .hnum{color:var(--dim);font-size:13px;margin-bottom:10px}
@@ -358,49 +380,123 @@ function showPrint(h){
 }
 function closeMo(){el('mo').className=''}
 el('mo').onclick=function(e){if(e.target.id==='mo')closeMo()};
+function pageOf(h){var m=(h.c||'').match(/\(([^)]+)\)/);return m?m[1].replace(/\s+/g,''):''}
+var PAGEMAP=null;
+function pageMap(){if(PAGEMAP)return PAGEMAP;PAGEMAP={};H.forEach(function(h){var p=pageOf(h);if(p&&!PAGEMAP[p])PAGEMAP[p]=h.n});return PAGEMAP}
+function mkGet(){try{return JSON.parse(localStorage.getItem('mirfad_marks')||'[]')}catch(e){return[]}}
+function mkSet(a){try{localStorage.setItem('mirfad_marks',JSON.stringify(a))}catch(e){}}
+function marksPanel(bk,h,pg){
+  var a=mkGet();
+  var o='<div class="card"><h3>العلامات</h3>';
+  o+='<button class="b2 mkadd" style="width:100%;margin-bottom:8px">أضف علامة للموضع الحالي</button>';
+  if(!a.length)o+='<div class="empty">مفيش علامات محفوظة.</div>';
+  else o+=a.map(function(m){
+    var cur=(pg&&m.p===pg)?' on':'';
+    return '<div class="mkrow'+cur+'" data-n="'+m.n+'"><span class="mkp">'+esc(m.p||'—')+'</span><span class="mkn">الحديث '+ar(m.n)+'</span><button class="mkrm" data-p="'+esc(m.p||'')+'" title="حذف">×</button></div>';
+  }).join('');
+  return o+'</div>';
+}
 function viewHadith(bk,n){
   var i=findH(bk,n);if(i<0){render('','<div class="card empty">لا يوجد حديث بهذا الرقم في هذا الكتاب.</div>');return}
   var h=H[i],k=findK(bk,h.k)||byK[h.k];CURBK=bk;
   var babs=k.babs.filter(function(b){return b.h.length}),curBi=-1;
   for(var j=0;j<babs.length;j++){if(babs[j].h.indexOf(i)>=0){curBi=j;break}}
-  var bt=h.b||k.t;
-  var out='<div class="kcrumb"><a href="#/b/'+bk+'/">'+esc((bOf(bk)||{}).t||'')+'</a> · <a href="'+uK(bk,k.n)+'">كتاب '+esc(k.t)+'</a></div>';
-  out+='<div class="ptitle">'+esc(bt)+'</div>';
-  out+='<div class="card"><div class="hnum">الحديث '+ar(h.n)+'</div>';
-  out+='<div class="isn">'+esc(h.i||'')+'</div>';
-  out+='<div class="matn">«'+esc((h.m||'')+(h.x?' '+h.x:''))+'»</div>';
-  out+='<div class="acts"><button class="b1" id="ac">نسخ مع المصدر</button><button class="b2" id="ad">إضافة إلى الدفتر</button><button class="b2" id="ap">صورة الصفحة المطبوعة</button></div></div>';
-  out+='<div class="card"><h3>خريطة السند والأسماء</h3><div class="chain">'+chain(h)+'</div></div>';
+  var bt=h.b||k.t,pg=pageOf(h);
   var g=parOf[h.n],others=g?PAR[g].filter(function(x){return String(x)!==String(h.n)}):[];
   var _seen={};others=others.filter(function(x){var s=String(x);if(_seen[s])return false;_seen[s]=1;return true});
-  out+='<div class="card"><h3>الطرق الأخرى</h3>';
-  if(others.length){
-    out+='<div class="oths">'+others.map(function(x){var o=H[byN[x]];
-      return '<a class="oth" href="'+uH(bk,o.n)+'" title="افتح الحديث '+ar(o.n)+'"><span class="on">حديث '+ar(o.n)+'</span></a>'}).join('')+'</div>';
-  } else out+='<div class="alt">لا طريق آخر مطابق في هذه المجموعة.</div>';
-  out+='</div>';
-  out+='<div class="card"><h3>مدار الحديث</h3>';
-  var mkey=(g&&MAD[g]&&MAD[g][0])?resolveNarr(MAD[g][0]):null;
-  if(mkey){out+='<div class="madar">'+esc(disp(mkey))+'</div><div class="mnote">يلتقي عليه '+ar(MAD[g][1])+' من '+ar(uniqN(g))+' طرق في هذه المجموعة.</div>'}
-  else if(g){out+='<div class="madar none">المدار غير محدد</div><div class="mnote">لم يظهر راوٍ يلتقي عليه أكثر من طريقين من '+ar(uniqN(g))+' طرق في هذه المجموعة.</div>'}
-  else out+='<div class="madar none">المدار غير محدد</div><div class="mnote">لا مجموعة طرق مطابقة لهذا الحديث.</div>';
-  out+='</div>';
+  var out='<div class="kcrumb"><a href="#/b/'+bk+'/">'+esc((bOf(bk)||{}).t||'')+'</a> · <a href="'+uK(bk,k.n)+'">كتاب '+esc(k.t)+'</a></div>';
+  out+='<div class="ptitle">'+esc(bt)+'</div>';
+  out+='<div class="htabs"><button class="htab on" data-t="kh">التخريج</button><button class="htab" data-t="is">الإسناد</button><button class="htab" data-t="hk">الحكم</button><button class="hsearch" id="hsearch" title="رقم الحديث"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#284358" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></div>';
+  out+='<div id="hbody"></div>';
+  out+='<div class="mkx">'+marksPanel(bk,h,pg)+'</div>';
   var pv=H[i-1],nx=H[i+1];
   if(pv&&bkOf(pv)!==bk)pv=null; if(nx&&bkOf(nx)!==bk)nx=null;
   out+='<div class="pn">'+(pv?'<a href="'+uH(bk,pv.n)+'">‹ الحديث '+ar(pv.n)+'</a>':'<span style="flex:1"></span>')+(nx?'<a href="'+uH(bk,nx.n)+'">الحديث '+ar(nx.n)+' ›</a>':'')+'</div>';
-  render(sideKitab(k,curBi),out);
-  el('ac').onclick=function(){
-    var t=copyText(h);
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('تم النسخ مع المصدر')},fb)}else fb();
-    function fb(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('تم النسخ مع المصدر')}catch(e){toast('تعذّر النسخ')}ta.remove()}
-  };
-  el('ad').onclick=function(){
-    var a=nbGet(),s=nbId(h);
-    if(a.indexOf(s)>=0){toast('الحديث في الدفتر بالفعل');return}
-    a.push(s);nbSet(a);el('ad').textContent='في الدفتر ✓';el('ad').className='b1 on';toast('أُضيف إلى دفتر البحث');
-  };
-  el('ap').onclick=function(){showPrint(h)};
-  var a0=nbGet();if(a0.indexOf(String(h.n))>=0){el('ad').textContent='في الدفتر ✓';el('ad').className='b1 on'}
+  render(marksPanel(bk,h,pg)+sideKitab(k,curBi),out);
+
+  function drawTab(t){
+    var box=el('hbody'),o='';
+    if(t==='kh'){
+      o+='<div class="card"><div class="hnum">الحديث '+ar(h.n)+'</div>';
+      o+='<div class="isn">'+esc(h.i||'')+'</div>';
+      o+='<div class="matn">«'+esc((h.m||'')+(h.x?' '+h.x:''))+'»</div>';
+      o+='<div class="acts"><button class="b1" id="ac">نسخ مع المصدر</button><button class="b2" id="ad">إضافة إلى الدفتر</button><button class="b2" id="ap">صورة الصفحة المطبوعة</button></div></div>';
+      o+='<div class="card"><h3>التخريج</h3>';
+      var list=[h].concat(others.map(function(x){return H[byN[x]]}));
+      o+=list.map(function(o2,ix){
+        var p2=pageOf(o2);
+        return '<div class="khrow"><a class="kha" href="'+uH(bk,o2.n)+'">البخاري</a><span class="khn">'+ar(o2.n)+'</span><span class="khp">'+esc(p2)+'</span><button class="khx" data-n="'+o2.n+'">‹</button></div>'+
+               '<div class="khd" id="khd'+o2.n+'"><div class="isn" style="font-size:14px">'+esc(o2.i||'')+'</div><div style="margin-top:6px">«'+esc((o2.m||'')+(o2.x?' '+o2.x:''))+'»</div></div>';
+      }).join('');
+      o+='<div class="mnote" style="margin-top:10px">كتب التخريج الأخرى (مسلم، أبو داود، النسائي، الموطأ…) تظهر هنا لما تتوفر بياناتها. الأرقام المعروضة للبخاري فقط، ومصدرها الطبعة المطبوعة.</div>';
+      o+='</div>';
+    } else if(t==='is'){
+      o+='<div class="card"><h3>خريطة السند والأسماء</h3><div class="chain">'+chain(h)+'</div></div>';
+      o+='<div class="card"><h3>الإسناد كما ورد</h3><div class="isn">'+esc(h.i||'')+'</div></div>';
+      o+='<div class="card"><h3>مدار الحديث</h3>';
+      var mkey=(g&&MAD[g]&&MAD[g][0])?resolveNarr(MAD[g][0]):null;
+      if(mkey){o+='<div class="madar">'+esc(disp(mkey))+'</div><div class="mnote">يلتقي عليه '+ar(MAD[g][1])+' من '+ar(uniqN(g))+' طرق في هذه المجموعة.</div>'}
+      else if(g){o+='<div class="madar none">المدار غير محدد</div><div class="mnote">لم يظهر راوٍ يلتقي عليه أكثر من طريقين من '+ar(uniqN(g))+' طرق في هذه المجموعة.</div>'}
+      else o+='<div class="madar none">المدار غير محدد</div><div class="mnote">لا مجموعة طرق مطابقة لهذا الحديث.</div>';
+      o+='</div>';
+    } else {
+      o+='<div class="card"><h3>حكم الحديث</h3><div class="empty">[يُضاف من مصدر الحكم]</div>';
+      o+='<div class="mnote">ما فيش حكم محسوب آليًا، وما بنُسبش حكمًا لغير مصدره.</div></div>';
+    }
+    box.innerHTML=o;
+    if(t==='kh'){
+      el('ac').onclick=function(){
+        var t2=copyText(h);
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t2).then(function(){toast('تم النسخ مع المصدر')},fb)}else fb();
+        function fb(){var ta=document.createElement('textarea');ta.value=t2;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('تم النسخ مع المصدر')}catch(e){toast('تعذّر النسخ')}ta.remove()}
+      };
+      el('ad').onclick=function(){
+        var a=nbGet(),s2=nbId(h);
+        if(a.indexOf(s2)>=0){toast('الحديث في الدفتر بالفعل');return}
+        a.push(s2);nbSet(a);el('ad').textContent='في الدفتر ✓';el('ad').className='b1 on';toast('أُضيف إلى دفتر البحث');
+      };
+      el('ap').onclick=function(){showPrint(h)};
+      var a0=nbGet();if(a0.indexOf(nbId(h))>=0){el('ad').textContent='في الدفتر ✓';el('ad').className='b1 on'}
+      Array.prototype.forEach.call(document.querySelectorAll('.khx'),function(b){
+        b.onclick=function(){
+          var d=el('khd'+b.getAttribute('data-n'));
+          if(d){d.classList.toggle('on');b.classList.toggle('on')}
+        };
+      });
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.htab'),function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.htab'),function(x){x.className='htab'});
+      b.className='htab on';
+      drawTab(b.getAttribute('data-t'));
+    };
+  });
+  el('hsearch').onclick=function(){window.scrollTo(0,0);var q=el('qnum');if(q){q.focus();q.select()}};
+  Array.prototype.forEach.call(document.querySelectorAll('.mkadd'),function(b){
+    b.onclick=function(){
+      var a=mkGet();
+      if(!pg){toast('مفيش رقم صفحة لهذا الحديث');return}
+      if(a.some(function(m){return m.p===pg})){toast('الموضع محفوظ بالفعل');return}
+      a.push({p:pg,n:h.n});mkSet(a);toast('اتحفظت علامة على '+pg);viewHadith(bk,n);
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.mkrm'),function(b){
+    b.onclick=function(e){
+      e.stopPropagation();
+      var p=b.getAttribute('data-p');
+      mkSet(mkGet().filter(function(m){return m.p!==p}));
+      toast('اتشالت العلامة');viewHadith(bk,n);
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.mkrow'),function(b){
+    b.onclick=function(e){
+      if(e.target.className==='mkrm')return;
+      var t=+b.getAttribute('data-n');
+      if(t)location.hash=uH(bk,t);
+    };
+  });
+  drawTab('kh');
 }
 var SQ='',ST=[];
 function snorm(x){return (x||'').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/[\u0624]/g,'\u0648').replace(/[\u0626]/g,'\u064A').replace(/[^\u0621-\u064A0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
