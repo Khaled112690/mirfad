@@ -61,9 +61,10 @@ h2.sec{font-size:14px;color:var(--navy);margin:16px 4px 8px;font-weight:700}
 .arr .v{display:none}
 @media(max-width:700px){.arr .h{display:none}.arr .v{display:inline}}
 @media(max-width:700px){.chain{flex-direction:column;align-items:center}.chain .arr{transform:none}.nb{white-space:normal;text-align:center}}
-.oth{display:block;text-decoration:none;padding:9px 2px;border-bottom:1px solid var(--line)}
-.oth .on{color:var(--navy);font-size:14.5px;text-decoration:underline;text-underline-offset:3px}
-.oth .os{color:var(--dim);font-size:13.5px;margin-top:2px;line-height:1.8}
+.oth{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:6px 4px;border-bottom:1px solid var(--line);border-radius:4px}
+.oth:hover{background:#f5f7f8}
+.oth .on{color:var(--navy);font-size:13.5px;font-weight:700;white-space:nowrap;flex:none;min-width:62px}
+.oth .os{color:var(--dim);font-size:13.5px;line-height:1.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .alt{font-size:14.5px;color:#33423c;line-height:1.95;padding:8px 2px;border-top:1px solid var(--line);margin-top:6px}
 .alt .an{color:var(--navy)}
 .madar{font-size:17px;color:var(--gold);font-weight:700}
@@ -201,6 +202,7 @@ function chain(h){
   });
   return out.join('<span class="arr"><span class="h">←</span><span class="v">↓</span></span>');
 }
+function shortEx(s,max){s=(s||'').replace(/\s+/g,' ').trim();if(s.length<=max)return s;var c=s.slice(0,max),sp=c.lastIndexOf(' ');if(sp>max*0.55)c=c.slice(0,sp);return c.replace(/[،.:؛]$/,'').trim()+'…'}
 function copyText(h){
   var t='«'+(h.i||'')+' '+(h.m||'')+(h.x?' '+h.x:'')+'» — صحيح البخاري '+(h.c||'').replace('صحيح البخاري ','')+' — الحديث '+h.n;
   return t.replace(/\s+/g,' ').trim();
@@ -235,11 +237,12 @@ function viewHadith(n){
   var g=parOf[h.n],others=g?PAR[g].filter(function(x){return String(x)!==String(h.n)}):[];
   out+='<div class="card"><h3>الطرق الأخرى</h3>';
   if(others.length){
-    out+=others.map(function(x){var o=H[byN[x]];return '<a class="oth" href="#/h/'+o.n+'"><div class="on">حديث '+ar(o.n)+'</div><div class="os">'+esc((o.m||'').slice(0,140))+(o.m&&o.m.length>140?'…':'')+'</div></a>'}).join('');
+    out+=others.map(function(x){var o=H[byN[x]];var t=(o.m||'')+(o.x?' '+o.x:'');
+      return '<a class="oth" href="#/h/'+o.n+'" title="افتح الحديث '+ar(o.n)+'"><span class="on">حديث '+ar(o.n)+'</span><span class="os">'+esc(shortEx(t,85))+'</span></a>'}).join('');
     var norm=function(o){return (((o.m||'')+' '+(o.x||'')).replace(/\s+/g,' ').trim())},mine=norm(h);
     var diff=others.map(function(x){return H[byN[x]]}).filter(function(o){return norm(o)!==mine});
     if(diff.length){
-      out+=diff.map(function(o){return '<div class="alt"><span class="an">الألفاظ الأخرى، رقم '+ar(o.n)+':</span> «'+esc((o.m||'')+(o.x?' '+o.x:''))+'».</div>'}).join('');
+      out+='<div class="alt"><span class="an">الألفاظ الأخرى:</span> تختلف في '+ar(diff.length)+' من '+ar(others.length)+' طريقًا — أرقام: '+diff.map(function(o){return ar(o.n)}).join('، ')+'. افتح الطريق لعرض لفظه كاملًا كما هو.</div>';
     } else out+='<div class="alt">لا اختلاف في المتن.</div>';
   } else out+='<div class="alt">لا طريق آخر مطابق في هذه المجموعة.</div>';
   out+='</div>';
