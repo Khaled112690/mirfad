@@ -905,7 +905,7 @@ function viewTarjama(bk,n){
     var bs=el('tbsb');
     if(bs)bs.onclick=function(ev){ev.preventDefault();tpOpen(bk)};
     var _b1=el('tb1'),_b2=el('tb2'),_b3=el('tb3'),_b4=el('tb4');
-    if(_b1)_b1.onclick=function(){location.hash='#/b/'+bk+'/idx'};
+    if(_b1)_b1.onclick=function(){location.hash='#/b/'+bk+'/'};
     if(_b2)_b2.onclick=function(){bookSearchOpen(bk)};
     if(_b3)_b3.onclick=function(){tpOpen(bk)};
     if(_b4)_b4.onclick=function(){if(i<m.n-1)location.hash='#/b/'+bk+'/h/'+(i+2)};
@@ -3340,4 +3340,49 @@ try{
   };
 }catch(e){}
 
+</script><script>/* ===== قارئ التراجم: نفس هيكل قارئ الكتب مع شريط جانبي ===== */
+(function(){
+  if(typeof viewTarjama!=='function')return;
+  window.viewTarjama=function(bk,n){
+    if(TST[bk]!=='ok'){tGate(bk);return}
+    var m=TD[bk].m,b=bOf(bk)||{t:''},i=n-1;
+    if(!(i>=0&&i<m.n)){i=0;n=1}
+    var letters=(m.babs||[]).map(function(x){
+      return '<a class="kt" href="#/b/'+bk+'/h/'+((x.f||0)+1)+'"><span class="kt2">'+esc(x.t)+'</span><span class="kc">'+ar(x.c||0)+'</span></a>';
+    }).join('');
+    var side='<aside class="rdside" id="rds" style="display:none"><div class="pnh"><div class="pnt">المحتوى</div>'+
+      '<button class="drx" id="rsx" type="button" aria-label="إغلاق">&times;</button></div>'+
+      '<div id="rdtree">'+letters+'</div></aside>';
+    var tools='<div class="rdtools" id="rdtools" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">'+
+      '<button id="fsm" type="button">أ−</button><button id="fsp" type="button">أ+</button>'+
+      '<button id="nightb" type="button">ليلي</button><button id="copyb" type="button">نسخ مع المصدر</button>'+
+      '<button id="bsb" type="button" style="font-weight:600">أدوات القراءة</button></div>';
+    var head='<div class="rdhead"><h1 class="rdk0">'+esc(b.t)+'</h1>'+
+      '<div class="rdsub">'+ar(m.n)+' ترجمة · '+ar((m.babs||[]).length)+' بابًا · '+esc(m.a||'')+'</div></div>';
+    var nav='<div class="rdnav2"><a class="b2" href="#/b/'+bk+'/h/'+Math.max(1,n-1)+'">‹ السابق</a>'+
+      '<span class="rdcnt">'+ar(n)+' / '+ar(m.n)+'</span>'+
+      '<a class="b2" href="#/b/'+bk+'/h/'+Math.min(m.n,n+1)+'">التالي ›</a></div>';
+    var bar='<div class="rdbar" id="rdbar"><button id="tjb1" type="button">الفهرس</button>'+
+      '<button id="tjb2" type="button">بحث</button><button id="tjb3" type="button">أدوات القراءة</button>'+
+      '<button id="tjb4" type="button">الرواة</button></div>';
+    shell().className='shell rw';
+    shell().innerHTML='<div class="rdall">'+side+'<div class="rdmain" id="rdmain">'+tools+head+
+      '<div id="tjbody"><div class="card empty">بيتحمّل…</div></div>'+nav+'</div></div>'+bar;
+    var k=tChunkOf(m,i),nk=tChunkOf(m,i+1);
+    tEnsure(bk,[k,nk],function(){
+      var h=tEntry(bk,i),box=el('tjbody');if(!box)return;
+      if(!h){box.innerHTML='<div class="card empty">تعذّر تحميل الترجمة.</div>';return}
+      var o='<div class="ptitle tjhead" style="margin:10px 0 6px">'+esc(h[1]||'')+'</div>';
+      if(h[2])o+='<div class="stat">'+esc(tClean(h[2]))+'</div>';
+      o+='<div class="matn tjtext" style="white-space:pre-line;line-height:2">'+esc(h[3]||'')+'</div>';
+      box.innerHTML=o;
+    });
+    var rds=el('rds');
+    if(el('rsx'))el('rsx').onclick=function(){rds.style.display='none'};
+    if(el('tjb1'))el('tjb1').onclick=function(){rds.style.display=(rds.style.display==='none'?'block':'none')};
+    if(el('tjb2'))el('tjb2').onclick=function(){location.hash='#/s/'};
+    if(el('tjb3'))el('tjb3').onclick=function(){tpOpen(bk)};
+    if(el('tjb4'))el('tjb4').onclick=function(){location.hash='#/rn/'};
+  };
+})();
 </script></body></html>
