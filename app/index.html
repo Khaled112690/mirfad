@@ -887,7 +887,7 @@ function viewTarjama(bk,n){
     var sub=[];if(h[2])sub.push(tClean(h[2]));
     out+='<div class="stat">'+esc(sub.join(' · '))+'</div>';
     out+='<div class="card"><div class="cd-h">الترجمة</div><div class="matn tjtext">'+esc(tClean(h[3]))+'</div>';
-    var acts='<div class="acts"><a class="b2" href="#/b/'+bk+'/">فهرس الكتاب</a><a class="b2" href="#" id="tbsb">أدوات القراءة</a>';
+    var acts='<div class="acts"><a class="b2" href="#/b/'+bk+'/idx">فهرس الكتاب</a><a class="b2" href="#" id="tbsb">أدوات القراءة</a>';
     var key=null,_tj=tTrij(),_tr=_tj[bk]&&_tj[bk][String(h[0])];
     if(_tr!==undefined&&_tr!==null)key=RKEY[_tr]||null;
     if(!key)key=resolveNarr(snorm(h[1]||''))||keyOf(h[1]||'');
