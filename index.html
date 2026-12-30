@@ -219,8 +219,9 @@ a.b.on{background:var(--soft);color:var(--navy);font-weight:600}
 
 /* ===== reading view ===== */
 .shell.rw{display:block;max-width:none;padding:16px 20px 90px}
-.rdall{display:grid;grid-template-columns:230px minmax(0,1fr) 260px;gap:20px;align-items:start}
-.rdmain{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px 26px;min-width:0;max-width:820px;margin-inline:auto;width:100%}
+.rdall{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+@media(min-width:1025px){.rdpanel{display:none}}
+.rdmain{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 30px 30px;min-width:0;max-width:820px;margin-inline:auto;width:100%}
 .rdhead{padding:0 0 12px;border-bottom:1px solid var(--line);margin:0 0 6px}
 .rdk0{font-family:'Amiri',serif;font-size:24px;font-weight:700;color:var(--ink);margin:0 0 4px;line-height:1.6}
 .rdsub{font-size:13px;color:var(--dim);line-height:1.9}
@@ -351,6 +352,62 @@ body.printing>*:not(#pdfarea){display:none!important}
 .libcard .lt{font-family:'Amiri',serif;font-size:21px;font-weight:700;color:var(--ink);line-height:1.6}
 .libcard .lm{font-size:13px;color:var(--dim);margin-top:6px}
 .libcard .lc{font-size:13px;color:var(--navy);font-weight:600;margin-top:12px}
+/* ===== قراءة على طريقة تراث ===== */
+.rdmain{font-family:'IBM Plex Sans Arabic',sans-serif}
+.rdside{width:280px}
+.rdq{margin:0 0 8px}
+.rdq input{width:100%;min-height:40px;font-size:13.5px}
+.tnode{border:0;margin:0 0 2px}
+.tnode>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:7px 4px;border-radius:6px;font-size:13.5px;color:var(--navy)}
+.tnode>summary::-webkit-details-marker{display:none}
+.tnode>summary:hover{background:var(--bg)}
+.tnode>summary:before{content:'‹';color:var(--dim);font-size:12px;transform:rotate(0deg);display:inline-block}
+.tnode[open]>summary:before{transform:rotate(-90deg)}
+.tkn{color:var(--gold);font-size:12px;min-width:18px}
+.tkt{flex:1;min-width:0}
+.tbab{padding:0 4px 6px 10px}
+.rbb{display:flex;align-items:baseline;gap:8px;padding:6px 6px;border-radius:6px;font-size:13px;color:var(--ink);text-decoration:none;line-height:1.7}
+.rbb:hover{background:var(--bg);text-decoration:none}
+.rbbt{flex:1;min-width:0}
+.rbbp{color:var(--dim);font-size:12px;white-space:nowrap}
+.babh{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:15px;font-weight:600;color:var(--navy);margin:26px 0 8px;padding:0 0 8px;border-bottom:1px solid var(--line);line-height:1.8}
+.babh.on{color:var(--gold)}
+.rdks{margin:26px 0 6px}
+.rdkn{font-size:13px;color:var(--dim);font-weight:400;margin:0 0 2px}
+.rdk{font-family:'Amiri',serif;font-size:24px;font-weight:700;color:var(--ink);margin:0;line-height:1.6}
+.pgmark{display:flex;align-items:center;gap:12px;margin:20px 0 12px;color:var(--dim);font-size:12px}
+.pgmark:before,.pgmark:after{content:'';flex:1;height:1px;background:var(--line)}
+.hd{padding:12px 0 16px;border-bottom:1px dashed #E9EDEF;cursor:pointer;border-radius:6px}
+.hd:hover{background:#FBFCFD}
+.hd .hnum{font-size:12px;color:var(--gold);margin-bottom:6px}
+.hd .hisn{font-family:'Amiri',serif;font-size:17px;line-height:1.95;color:var(--isn)}
+.hd .hmatn{font-family:'Amiri',serif;font-size:21px;line-height:2;color:var(--ink);margin-top:14px}
+.qr{color:#1F6B4A}
+#hsheet{position:fixed;top:var(--hh);bottom:0;left:0;width:440px;max-width:92vw;background:#fff;border-inline-start:1px solid var(--line);box-shadow:14px 0 40px rgba(15,25,35,.16);transform:translateX(-105%);transition:transform .25s;z-index:75;overflow:auto;display:flex;flex-direction:column}
+#hsheet.on{transform:none}
+#hsheet .shh{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);z-index:2}
+#hsheet .sht{font-family:'Amiri',serif;font-size:19px;font-weight:700;color:var(--ink)}
+#hsheet .shx{min-height:34px;min-width:34px;padding:0;border:1px solid var(--btn);border-radius:8px;background:#fff;color:var(--dim);cursor:pointer;font-size:18px;line-height:1}
+#hsheet .shb{padding:14px 16px 30px}
+#hsheet .matn,#hsheet .hmatn{font-size:19px;line-height:1.95}
+@media(max-width:1024px){
+  .rdside{right:0;left:auto}
+  #hsheet{top:auto;left:0;right:0;width:auto;max-width:none;max-height:84vh;border-radius:16px 16px 0 0;transform:translateY(105%);box-shadow:0 -10px 34px rgba(15,25,35,.22)}
+  #hsheet.on{transform:none}
+  .hd .hmatn{font-size:20px;line-height:1.95}
+  .hd .hisn{font-size:16px}
+  .babh{font-size:15px}
+  .rdk{font-size:21px}
+}
+
+@media(min-width:1025px){
+  body.sheetopen .shell.rw{padding-left:456px;transition:padding .22s}
+  body.sheetopen .rdall{grid-template-columns:220px minmax(0,1fr)}
+  body.sheetopen .rdside{width:220px}
+}
+@media(max-width:1024px){
+  .hd .hmatn{margin-top:24px}
+}
 
 </style></head><body>
 <div class="top">
@@ -576,6 +633,45 @@ function rdTakhToggle(){
   t.classList.toggle('on',on);
   if(o)o.classList.toggle('on',on);
 }
+function qwrap(s){
+  return String(s||'').replace(/﴿([^﴾]{0,400})﴾/g,'<span class="qr">﴿$1﴾</span>');
+}
+function rdTree(){
+  var q=snorm((el('rdq')||{}).value||'');
+  var o='';
+  RD.ks.forEach(function(kk){
+    var rows='';
+    kk.k.babs.filter(function(x){return x.h.length}).forEach(function(x,j){
+      var pg=x.h.length?pageOf(H[x.h[0]]):'';
+      var t=esc(x.t);
+      if(q&&snorm(x.t).indexOf(q)<0&&snorm(kk.k.t).indexOf(q)<0)return;
+      rows+='<a class="rbb" href="#" data-u="'+(kk.a+j)+'"><span class="rbbt">'+t+'</span>'+(pg?'<span class="rbbp">'+esc(pg)+'</span>':'')+'</a>';
+    });
+    if(q&&!rows)return;
+    o+='<details class="tnode"'+(q?' open':'')+'><summary class="tks"><span class="tkn">'+ar(kk.k.n)+'</span><span class="tkt">'+esc(kk.k.t)+'</span></summary><div class="tbab">'+rows+'</div></details>';
+  });
+  var box=el('rdtree');if(box)box.innerHTML=o||'<div class="empty">لا عنوان بهذا الاسم.</div>';
+  Array.prototype.forEach.call(document.querySelectorAll('#rdtree .rbb'),function(a){
+    a.onclick=function(e){e.preventDefault();rdJump(+a.getAttribute('data-u'))};
+  });
+}
+function openH(n){
+  var h=H[byN[n]];if(!h)return;
+  var g=parOf[h.n],others=g?PAR[g].filter(function(x){return String(x)!==String(h.n)}):[];
+  var seen={};others=others.filter(function(x){var s=String(x);if(seen[s])return false;seen[s]=1;return true});
+  var mkey=(g&&MAD[g]&&MAD[g][0])?resolveNarr(MAD[g][0]):null;
+  var o='<div class="shh"><div class="sht">الحديث '+ar(h.n)+'</div><button class="shx" id="shx" type="button" aria-label="إغلاق">×</button></div><div class="shb">';
+  o+='<div class="card"><div class="cd-h">الحديث</div><div class="hisn">'+esc(h.i||'')+'</div><div class="hmatn">'+qwrap(esc((h.m||'')+(h.x?' '+h.x:'')))+'</div></div>';
+  o+='<div class="card"><div class="cd-h">خريطة السند</div><div class="chain v">'+chainH(h,true,null)+'</div></div>';
+  o+='<div class="card"><div class="cd-h">الطرق الأخرى</div>'+(others.length?'<div class="oths">'+others.map(function(x){return '<a class="oth" href="#/t/'+x+'"><span class="on">حديث '+ar(x)+'</span></a>'}).join('')+'</div>':'<div class="empty">لا طرق أخرى في هذه المجموعة.</div>')+'</div>';
+  o+='<div class="card"><div class="cd-h">مدار الحديث</div>'+(mkey?'<div class="madar">'+esc(disp(mkey))+'</div><div class="mnote">يلتقي عليه '+ar(MAD[g][1])+' من '+ar(uniqN(g))+' طرق.</div>':'<div class="madar none">المدار غير محدد</div>')+'</div>';
+  o+='<div class="card"><div class="cd-h">التخريج</div><div class="thmeta">'+esc(h.c||'—')+'</div></div>';
+  o+='<div class="acts"><a class="b2" href="'+uH(RD.bk,h.n)+'">صفحة الحديث</a><a class="b2" href="#/t/'+h.n+'">الطرق والمدار</a><button class="b1" id="shnb" type="button">إضافة إلى الدفتر</button></div></div>';
+  var sh=el('hsheet');if(!sh)return;
+  sh.innerHTML=o;sh.classList.add('on');document.body.classList.add('sheetopen');
+  el('shx').onclick=function(){sh.classList.remove('on');document.body.classList.remove('sheetopen')};
+  el('shnb').onclick=function(){var id=nbId(h),arr=nbGet();if(arr.indexOf(id)>=0){toast('في الدفتر بالفعل');return}arr.push(id);nbSet(arr);toast('أُضيف إلى دفتر البحث')};
+}
 function rdUnit(i){
   var u=RD.u[i],out='';
   if(u.k!==RD.lastK){
@@ -583,13 +679,17 @@ function rdUnit(i){
     out+='<div class="rdks" id="k'+u.k.n+'"><div class="rdkn">كتاب '+ar(u.k.n)+'</div><h1 class="rdk">'+esc(u.k.t)+'</h1></div>';
   }
   out+='<h2 class="babh" id="u'+i+'">'+esc(u.b.t)+'</h2><div class="rdh">';
+  var lastPg='';
   var foot=[],mk=0;
   u.b.h.forEach(function(ix){
     var h=H[ix],m='';
     if(h.c){mk++;m='<sup class="fnm">'+ar(mk)+'</sup>';foot.push('<div class="fni"><b>'+ar(mk)+'</b><span>'+fnRef(h.c,'')+'</span></div>')}
-    out+='<a class="hd" id="h'+h.n+'" href="'+uH(RD.bk,h.n)+'" title="افتح الحديث '+ar(h.n)+'">'+
-      '<span class="hn">'+ar(h.n)+'</span><span class="hi">'+esc(h.i||'')+'</span>'+
-      '<span class="hm">'+esc((h.m||'')+(h.x?' '+h.x:''))+'</span></a>';
+    var pg=pageOf(h);
+    if(pg&&pg!==lastPg){lastPg=pg;out+='<div class="pgmark"><span>'+esc(pg)+'</span></div>'}
+    out+='<div class="hd" id="h'+h.n+'" data-n="'+h.n+'" role="button" tabindex="0">'+
+      '<div class="hnum">الحديث '+ar(h.n)+'</div>'+
+      '<div class="hisn">'+esc(h.i||'')+'</div>'+
+      '<div class="hmatn">'+qwrap(esc((h.m||'')+(h.x?' '+h.x:'')))+'</div></div>';
   });
   out+='</div>';
   if(foot.length)RDFOOT[i]={bn:RD.bn||'',t:u.b.t,items:foot};
@@ -748,14 +848,8 @@ function viewRead(bk,kn,bi){
   rdBuild(bk);
   if(!RD.u.length)return viewBookTree(bk);
   CURBK=bk;
-  var side='<aside class="rdside" id="rds"><div class="pnh"><div class="pnt">فهرس الكتاب</div><button class="drx" id="rsx" type="button" aria-label="إغلاق">&times;</button></div>';
-  RD.ks.forEach(function(kk){
-    side+='<a class="rkt" href="#/b/'+bk+'/k/'+kk.k.n+'/" data-k="'+kk.a+'">'+ar(kk.k.n)+' · '+esc(kk.k.t)+'</a>';
-    side+='<div class="rbbw" data-w="'+kk.a+'">';
-    var babs=kk.k.babs.filter(function(x){return x.h.length});
-    babs.forEach(function(x,j){side+='<a class="rbb" href="#" data-u="'+(kk.a+j)+'">'+esc(x.t)+'</a>'});
-    side+='</div>';
-  });
+  var side='<aside class="rdside" id="rds"><div class="pnh"><div class="pnt">المحتوى</div><button class="drx" id="rsx" type="button" aria-label="إغلاق">&times;</button></div>'+
+    '<div class="rdq"><input id="rdq" type="text" placeholder="ابحث في العناوين..." autocomplete="off"></div><div id="rdtree"></div>';
   side+='</aside>';
   var pn='<aside class="rdpanel" id="rdpn"><div class="pnh"><div class="pnt">في هذا الحديث</div><button class="drx" id="pnc" type="button" aria-label="إغلاق">&times;</button></div><div class="pns" id="pnsub"></div><div id="pnbody"></div></aside>';
   shell().className='shell rw';
@@ -763,7 +857,7 @@ function viewRead(bk,kn,bi){
     '<div class="rdmain" id="rdmain"><div class="rdhead"><h1 class="rdk0">'+esc(b.t)+'</h1>'+
     '<div class="rdsub">'+ar(H.length)+' حديثًا · '+ar(RD.ks.length)+' كتابًا · '+ar(RD.u.length)+' بابًا · <a href="#/b/'+bk+'/tree/">شجرة الكتاب</a> · <a href="#/books/">الكتب</a></div></div>'+
     '<div id="rdsent"></div></div>'+pn+'<aside class="rdtak" id="rdtak"><div class="pnh"><div class="pnt">التخريج</div><button class="drx" id="thc" type="button" aria-label="إغلاق">&times;</button></div><div id="rdthbody"></div></aside></div>'+
-    '<div id="rdov"></div>';
+    '<div id="rdov"></div><aside id="hsheet"></aside>';
   var topEl=document.querySelector('.top');
   var off=topEl?topEl.offsetHeight:56;
   document.documentElement.style.setProperty('--hh',off+'px');
@@ -772,7 +866,14 @@ function viewRead(bk,kn,bi){
   el('rdov').onclick=rdClose;
   el('rsx').onclick=rdClose;
   el('pnc').onclick=rdClose;
-(function(){var w=document.createElement('div');w.className='sidecol';var sd=el('rds'),tk=el('rdtak'),al=sd&&sd.parentNode;if(!sd||!tk||!al)return;al.insertBefore(w,sd);w.appendChild(sd);w.appendChild(tk);})();  rdMore(6);rdTakhPanel(0);if(location.href.indexOf('th=1')>-1)setTimeout(rdTakhToggle,150);
+(function(){var w=document.createElement('div');w.className='sidecol';var sd=el('rds'),tk=el('rdtak'),al=sd&&sd.parentNode;if(!sd||!tk||!al)return;al.insertBefore(w,sd);w.appendChild(sd);w.appendChild(tk);})();  rdTree();
+  if(el('rdq'))el('rdq').oninput=rdTree;
+  var _rm=el('rdmain');
+  if(_rm)_rm.onclick=function(e){
+    var t=e.target;while(t&&t!==_rm&&!(t.getAttribute&&t.getAttribute('data-n')))t=t.parentNode;
+    if(t&&t!==_rm&&t.getAttribute('data-n'))openH(+t.getAttribute('data-n'));
+  };
+  rdMore(6);rdTakhPanel(0);if(location.href.indexOf('th=1')>-1)setTimeout(rdTakhToggle,150);
   var sent=el('rdsent');
   if(sent&&window.IntersectionObserver){
     RDIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)rdMore(8)})},{rootMargin:'800px 0px'});
