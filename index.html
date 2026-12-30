@@ -896,9 +896,16 @@ function viewTarjama(bk,n){
     if(i<m.n-1)acts+='<a class="b2" href="#/b/'+bk+'/h/'+(i+2)+'">التالي ›</a>';
     acts+='</div>';
     out+=acts+'</div>';
+    out+='<div class="rdbar" id="tjbar"><button id="tb1" type="button">الفهرس</button><button id="tb2" type="button">بحث</button><button id="tb3" type="button">أدوات القراءة</button><button id="tb4" type="button">'+(i<m.n-1?'التالي ›':'آخر ترجمة')+'</button></div>';
     el('tjbody').innerHTML=out;
+    document.body.classList.add('reading');
     var bs=el('tbsb');
     if(bs)bs.onclick=function(ev){ev.preventDefault();tpOpen(bk)};
+    var _b1=el('tb1'),_b2=el('tb2'),_b3=el('tb3'),_b4=el('tb4');
+    if(_b1)_b1.onclick=function(){location.hash='#/b/'+bk+'/'};
+    if(_b2)_b2.onclick=function(){bookSearchOpen(bk)};
+    if(_b3)_b3.onclick=function(){tpOpen(bk)};
+    if(_b4)_b4.onclick=function(){if(i<m.n-1)location.hash='#/b/'+bk+'/h/'+(i+2)};
   });
   window.scrollTo(0,0);
 }
@@ -1059,7 +1066,7 @@ function plain(s){return (s||'').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u064
 function keyOf(x){return NMAP[x]||NMAP[plain(x)]||null}
 function el(i){return document.getElementById(i)}
 function shell(){return el('shell')}
-function render(side,main){shell().className='shell';shell().innerHTML=(side?'<aside class="side">'+side+'</aside>':'')+'<main class="main">'+main+'</main>'}
+function render(side,main){document.body.classList.remove('reading');shell().className='shell';shell().innerHTML=(side?'<aside class="side">'+side+'</aside>':'')+'<main class="main">'+main+'</main>'}
 function toast(m){var t=el('toast');t.textContent=m;t.className='on';setTimeout(function(){t.className=''},1600)}
 function setNav(seg){
   var cur=seg||'lib';
