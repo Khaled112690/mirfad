@@ -1879,7 +1879,7 @@ function viewSearch(q){
   var out='<div class="card">';
   out+='<div class="srow">'+tabs.map(function(t){return '<button class="stab'+(STAB===t[0]?' on':'')+'" data-t="'+t[0]+'" type="button">'+t[1]+'</button>'}).join('')+'</div>';
   if(STAB==='v'){
-    out+='<div class="sline"><textarea id="sqv" rows="4" placeholder="الصق النص المنسوب إلى النبي ﷺ للتحقق من مطابقته في الصحيحين"></textarea></div>';
+    out+='<div class="sline"><textarea id="sqv" rows="4" placeholder="الصق النص المنسوب إلى النبي صلى الله عليه وسلم للتحقق من مطابقته في الصحيحين"></textarea></div>';
     out+='<div class="srow" style="margin:10px 0 0"><button class="b1" id="svb" type="button">تحقق</button></div>';
   } else {
     out+='<div class="sline"><input id="sqi" type="text" placeholder="عبارة البحث" value="'+esc(SQ||'')+'"><button class="b1" id="sbb" type="button">ابحث</button></div>';
