@@ -726,7 +726,7 @@ function viewLibrary(){
     var q=snorm(el('lbq').value||'');
     var o=BOOKS.filter(function(b){return !q||snorm(b.t).indexOf(q)>=0}).map(function(b){
       var st=bStats(b.id);
-      return '<a class="libcard" href="#/books/"><div class="lt">'+esc(b.t)+'</div><div class="lm">'+ar(st.k)+' كتابًا · '+ar(st.b)+' بابًا · '+ar(st.hn)+' حديثًا'+(st.h>st.hn+2?' · '+ar(st.h)+' طريقًا':'')+'</div><div class="lc">تصفح الفهرس</div></a>';
+      return '<a class="libcard" href="#/b/'+b.id+'/"><div class="lt">'+esc(b.t)+'</div><div class="lm">'+ar(st.k)+' كتابًا · '+ar(st.b)+' بابًا · '+ar(st.hn)+' حديثًا'+(st.h>st.hn+2?' · '+ar(st.h)+' طريقًا':'')+'</div><div class="lc">تصفح الفهرس</div></a>';
     }).join('');
     el('lgrid').innerHTML=o||'<div class="empty">لا كتاب بهذا الاسم.</div>';
   }
@@ -747,7 +747,7 @@ function viewBooks(){
       k.babs.forEach(function(bb){if(!bb.h||!bb.h.length)return;nb++;if(q&&snorm(bb.t).indexOf(q)>=0)hb++});
       if(!nb)return;
       if(q&&snorm(k.t).indexOf(q)<0&&!hb)return;
-      o+='<a class="bkc" href="#/b/'+bkOf(k)+'/k/'+k.n+'"><span class="bkt">كتاب '+esc(k.t)+'</span><span class="bkn">'+ar(k.n)+'</span></a>';
+      o+='<a class="bkc" href="#/b/'+bkOf(k)+'/k/'+k.n+'"><span class="bkt">كتاب '+esc(k.t)+'</span><span class="bkb" style="display:block;font-size:12px;color:#7b8894;margin-top:2px">'+esc(bkt(bkOf(k)))+'</span><span class="bkn">'+ar(k.n)+'</span></a>';
     });
     el('bgrid').innerHTML=o||'<div class="empty">لا كتاب ولا باب بهذا الاسم.</div>';
   }
