@@ -754,6 +754,7 @@ var MIRFAD_CAP=50*1024*1024; /* 50 ميجابايت */
 })();
 
 /* ================= كتب التراجم والطبقات (تحميل بالمقاطع) ================= */
+var DV='20261230e';
 var TST={},TD={},TQ=[],TRIJ=null;
 function tTrij(){if(!TRIJ)TRIJ=(typeof D!=='undefined'&&D&&D.trij)||{};return TRIJ}
 function tLoad(bk,cb){
@@ -761,7 +762,7 @@ function tLoad(bk,cb){
   if(TST[bk]==='loading'){TQ.push(cb);return}
   TST[bk]='loading';TQ=[cb];
   var b=bOf(bk);if(!b){TST[bk]='err';if(cb)cb(false);return}
-  fetch('tarajim/'+b.slug+'.m.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
+  fetch('tarajim/'+b.slug+'.m.json?v='+DV).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
     TD[bk]={m:m,ch:{},pend:{},names:null};
     TST[bk]='ok';var q=TQ;TQ=[];q.forEach(function(f){if(f)f(true)});
   }).catch(function(){TST[bk]='err';var q=TQ;TQ=[];q.forEach(function(f){if(f)f(false)})});
@@ -781,7 +782,7 @@ function tEnsure(bk,ks,cb){
     function done(o){if(!o)ok=false;if(--left<=0&&cb)cb(ok)}
     if(t.pend[k]){t.pend[k].push(done);return}
     t.pend[k]=[done];
-    fetch('tarajim/chunks/'+t.m.slug+'.'+k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
+    fetch('tarajim/chunks/'+t.m.slug+'.'+k+'.json?v='+DV).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
       t.ch[k]=rows;var q=t.pend[k]||[];delete t.pend[k];q.forEach(function(f){f(true)});
     }).catch(function(){var q=t.pend[k]||[];delete t.pend[k];q.forEach(function(f){f(false)})});
   });
@@ -875,7 +876,7 @@ function tNames(bk,cb){
   var parts=t.m.names||0,i=0,acc=[];
   function step(){
     if(i>=parts){t.names=acc;cb&&cb();return}
-    fetch('tarajim/chunks/'+t.m.slug+'.n'+i+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
+    fetch('tarajim/chunks/'+t.m.slug+'.n'+i+'.json?v='+DV).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
       for(var j=0;j<rows.length;j++)acc.push(rows[j]);
       i++;step();
     }).catch(function(){t.names=acc;cb&&cb()});
@@ -3163,7 +3164,7 @@ function scLoad(key,cb){
   if(SCC[key]===2){if(cb)cb(false);return}
   if(SCP[key]){if(cb)SCP[key].push(cb);return}
   SCP[key]=cb?[cb]:[];
-  fetch('sahih/chunks/'+key+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
+  fetch('sahih/chunks/'+key+'.json?v='+DV).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
     scMerge(o.t,o.r);SCC[key]=1;var q=SCP[key]||[];delete SCP[key];for(var i=0;i<q.length;i++)q[i](true);
   }).catch(function(){SCC[key]=2;var q=SCP[key]||[];delete SCP[key];for(var i=0;i<q.length;i++)q[i](false)});
 }
@@ -3192,7 +3193,7 @@ function sxLoad(cb){
   if(SXOK){if(cb)cb(true);return}
   if(SXL){if(cb)SXPEND.push(cb);return}
   SXL=1;SXPEND=cb?[cb]:[];
-  fetch('sahih/search.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
+  fetch('sahih/search.json?v='+DV).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
     for(var j=0;j<rows.length;j++){
       var r=rows[j],h=H[r[0]];if(!h)continue;
       if(r[3]!=null)h.b=r[3];
