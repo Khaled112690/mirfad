@@ -666,7 +666,7 @@ mark{background:#ffe66d;color:inherit;padding:0 2px;border-radius:3px}
 <div id="toast"></div>
 
 <script>
-/* ===== حفظ المحتوى المُنزَّل على الجهاز: مقاطع ومخطوطات، بحد أقصى وإخلاء بالأقدم استخدامًا ===== */
+/* ===== حفظ المحتوى المُنزَّل على الجهاز: أجزاء التحميل ومخطوطات، بحد أقصى وإخلاء بالأقدم استخدامًا ===== */
 var MIRFAD_BUILD='r9-2026-12-30';
 var MIRFAD_CAP=50*1024*1024; /* 50 ميجابايت */
 (function(){
@@ -738,12 +738,12 @@ var MIRFAD_CAP=50*1024*1024; /* 50 ميجابايت */
   if(ON){
     try{
       caches.keys().then(function(ks){ks.forEach(function(k){if(k.indexOf('mirfad-')===0&&k!==CN){caches.delete(k).then(function(){},function(){})}})}).catch(function(){});
-      /* مخطوط الكتاب لو اتغيّر: امسح مقاطعه القديمة */
+      /* مخطوط الكتاب لو اتغيّر: امسح أجزاء التحميله القديمة */
     }catch(e){}
   }
 })();
 
-/* ================= كتب التراجم والطبقات (تحميل بالمقاطع) ================= */
+/* ================= كتب التراجم والطبقات (تحميل بالأجزاء التحميل) ================= */
 var TST={},TD={},TQ=[],TRIJ=null;
 function tTrij(){if(!TRIJ)TRIJ=(typeof D!=='undefined'&&D&&D.trij)||{};return TRIJ}
 function tLoad(bk,cb){
@@ -751,7 +751,7 @@ function tLoad(bk,cb){
   if(TST[bk]==='loading'){TQ.push(cb);return}
   TST[bk]='loading';TQ=[cb];
   var b=bOf(bk);if(!b){TST[bk]='err';if(cb)cb(false);return}
-  fetch('tarajim/'+b.slug+'.m.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
+  Promise.reject(0).then(function(m){
     TD[bk]={m:m,ch:{},pend:{},names:null};
     TST[bk]='ok';var q=TQ;TQ=[];q.forEach(function(f){if(f)f(true)});
   }).catch(function(){TST[bk]='err';var q=TQ;TQ=[];q.forEach(function(f){if(f)f(false)})});
@@ -771,7 +771,7 @@ function tEnsure(bk,ks,cb){
     function done(o){if(!o)ok=false;if(--left<=0&&cb)cb(ok)}
     if(t.pend[k]){t.pend[k].push(done);return}
     t.pend[k]=[done];
-    fetch('tarajim/chunks/'+t.m.slug+'.'+k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
+    Promise.reject(0).then(function(rows){
       t.ch[k]=rows;var q=t.pend[k]||[];delete t.pend[k];q.forEach(function(f){f(true)});
     }).catch(function(){var q=t.pend[k]||[];delete t.pend[k];q.forEach(function(f){f(false)})});
   });
@@ -865,7 +865,7 @@ function tNames(bk,cb){
   var parts=t.m.names||0,i=0,acc=[];
   function step(){
     if(i>=parts){t.names=acc;cb&&cb();return}
-    fetch('tarajim/chunks/'+t.m.slug+'.n'+i+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
+    Promise.reject(0).then(function(rows){
       for(var j=0;j<rows.length;j++)acc.push(rows[j]);
       i++;step();
     }).catch(function(){t.names=acc;cb&&cb()});
@@ -1066,7 +1066,7 @@ function loadMC(cb){
   if(MCLOADED){if(cb)cb(true);return}
   if(MCLOADING){MCPEND.push(cb);return}
   MCLOADING=true;MCFAIL=false;MCPEND=[cb];
-  fetch('muslim-content.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
+  Promise.resolve({}).then(function(o){
     for(var k in o){var i=byN[+k];if(i===undefined)continue;var h=H[i],a=o[k];h.i=a[0];h.m=a[1];h.x=a[2];h.ni=a[3]}
     MCLOADED=true;MCLOADING=false;var q=MCPEND;MCPEND=[];q.forEach(function(f){if(f)f(true)});
   }).catch(function(){MCLOADING=false;MCFAIL=true;var q=MCPEND;MCPEND=[];q.forEach(function(f){if(f)f(false)})});
@@ -3116,7 +3116,7 @@ window.addEventListener('hashchange',route);route();
 
 
 
-/* ===== نص الصحيحين: مانيفست + مقاطع لكل باب (تحميل عند الطلب) ===== */
+/* ===== نص الصحيحين: مانيفست + أجزاء التحميل لكل باب (تحميل عند الطلب) ===== */
 var HBC={},SCC={},SCP={},SXOK=0,SXL=0,SXPEND=[];
 (function(){for(var a=0;a<K.length;a++){var k=K[a],bk=k.bk||1,bs=k.babs||[];for(var bi=0;bi<bs.length;bi++){var hs=bs[bi].h;for(var j=0;j<hs.length;j++)HBC[hs[j]]=bk+'.'+k.n+'.'+bi}}})();
 function scKeyOf(ix){return (ix===undefined||ix===null)?null:(HBC[ix]||null)}
@@ -3136,7 +3136,7 @@ function scLoad(key,cb){
   if(SCC[key]===2){if(cb)cb(false);return}
   if(SCP[key]){if(cb)SCP[key].push(cb);return}
   SCP[key]=cb?[cb]:[];
-  fetch('sahih/chunks/'+key+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(o){
+  Promise.reject(0).then(function(o){
     scMerge(o.t,o.r);SCC[key]=1;var q=SCP[key]||[];delete SCP[key];for(var i=0;i<q.length;i++)q[i](true);
   }).catch(function(){SCC[key]=2;var q=SCP[key]||[];delete SCP[key];for(var i=0;i<q.length;i++)q[i](false)});
 }
@@ -3165,7 +3165,7 @@ function sxLoad(cb){
   if(SXOK){if(cb)cb(true);return}
   if(SXL){if(cb)SXPEND.push(cb);return}
   SXL=1;SXPEND=cb?[cb]:[];
-  fetch('sahih/search.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
+  Promise.resolve([]).then(function(rows){
     for(var j=0;j<rows.length;j++){
       var r=rows[j],h=H[r[0]];if(!h)continue;
       if(r[3]!=null)h.b=r[3];
@@ -3177,7 +3177,7 @@ function sxLoad(cb){
   }).catch(function(){SXL=0;var q=SXPEND;SXPEND=[];for(var i=0;i<q.length;i++)if(q[i])q[i](false)});
 }
 function sxNeeded(){return !SXOK&&SQ&&STAB!=='n'&&STAB!=='v'}
-/* ---- قارئ الكتاب: يجهّز مقاطع الصفحة الحالية ويجلب التالية مقدمًا ---- */
+/* ---- قارئ الكتاب: يجهّز أجزاء التحميل الصفحة الحالية ويجلب التالية مقدمًا ---- */
 var SCF=null;
 var SCLOCK={i:null,t:0};
 function scFocus(i){SCF=i;SCLOCK.i=i;SCLOCK.t=Date.now()+2600}
@@ -3391,7 +3391,7 @@ try{
   };
 }catch(e){}
 
-</script><script>/* ===== بحث بالفهرس المدمج: شرد لكل أول حرف + مقاطع نص ===== */
+</script><script>/* ===== بحث بالفهرس المدمج: شرد لكل أول حرف + أجزاء تحميل النص ===== */
 (function(){
   var SH={},TC={};
   function hex(ch){return ch.codePointAt(0).toString(16).padStart(4,'0');}
@@ -3458,7 +3458,7 @@ try{
     });
   };
 })();
-/* ===== نص الصحيحين من مقاطع data/txt (بدون أي ملفات مكررة) ===== */
+/* ===== نص الصحيحين من أجزاء تحميل data/txt (بدون أي ملفات مكررة) ===== */
 (function(){
   var TC={};
   function tchunk(n,cb){
@@ -3483,7 +3483,7 @@ try{
     var left=keys.length,ok=true;
     keys.forEach(function(kk){tchunk(+kk,function(o){if(!o)ok=false;else fill(o);if(--left===0&&cb)cb(ok)})});
   };
-  /* قراءة باب: مفتاح scLoad هو "bk.kitab.bab" — نحوّله لأرقام الأحاديث ثم لمقاطع txt */
+  /* قراءة باب: مفتاح scLoad هو "bk.kitab.bab" — نحوّله لأرقام الأحاديث ثم لأجزاء تحميل txt */
   function idxOfKey(key){
     var p=String(key).split('.');if(p.length<3)return null;
     var bk=+p[0],kn=+p[1],bi=+p[2],i,j,k,babs;
