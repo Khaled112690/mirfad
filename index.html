@@ -3420,6 +3420,55 @@ try{
   };
 }catch(e){}
 
+/* ===== بطاقة الراوي: نص الترجمة من كتب الرجال ===== */
+try{
+  var TREF={'الكلاباذي':114,'التقريب':102,'تقريب التهذيب':102,'ابن النحات':113,'الكاشف':105,'تهذيب الكمال':104};
+  var _np0=narrPage;
+  narrPage=function(r,key,ri){
+    var res=_np0(r,key,ri);
+    try{
+      var ci=(ri&&RIJ)?RIJ.indexOf(ri):-1;
+      if(ci<0)return res
+      var pp=(RIJ[ci][3]||'').trim(), mm2=pp.match(/^(.+?)\s+(\d+)/);
+      if(!mm2)return res
+      var bk=TREF[mm2[1].trim()];
+      if(!bk)return res
+      var want=parseInt(mm2[2],10)-1;
+      var main=document.querySelector('.main');
+      if(!main)return res
+      var box=document.createElement('div');
+      box.className='card'; box.id='tbiocard';
+      box.innerHTML='<div class="cd-h">من كتب التراجم</div><div class="mnote">بيتحمّل…</div>';
+      main.appendChild(box);
+      function fail(t){box.innerHTML='<div class="cd-h">من كتب التراجم</div><div class="mnote">'+t+'</div>'}
+      tLoad(bk,function(ok){
+        if(!ok)return fail('تعذّر تحميل الكتاب.');
+        var m=TD[bk].m;
+        if(!(want>=0&&want<m.n))return fail('الرقم المسجّل ('+ar(want+1)+') بره مدى الكتاب.');
+        tEnsure(bk,[tChunkOf(m,want)],function(){
+          var e2=tEntry(bk,want);
+          if(!e2)return fail('مفيش مدخل عند الرقم ده.');
+          var b=bOf(bk)||{t:''};
+          var nm=plain(RIJ[ci][0]||''), ttl=plain(e2[1]||'');
+          var stop={'ابو':1,'ابي':1,'ابا':1,'بن':1,'ابن':1,'عبد':1,'ام':1};
+          var okn=false;
+          nm.split(' ').forEach(function(w){if(!okn&&w.length>2&&!stop[w]&&ttl.indexOf(w)>=0)okn=true});
+          var o='<div class="cd-h">من كتب التراجم</div>';
+          o+='<div class="mnote" style="margin-bottom:6px">'+esc(b.t)+' · المدخل '+ar(want+1)+'</div>';
+          if(!okn)o+='<div class="mnote" style="color:#b45309;margin-bottom:6px">الاسم في المدخل مختلف عن اسم الراوي — راجعه.</div>';
+          if(e2[1])o+='<div class="ptitle" style="font-size:19px;margin:6px 0">'+esc(e2[1])+'</div>';
+          if(e2[2])o+='<div class="stat">'+esc(tClean(e2[2]))+'</div>';
+          o+='<div class="matn tjtext" style="white-space:pre-line;line-height:2">'+esc(e2[3]||'')+'</div>';
+          o+='<div style="margin-top:12px"><a class="b2" href="#/b/'+bk+'/h/'+(want+1)+'">افتح الترجمة في الكتاب ›</a></div>';
+          box.innerHTML=o;
+        });
+      });
+    }catch(e){}
+    return res;
+  };
+}catch(e){}
+try{if(location.hash&&typeof route==='function')route()}catch(e){}
+
 </script><script>/* ===== قارئ التراجم: نفس هيكل قارئ الكتب مع شريط جانبي ===== */
 (function(){
   if(typeof viewTarjama!=='function')return;
