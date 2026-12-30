@@ -1,0 +1,913 @@
+{
+ "version": "r10",
+ "files": [
+  {
+   "f": "core.json",
+   "b": 890565
+  },
+  {
+   "f": "rij/000.json",
+   "b": 616151
+  },
+  {
+   "f": "ncard/000.json",
+   "b": 150366
+  },
+  {
+   "f": "rij/001.json",
+   "b": 406960
+  },
+  {
+   "f": "ncard/001.json",
+   "b": 120942
+  },
+  {
+   "f": "rij/002.json",
+   "b": 373546
+  },
+  {
+   "f": "ncard/002.json",
+   "b": 114745
+  },
+  {
+   "f": "rij/003.json",
+   "b": 312243
+  },
+  {
+   "f": "ncard/003.json",
+   "b": 88217
+  },
+  {
+   "f": "rij/004.json",
+   "b": 307085
+  },
+  {
+   "f": "ncard/004.json",
+   "b": 85772
+  },
+  {
+   "f": "rij/005.json",
+   "b": 401366
+  },
+  {
+   "f": "ncard/005.json",
+   "b": 157703
+  },
+  {
+   "f": "rij/006.json",
+   "b": 556150
+  },
+  {
+   "f": "ncard/006.json",
+   "b": 169553
+  },
+  {
+   "f": "rij/007.json",
+   "b": 766643
+  },
+  {
+   "f": "ncard/007.json",
+   "b": 81838
+  },
+  {
+   "f": "nar/00.json",
+   "b": 599250
+  },
+  {
+   "f": "nar/01.json",
+   "b": 271510
+  },
+  {
+   "f": "nar/02.json",
+   "b": 251774
+  },
+  {
+   "f": "nar/03.json",
+   "b": 556017
+  },
+  {
+   "f": "counts.json",
+   "b": 45877
+  },
+  {
+   "f": "hadiths/b1-00.json",
+   "b": 180938
+  },
+  {
+   "f": "hadiths/b1-01.json",
+   "b": 178398
+  },
+  {
+   "f": "hadiths/b1-02.json",
+   "b": 186655
+  },
+  {
+   "f": "hadiths/b1-03.json",
+   "b": 192625
+  },
+  {
+   "f": "hadiths/b1-04.json",
+   "b": 187029
+  },
+  {
+   "f": "hadiths/b1-05.json",
+   "b": 182880
+  },
+  {
+   "f": "hadiths/b1-06.json",
+   "b": 190446
+  },
+  {
+   "f": "hadiths/b1-07.json",
+   "b": 181072
+  },
+  {
+   "f": "hadiths/b1-08.json",
+   "b": 183670
+  },
+  {
+   "f": "hadiths/b1-09.json",
+   "b": 185484
+  },
+  {
+   "f": "hadiths/b1-10.json",
+   "b": 110089
+  },
+  {
+   "f": "hadiths/b2-00.json",
+   "b": 240503
+  },
+  {
+   "f": "hadiths/b2-01.json",
+   "b": 234490
+  },
+  {
+   "f": "hadiths/b2-02.json",
+   "b": 226869
+  },
+  {
+   "f": "hadiths/b2-03.json",
+   "b": 236352
+  },
+  {
+   "f": "hadiths/b2-04.json",
+   "b": 224985
+  },
+  {
+   "f": "hadiths/b2-05.json",
+   "b": 233055
+  },
+  {
+   "f": "hadiths/b2-06.json",
+   "b": 246231
+  },
+  {
+   "f": "hadiths/b2-07.json",
+   "b": 228692
+  },
+  {
+   "f": "hadiths/b2-08.json",
+   "b": 234698
+  },
+  {
+   "f": "hadiths/b2-09.json",
+   "b": 236438
+  },
+  {
+   "f": "hadiths/b2-10.json",
+   "b": 208448
+  },
+  {
+   "f": "kitabs/b1-k1.json",
+   "b": 1333
+  },
+  {
+   "f": "kitabs/b1-k2.json",
+   "b": 12916
+  },
+  {
+   "f": "kitabs/b1-k3.json",
+   "b": 13231
+  },
+  {
+   "f": "kitabs/b1-k4.json",
+   "b": 17632
+  },
+  {
+   "f": "kitabs/b1-k5.json",
+   "b": 4801
+  },
+  {
+   "f": "kitabs/b1-k6.json",
+   "b": 7456
+  },
+  {
+   "f": "kitabs/b1-k7.json",
+   "b": 9075
+  },
+  {
+   "f": "kitabs/b1-k8.json",
+   "b": 21607
+  },
+  {
+   "f": "kitabs/b1-k9.json",
+   "b": 18425
+  },
+  {
+   "f": "kitabs/b1-k10.json",
+   "b": 21633
+  },
+  {
+   "f": "kitabs/b1-k11.json",
+   "b": 7635
+  },
+  {
+   "f": "kitabs/b1-k12.json",
+   "b": 2825
+  },
+  {
+   "f": "kitabs/b1-k13.json",
+   "b": 6383
+  },
+  {
+   "f": "kitabs/b1-k14.json",
+   "b": 824
+  },
+  {
+   "f": "kitabs/b1-k15.json",
+   "b": 5240
+  },
+  {
+   "f": "kitabs/b1-k16.json",
+   "b": 3464
+  },
+  {
+   "f": "kitabs/b1-k17.json",
+   "b": 6407
+  },
+  {
+   "f": "kitabs/b1-k18.json",
+   "b": 5408
+  },
+  {
+   "f": "kitabs/b1-k19.json",
+   "b": 2755
+  },
+  {
+   "f": "kitabs/b1-k20.json",
+   "b": 591
+  },
+  {
+   "f": "kitabs/b1-k21.json",
+   "b": 4396
+  },
+  {
+   "f": "kitabs/b1-k22.json",
+   "b": 956
+  },
+  {
+   "f": "kitabs/b1-k23.json",
+   "b": 24949
+  },
+  {
+   "f": "kitabs/b1-k24.json",
+   "b": 24296
+  },
+  {
+   "f": "kitabs/b1-k25.json",
+   "b": 36835
+  },
+  {
+   "f": "kitabs/b1-k26.json",
+   "b": 2674
+  },
+  {
+   "f": "kitabs/b1-k27.json",
+   "b": 4096
+  },
+  {
+   "f": "kitabs/b1-k28.json",
+   "b": 5355
+  },
+  {
+   "f": "kitabs/b1-k29.json",
+   "b": 1260
+  },
+  {
+   "f": "kitabs/b1-k30.json",
+   "b": 20858
+  },
+  {
+   "f": "kitabs/b1-k31.json",
+   "b": 189
+  },
+  {
+   "f": "kitabs/b1-k32.json",
+   "b": 1447
+  },
+  {
+   "f": "kitabs/b1-k33.json",
+   "b": 2119
+  },
+  {
+   "f": "kitabs/b1-k34.json",
+   "b": 31306
+  },
+  {
+   "f": "kitabs/b1-k35.json",
+   "b": 2117
+  },
+  {
+   "f": "kitabs/b1-k36.json",
+   "b": 818
+  },
+  {
+   "f": "kitabs/b1-k37.json",
+   "b": 4617
+  },
+  {
+   "f": "kitabs/b1-k38.json",
+   "b": 1050
+  },
+  {
+   "f": "kitabs/b1-k39.json",
+   "b": 1902
+  },
+  {
+   "f": "kitabs/b1-k40.json",
+   "b": 2767
+  },
+  {
+   "f": "kitabs/b1-k41.json",
+   "b": 6161
+  },
+  {
+   "f": "kitabs/b1-k42.json",
+   "b": 2577
+  },
+  {
+   "f": "kitabs/b1-k43.json",
+   "b": 4156
+  },
+  {
+   "f": "kitabs/b1-k44.json",
+   "b": 4576
+  },
+  {
+   "f": "kitabs/b1-k45.json",
+   "b": 2551
+  },
+  {
+   "f": "kitabs/b1-k46.json",
+   "b": 7613
+  },
+  {
+   "f": "kitabs/b1-k47.json",
+   "b": 2552
+  },
+  {
+   "f": "kitabs/b1-k48.json",
+   "b": 1009
+  },
+  {
+   "f": "kitabs/b1-k49.json",
+   "b": 6602
+  },
+  {
+   "f": "kitabs/b1-k50.json",
+   "b": 1270
+  },
+  {
+   "f": "kitabs/b1-k51.json",
+   "b": 10409
+  },
+  {
+   "f": "kitabs/b1-k52.json",
+   "b": 16568
+  },
+  {
+   "f": "kitabs/b1-k53.json",
+   "b": 3128
+  },
+  {
+   "f": "kitabs/b1-k54.json",
+   "b": 5667
+  },
+  {
+   "f": "kitabs/b1-k55.json",
+   "b": 33751
+  },
+  {
+   "f": "kitabs/b1-k56.json",
+   "b": 18591
+  },
+  {
+   "f": "kitabs/b1-k57.json",
+   "b": 14935
+  },
+  {
+   "f": "kitabs/b1-k58.json",
+   "b": 6726
+  },
+  {
+   "f": "kitabs/b1-k59.json",
+   "b": 16038
+  },
+  {
+   "f": "kitabs/b1-k60.json",
+   "b": 37347
+  },
+  {
+   "f": "kitabs/b1-k61.json",
+   "b": 4709
+  },
+  {
+   "f": "kitabs/b1-k62.json",
+   "b": 7668
+  },
+  {
+   "f": "kitabs/b1-k63.json",
+   "b": 10148
+  },
+  {
+   "f": "kitabs/b1-k64.json",
+   "b": 27460
+  },
+  {
+   "f": "kitabs/b1-k65.json",
+   "b": 5445
+  },
+  {
+   "f": "kitabs/b1-k66.json",
+   "b": 11741
+  },
+  {
+   "f": "kitabs/b1-k67.json",
+   "b": 28910
+  },
+  {
+   "f": "kitabs/b1-k68.json",
+   "b": 29490
+  },
+  {
+   "f": "kitabs/b1-k69.json",
+   "b": 5917
+  },
+  {
+   "f": "kitabs/b1-k70.json",
+   "b": 5890
+  },
+  {
+   "f": "kitabs/b1-k71.json",
+   "b": 739
+  },
+  {
+   "f": "kitabs/b1-k72.json",
+   "b": 13762
+  },
+  {
+   "f": "kitabs/b1-k73.json",
+   "b": 5822
+  },
+  {
+   "f": "kitabs/b1-k74.json",
+   "b": 4682
+  },
+  {
+   "f": "kitabs/b1-k75.json",
+   "b": 2823
+  },
+  {
+   "f": "kitabs/b1-k76.json",
+   "b": 3747
+  },
+  {
+   "f": "kitabs/b1-k77.json",
+   "b": 17251
+  },
+  {
+   "f": "kitabs/b1-k78.json",
+   "b": 35776
+  },
+  {
+   "f": "kitabs/b1-k79.json",
+   "b": 4986
+  },
+  {
+   "f": "kitabs/b1-k80.json",
+   "b": 11292
+  },
+  {
+   "f": "kitabs/b1-k81.json",
+   "b": 12625
+  },
+  {
+   "f": "kitabs/b1-k82.json",
+   "b": 4032
+  },
+  {
+   "f": "kitabs/b1-k83.json",
+   "b": 11160
+  },
+  {
+   "f": "kitabs/b1-k84.json",
+   "b": 1986
+  },
+  {
+   "f": "kitabs/b1-k85.json",
+   "b": 7782
+  },
+  {
+   "f": "kitabs/b1-k86.json",
+   "b": 2244
+  },
+  {
+   "f": "kitabs/b1-k87.json",
+   "b": 17548
+  },
+  {
+   "f": "kitabs/b1-k88.json",
+   "b": 8712
+  },
+  {
+   "f": "kitabs/b1-k89.json",
+   "b": 5329
+  },
+  {
+   "f": "kitabs/b1-k90.json",
+   "b": 4203
+  },
+  {
+   "f": "kitabs/b1-k91.json",
+   "b": 12086
+  },
+  {
+   "f": "kitabs/b1-k92.json",
+   "b": 5227
+  },
+  {
+   "f": "kitabs/b1-k93.json",
+   "b": 17606
+  },
+  {
+   "f": "kitabs/b1-k94.json",
+   "b": 1369
+  },
+  {
+   "f": "kitabs/b1-k95.json",
+   "b": 1667
+  },
+  {
+   "f": "kitabs/b1-k96.json",
+   "b": 13335
+  },
+  {
+   "f": "kitabs/b1-k97.json",
+   "b": 23804
+  },
+  {
+   "f": "kitabs/b2-k1.json",
+   "b": 1445
+  },
+  {
+   "f": "kitabs/b2-k2.json",
+   "b": 17364
+  },
+  {
+   "f": "kitabs/b2-k3.json",
+   "b": 4647
+  },
+  {
+   "f": "kitabs/b2-k4.json",
+   "b": 5132
+  },
+  {
+   "f": "kitabs/b2-k5.json",
+   "b": 8992
+  },
+  {
+   "f": "kitabs/b2-k6.json",
+   "b": 9402
+  },
+  {
+   "f": "kitabs/b2-k7.json",
+   "b": 9295
+  },
+  {
+   "f": "kitabs/b2-k8.json",
+   "b": 2643
+  },
+  {
+   "f": "kitabs/b2-k9.json",
+   "b": 922
+  },
+  {
+   "f": "kitabs/b2-k10.json",
+   "b": 1485
+  },
+  {
+   "f": "kitabs/b2-k11.json",
+   "b": 4697
+  },
+  {
+   "f": "kitabs/b2-k12.json",
+   "b": 8159
+  },
+  {
+   "f": "kitabs/b2-k13.json",
+   "b": 7335
+  },
+  {
+   "f": "kitabs/b2-k14.json",
+   "b": 643
+  },
+  {
+   "f": "kitabs/b2-k15.json",
+   "b": 17754
+  },
+  {
+   "f": "kitabs/b2-k16.json",
+   "b": 4507
+  },
+  {
+   "f": "kitabs/b2-k17.json",
+   "b": 2667
+  },
+  {
+   "f": "kitabs/b2-k18.json",
+   "b": 2029
+  },
+  {
+   "f": "kitabs/b2-k19.json",
+   "b": 271
+  },
+  {
+   "f": "kitabs/b2-k20.json",
+   "b": 816
+  },
+  {
+   "f": "kitabs/b2-k21.json",
+   "b": 8082
+  },
+  {
+   "f": "kitabs/b2-k22.json",
+   "b": 608
+  },
+  {
+   "f": "kitabs/b2-k23.json",
+   "b": 812
+  },
+  {
+   "f": "kitabs/b2-k24.json",
+   "b": 804
+  },
+  {
+   "f": "kitabs/b2-k25.json",
+   "b": 709
+  },
+  {
+   "f": "kitabs/b2-k26.json",
+   "b": 2483
+  },
+  {
+   "f": "kitabs/b2-k27.json",
+   "b": 2415
+  },
+  {
+   "f": "kitabs/b2-k28.json",
+   "b": 1605
+  },
+  {
+   "f": "kitabs/b2-k29.json",
+   "b": 1687
+  },
+  {
+   "f": "kitabs/b2-k30.json",
+   "b": 783
+  },
+  {
+   "f": "kitabs/b2-k31.json",
+   "b": 7478
+  },
+  {
+   "f": "kitabs/b2-k32.json",
+   "b": 9045
+  },
+  {
+   "f": "kitabs/b2-k33.json",
+   "b": 2048
+  },
+  {
+   "f": "kitabs/b2-k34.json",
+   "b": 1645
+  },
+  {
+   "f": "kitabs/b2-k35.json",
+   "b": 6659
+  },
+  {
+   "f": "kitabs/b2-k36.json",
+   "b": 5821
+  },
+  {
+   "f": "kitabs/b2-k37.json",
+   "b": 1698
+  },
+  {
+   "f": "kitabs/b2-k38.json",
+   "b": 6000
+  },
+  {
+   "f": "kitabs/b2-k39.json",
+   "b": 773
+  },
+  {
+   "f": "kitabs/b2-k40.json",
+   "b": 952
+  },
+  {
+   "f": "kitabs/b2-k41.json",
+   "b": 274
+  },
+  {
+   "f": "kitabs/b2-k42.json",
+   "b": 774
+  },
+  {
+   "f": "kitabs/b2-k43.json",
+   "b": 6929
+  },
+  {
+   "f": "kitabs/b2-k44.json",
+   "b": 9293
+  },
+  {
+   "f": "kitabs/b2-k45.json",
+   "b": 7589
+  },
+  {
+   "f": "kitabs/b2-k46.json",
+   "b": 1744
+  },
+  {
+   "f": "kitabs/b2-k47.json",
+   "b": 1111
+  },
+  {
+   "f": "kitabs/b2-k48.json",
+   "b": 4102
+  },
+  {
+   "f": "kitabs/b2-k49.json",
+   "b": 463
+  },
+  {
+   "f": "kitabs/b2-k50.json",
+   "b": 1959
+  },
+  {
+   "f": "kitabs/b2-k51.json",
+   "b": 297
+  },
+  {
+   "f": "kitabs/b2-k52.json",
+   "b": 2945
+  },
+  {
+   "f": "kitabs/b2-k53.json",
+   "b": 3672
+  },
+  {
+   "f": "kitabs/b2-k54.json",
+   "b": 4705
+  },
+  {
+   "f": "kitabs/b2-k55.json",
+   "b": 3068
+  },
+  {
+   "f": "kitabs/b2-k56.json",
+   "b": 1445
+  },
+  {
+   "f": "si/0628.json",
+   "b": 39034
+  },
+  {
+   "f": "si/0627.json",
+   "b": 146784
+  },
+  {
+   "f": "si/064a.json",
+   "b": 15458
+  },
+  {
+   "f": "si/0639.json",
+   "b": 54178
+  },
+  {
+   "f": "si/0645.json",
+   "b": 33199
+  },
+  {
+   "f": "si/0633.json",
+   "b": 20805
+  },
+  {
+   "f": "si/0648.json",
+   "b": 20388
+  },
+  {
+   "f": "si/0631.json",
+   "b": 7351
+  },
+  {
+   "f": "si/0647.json",
+   "b": 10519
+  },
+  {
+   "f": "si/0634.json",
+   "b": 12092
+  },
+  {
+   "f": "si/0642.json",
+   "b": 6790
+  },
+  {
+   "f": "si/0641.json",
+   "b": 2904
+  },
+  {
+   "f": "si/062d.json",
+   "b": 15702
+  },
+  {
+   "f": "si/062c.json",
+   "b": 9069
+  },
+  {
+   "f": "si/0646.json",
+   "b": 5422
+  },
+  {
+   "f": "si/062e.json",
+   "b": 3861
+  },
+  {
+   "f": "si/0635.json",
+   "b": 2676
+  },
+  {
+   "f": "si/062f.json",
+   "b": 1442
+  },
+  {
+   "f": "si/0632.json",
+   "b": 6504
+  },
+  {
+   "f": "si/0637.json",
+   "b": 1616
+  },
+  {
+   "f": "si/062b.json",
+   "b": 1426
+  },
+  {
+   "f": "si/0644.json",
+   "b": 2804
+  },
+  {
+   "f": "si/063a.json",
+   "b": 1655
+  },
+  {
+   "f": "si/0643.json",
+   "b": 3878
+  },
+  {
+   "f": "si/0630.json",
+   "b": 933
+  },
+  {
+   "f": "si/062a.json",
+   "b": 789
+  },
+  {
+   "f": "si/0636.json",
+   "b": 225
+  },
+  {
+   "f": "si/0638.json",
+   "b": 61
+  }
+ ],
+ "counts": {
+  "rij_rows": 3776,
+  "nar_entries": 5198,
+  "hadiths": 15021,
+  "kitabs": 153,
+  "search_tokens": 2385,
+  "search_bytes": 427565
+ }
+}
