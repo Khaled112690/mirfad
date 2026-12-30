@@ -900,6 +900,7 @@ function viewTarjama(bk,n){
   o+='<div class="rdtools" id="rdtools"><button id="fsm" type="button" title="تصغير الخط">أ−</button><button id="fsp" type="button" title="تكبير الخط">أ+</button><button id="ntg" type="button">ليلي</button><button id="cpb" type="button">نسخ مع المصدر</button><button id="tpb" type="button">أدوات القراءة</button></div>';
   o+='<div id="tjbody"><div class="card empty">بيتحمّل…</div></div>';
   o+='<div class="rdnav2" id="rdnav2"><button id="pvb" type="button">‹ السابق</button><span class="pgc" id="pgc">'+ar(i+1)+' / '+ar(m.n)+'</span><button id="nxb" type="button">التالي ›</button></div>';
+  o+='<div class="rdpager" id="rdpager"><button id="pvb2" type="button">‹ السابق</button><span class="pgc" id="pgc2">'+ar(i+1)+' / '+ar(m.n)+'</span><button id="nxb2" type="button">التالي ›</button></div>';
   o+='</div></div>';
   o+='<div id="tjsdo" style="position:fixed;inset:0;background:rgba(10,20,28,.35);z-index:95;display:none"></div>';
   o+='<div class="rdbar" id="rdbar"><button id="rb1" type="button">الفهرس</button><button id="rb2" type="button">بحث</button><button id="rb3" type="button">أدوات القراءة</button><button id="rb4" type="button">الرواة</button></div>';
@@ -931,6 +932,10 @@ function viewTarjama(bk,n){
   if(el('rb4'))el('rb4').onclick=function(){location.hash='#/rn/'};
   if(el('pvb'))el('pvb').onclick=function(){if(i>0)location.hash='#/b/'+bk+'/h/'+i};
   if(el('nxb'))el('nxb').onclick=function(){if(i<m.n-1)location.hash='#/b/'+bk+'/h/'+(i+2)};
+  if(el('pvb2'))el('pvb2').onclick=function(){if(i>0)location.hash='#/b/'+bk+'/h/'+i};
+  if(el('nxb2'))el('nxb2').onclick=function(){if(i<m.n-1)location.hash='#/b/'+bk+'/h/'+(i+2)};
+  if(el('pvb2'))el('pvb2').disabled=(i<=0);
+  if(el('nxb2'))el('nxb2').disabled=(i>=m.n-1);
   if(el('pvb'))el('pvb').disabled=(i<=0);
   if(el('nxb'))el('nxb').disabled=(i>=m.n-1);
   var _fs=parseInt(localStorage.getItem('tjfs')||'19',10)||19;
