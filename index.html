@@ -487,50 +487,57 @@ body.night .hnum2{background:#18232C;color:var(--ink)}
 
 
 /* ===== about page ===== */
-.abwrap{max-width:760px;margin:0 auto}
-.abhero{background:linear-gradient(180deg,#284459,#20364a);color:#fff;border-radius:16px;padding:22px 20px 18px;margin:0 0 14px}
-.abhero h1{font-family:Amiri,serif;font-size:30px;line-height:1.7;margin:0 0 8px;color:#fff;font-weight:700}
-.abhero p{margin:0;font-size:14.5px;line-height:2;color:#DCE4EA}
-.abstats{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
+.abwrap{max-width:780px;margin:0 auto}
+.abhero{background:linear-gradient(180deg,#284459,#20364a);color:#fff;border-radius:16px;padding:24px 22px 20px;margin:0 0 14px}
+.abhero h1{font-family:Amiri,serif;font-size:32px;line-height:1.7;margin:0 0 10px;color:#fff;font-weight:700}
+.abhero p{margin:0;font-size:15px;line-height:2;color:#DCE4EA;text-align:start}
+.abstats{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0}
 .abstat{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:6px 10px;font-size:12.5px;color:#EDF2F5}
 .abstat b{font-weight:600;color:#fff}
-.absec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 4px;margin:0 0 12px}
-.absec h2{font-family:Amiri,serif;font-size:21px;line-height:1.7;margin:0 0 10px;color:var(--navy);font-weight:700;display:flex;align-items:center;gap:8px}
+.absec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;margin:0 0 12px}
+.absec h2{font-family:Amiri,serif;font-size:22px;line-height:1.7;margin:0 0 12px;color:var(--navy);font-weight:700;display:flex;align-items:center;gap:8px}
 .absec h2::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
 .absec ul{margin:0;padding:0 4px 0 0;list-style:none}
-.absec li{position:relative;font-size:14.5px;line-height:2;color:var(--ink);padding:0 15px 0 0;margin:0 0 9px}
+.absec li{position:relative;font-size:14.5px;line-height:2;color:var(--ink);padding:0 15px 0 0;margin:0 0 10px;text-align:start}
 .absec li::before{content:'';position:absolute;right:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--btn)}
 .absec li b{color:var(--navy);font-weight:600}
+.abtools{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 10px}
+.abtool{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px;color:var(--navy);background:#FBFCFD;line-height:1.6}
+.abtab{width:100%;border-collapse:collapse;margin:0 0 10px}
+.abtab th{font-size:12.5px;font-weight:600;color:var(--dim);text-align:start;padding:6px 10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.abtab td{padding:12px 10px;border-bottom:1px solid #EDF1F3;vertical-align:top;line-height:1.85;font-size:14px;color:var(--ink);text-align:start}
+.abtab tbody tr:last-child td{border-bottom:0}
+.abtab .abitem{font-weight:600;color:var(--navy);font-size:14.5px;width:30%}
+.abtab .abdesc{color:var(--dim);font-size:13.5px}
+.abtab .abstc{width:110px;white-space:nowrap}
+.abst{display:inline-block;font-size:11.5px;padding:3px 10px;border-radius:999px;white-space:nowrap;font-weight:600}
+.abst.done{background:#E6F2EA;color:#1F6B43}
+.abst.now{background:#FBF0DA;color:#7A4E0C}
+.abst.next{background:#EBF0F4;color:#52636F}
 .abfoot{font-size:12.5px;line-height:2;color:var(--dim);text-align:center;padding:4px 0 16px}
 body.night .absec{background:#18232C}
+body.night .abtool{background:#1D2A34;border-color:#2C3B47}
+body.night .abtab td{border-bottom-color:#26343F}
+body.night .abst.done{background:#1E3A2B;color:#8FD3AC}
+body.night .abst.now{background:#3A2E17;color:#E3B871}
+body.night .abst.next{background:#22303B;color:#A7B7C2}
 @media(max-width:1024px){
   .abhero{border-radius:14px;padding:18px 16px 16px}
   .abhero h1{font-size:26px}
-  .absec{padding:14px 14px 2px}
+  .abhero p{font-size:14px}
+  .absec{padding:14px 14px 4px}
   .absec h2{font-size:19px}
   .absec li{font-size:14px}
 }
-
-/* ===== larger chapter titles + soft edge fade ===== */
-.babh{margin:28px 0 10px;padding:0 0 9px;border-bottom:1px solid var(--line)}
-.rdks{margin:30px 0 8px}
-.rdfade{flex:none;height:20px;margin-top:-20px;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.9) 62%,#fff 100%)}
-body.night .rdfade{background:linear-gradient(to bottom,rgba(24,35,44,0) 0%,rgba(24,35,44,.86) 58%,#18232C 100%)}
-@media(max-width:1024px){
-  .babh{font-size:21px;line-height:1.8;margin:24px 0 9px}
-  .rdks{margin:26px 0 6px}
-  .rdfade{height:18px;margin-top:-18px}
-}
-
-/* ===== narrator list on small screens ===== */
 @media(max-width:640px){
-  .ntab th:nth-child(2),.ntab td:nth-child(2){display:none}
-  .ntab th,.ntab td{padding:9px 5px}
-  .ntab td{font-size:13.5px}
-  .ntab .nm2{font-size:15px;line-height:1.65}
-  .ntab .nc{font-size:12.5px}
-  .ncard{padding:12px}
+  .abtab thead{display:none}
+  .abtab,.abtab tbody{display:block;width:auto}
+  .abtab tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:var(--card)}
+  .abtab td{display:block;border:0;padding:0;width:auto}
+  .abtab .abitem{order:1;flex:1 1 auto;font-size:15px;line-height:1.8}
+  .abtab .abstc{order:2;flex:0 0 auto;width:auto;white-space:nowrap}
+  .abtab .abdesc{order:3;flex:1 0 100%;margin-top:4px;font-size:13px;line-height:1.9;color:var(--dim)}
+  body.night .abtab tr{background:#18232C;border-color:#2C3B47}
 }
 
 </style></head><body>
@@ -579,7 +586,7 @@ function uH(bk,n){return '#/b/'+bk+'/h/'+n}
 function uK(bk,kn){return '#/b/'+bk+'/k/'+kn}
 function uKB(bk,kn,bi){return '#/b/'+bk+'/k/'+kn+'/b/'+bi}
 function bStats(id){var ks=K.filter(function(k){return bkOf(k)===id}),h=0,b=0,kb=0;
-  ks.forEach(function(k){kb++;b+=k.babs.length;k.babs.forEach(function(x){h+=x.h.length})});
+  ks.forEach(function(k){kb++;k.babs.forEach(function(x){if(x.h&&x.h.length){b++;h+=x.h.length}})});
   return {k:kb,h:h,b:b}}
 function disp(k){var r=NAR[k];return r?(r.n||k):k}
 function rnm(x){return (x&&(x[20]||x[0]))||''}
@@ -1941,39 +1948,66 @@ function exportPdf(){
   setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('printing')},600)},150);
 }
 function abStat(v,t){return '<span class="abstat"><b>'+ar(v)+'</b> '+t+'</span>'}
+function abRow(item,st,cls,desc){
+  return '<tr><td class="abitem">'+item+'</td><td class="abstc"><span class="abst '+cls+'">'+st+'</span></td><td class="abdesc">'+desc+'</td></tr>';
+}
+function abTable(head,rows){
+  return '<table class="abtab"><thead><tr><th>البند</th><th>الحالة</th><th>الوصف</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
 function viewAbout(){
-  var pgs={},pn=0;
+  var pgs={},pn=0,tb=0;
   H.forEach(function(h){var p=pageOf(h);if(p&&!pgs[p]){pgs[p]=1;pn++}});
+  K.forEach(function(k){k.babs.forEach(function(b){if(b.h&&b.h.length)tb++})});
   var out='<div class="abwrap">';
   out+='<div class="abhero"><h1>عن المِرفَد</h1>'+
-    '<p>المِرفَد قارئ لصحيح البخاري يعمل في ملف واحد دون اتصال بالإنترنت: النص كاملًا بترقيم يطابق المطبوع، بلا حذف ولا اختصار، مع أسانيده ورواته وتخريجه.</p>'+
-    '<div class="abstats">'+abStat(H.length,'حديثًا')+abStat(K.length,'كتابًا')+abStat(pn,'صفحة')+abStat(RIJ.length,'ترجمة راوٍ')+'</div></div>';
-  out+='<section class="absec"><h2>الهدف</h2><ul>'+
-    '<li>أن يكون نص صحيح البخاري كاملًا بين يديك، بترقيم يطابق الطبعة، دون تدخّل في النص.</li>'+
-    '<li>أن تكون القراءة مريحة: صفحة المصدر وحدها في الشاشة، وخط كبير واضح، ووضع ليلي.</li>'+
-    '<li>أن تصل إلى الحديث بالرقم أو بالكلمة أو بالراوي أو بالباب من غير تعقيد.</li>'+
-    '<li>أن يظهر إسناد الحديث وطرقه ومداره، وتُوصل ترجمة كل راوٍ بالأحاديث التي رواها.</li>'+
-    '<li>أن يعمل كل ذلك دون إنترنت ودون حساب، وألا يجمع شيئًا عن قارئه.</li>'+
+    '<p>المِرفَد مشروعٌ لجمع السنة النبوية كلها، ثم آثار الصحابة والتابعين وتابعي التابعين، ثم بناء أدواتٍ تُعين المحققين والباحثين وطلاب العلم على الوصول إلى النص، ومعرفة طريقه، والحكم عليه.</p>'+
+    '<div class="abstats">'+abStat(H.length,'حديثًا')+abStat(K.length,'كتابًا')+abStat(tb,'بابًا')+abStat(pn,'صفحة')+abStat(RIJ.length,'ترجمة راوٍ')+'</div></div>';
+
+  out+='<section class="absec"><h2>الرؤية</h2><ul>'+
+    '<li><b>جمع السنة:</b> النصوص كلها، لا كتابًا واحدًا. بدأنا بصحيح البخاري، وتأتي بقية كتب السنة على النهج نفسه: نصٌّ كامل، وترقيمٌ يطابق المطبوع، بلا اختصار ولا تدخّل.</li>'+
+    '<li><b>ثم علوم السلف:</b> آثار الصحابة والتابعين وتابعي التابعين، موصولةً بأصحابها ومرتبطةً بتراجمهم، حتى تُقرأ السنة في سياقها العلمي.</li>'+
+    '<li><b>ثم أدوات العمل:</b> ما يحتاجه المحقق والباحث وطالب العلم في عمله اليومي: تخريج الحديث والأثر، والوصول إلى تراجم الرواة، ومعرفة مدار الحديث، ومقارنة الروايات، وأحكام الأئمة النقاد.</li>'+
     '</ul></section>';
-  out+='<section class="absec"><h2>ما تم إنجازه</h2><ul>'+
-    '<li><b>النص:</b> صحيح البخاري كاملًا مع التشكيل، ورقم الحديث قبل إسناده، والمتن بين «...»، و«صلى الله عليه وسلم» مكتوبة كاملة.</li>'+
-    '<li><b>القراءة:</b> تصفّح صفحة بصفحة بعدّاد صفحة المصدر، وأزرار تقليب وسحب بالإصبع وأسهم الكيبورد، وتحكّم في حجم الخط، ووضع ليلي.</li>'+
-    '<li><b>الوصول:</b> بحث يتجاهل التشكيل في المتون والأسانيد والعناوين، وبحث برقم الحديث، وفهرس للكتب والأبواب.</li>'+
-    '<li><b>الإسناد:</b> خريطة سند لكل حديث، وصفحة «الطرق والمدار» تجمع طرقه وتُبيّن مداره.</li>'+
-    '<li><b>الرواة:</b> صفحة لكل راوٍ فيها ترجمته وشيوخه وتلاميذه وأحاديثه، مع توحيد صور الاسم الواحد في صفحة واحدة.</li>'+
-    '<li><b>العمل اليومي:</b> نسخ الحديث مع مصدره، ودفتر بحث محفوظ على الجهاز، وصفحة لمراجعة مواضع الاستخراج التي تحتاج تدقيقًا.</li>'+
-    '</ul></section>';
-  out+='<section class="absec"><h2>ما يجري العمل عليه الآن</h2><ul>'+
-    '<li>مراجعة مواضع الاستخراج المشكوك فيها حديثًا حديثًا، وتصحيح ما يثبت خطؤه.</li>'+
-    '<li>ضبط تراجم الرواة وربط صور الاسم الواحد التي لم تُحسم بعد.</li>'+
-    '<li>تحسين القراءة والتصفّح على الشاشات الصغيرة.</li>'+
-    '</ul></section>';
-  out+='<section class="absec"><h2>ما سيأتي لاحقًا</h2><ul>'+
-    '<li>التوسّع في كتب الحديث الأخرى على النهج نفسه.</li>'+
-    '<li>تصدير الحديث صورةً ومشاركته.</li>'+
-    '<li>بحث متقدّم يجمع بين الراوي والكتاب والموضوع.</li>'+
-    '<li>تثبيت التطبيق على الجهاز ليعمل دون اتصال من الشاشة الرئيسية.</li>'+
-    '</ul></section>';
+
+  out+='<section class="absec"><h2>الأدوات المستهدفة</h2><div class="abtools">'+
+    ['تخريج الأحاديث والآثار','تراجم الرواة','مدار الحديث','مقارنة الروايات','أحكام الأئمة النقاد','خريطة السند','البحث في المتون والأسانيد','دفتر البحث والتصدير','مراجعة الاستخراج']
+      .map(function(t){return '<span class="abtool">'+t+'</span>'}).join('')+
+    '</div></section>';
+
+  out+='<section class="absec"><h2>ما انتهى</h2>'+
+    abTable('done',
+      abRow('نص صحيح البخاري','منتهٍ','done','النص كاملًا مع التشكيل: '+ar(H.length)+' حديثًا في '+ar(K.length)+' كتابًا و'+ar(tb)+' بابًا، ورقم الحديث قبل إسناده.')+
+      abRow('تصفّح صفحة بصفحة','منتهٍ','done','صفحة المصدر وحدها في الشاشة ('+ar(pn)+' صفحة)، مع عدّاد وأزرار تقليب وسحب بالإصبع.')+
+      abRow('البحث','منتهٍ','done','بحث في المتون والأسانيد والعناوين يتجاهل التشكيل، وبحث برقم الحديث.')+
+      abRow('خريطة السند','منتهٍ','done','سلسلة الإسناد لكل حديث، وأسماء الرواة فيها روابط إلى تراجمهم.')+
+      abRow('الطرق والمدار','منتهٍ','done','جمع طرق الحديث وبيان مداره من مجموع الأسانيد.')+
+      abRow('تراجم الرواة','منتهٍ','done','صفحة لكل راوٍ: الترجمة، وشيوخه وتلاميذه، وأحاديثه في الكتاب.')+
+      abRow('توحيد صيغ الأسماء','منتهٍ','done','ضم صيغ الراوي الواحد في صفحة واحدة، فلم يبقَ الاسم الواحد صفحاتٍ متفرقة.')+
+      abRow('أعداد الشيوخ والتلاميذ','منتهٍ','done','محسوبة من جميع أسانيد الكتاب بعد التوحيد، بلا سقف ولا اختصار.')+
+      abRow('أدوات القارئ','منتهٍ','done','نسخ الحديث مع مصدره، ودفتر بحث محفوظ على الجهاز، ووضع ليلي، وتحكم في حجم الخط.')+
+      abRow('صفحة مراجعة الاستخراج','منتهٍ','done','مواضع الاستخراج المشكوك فيها مجموعةً في صفحة واحدة للمراجعة.')
+    )+'</section>';
+
+  out+='<section class="absec"><h2>ما نعمل عليه الآن</h2>'+
+    abTable('now',
+      abRow('مراجعة أخطاء الاستخراج','جارٍ','now','فحص المواضع المشكوك فيها حديثًا حديثًا، وتصحيح ما يثبت خطؤه.')+
+      abRow('ضبط تراجم الرواة','جارٍ','now','استكمال التراجم، وربط صور الاسم الواحد التي لم تُحسم بعد.')+
+      abRow('القراءة على الشاشات الصغيرة','جارٍ','now','ضبط العناوين وأحجام الخط وحدود التمرير على الموبايل.')+
+      abRow('تدقيق الأعداد','جارٍ','now','مطابقة أعداد الأحاديث والشيوخ والتلاميذ على الأسانيد بعد كل دفعة تصحيح.')+
+      abRow('توسيع العرض','جارٍ','now','تحسين عرض القوائم والجداول لتقرأ على الهاتف كما تُقرأ على الحاسوب.')
+    )+'</section>';
+
+  out+='<section class="absec"><h2>ما سنعمل عليه</h2>'+
+    abTable('next',
+      abRow('بقية كتب السنة','المرحلة القادمة','next','الصحيحان والسنن والمسانيد على النهج نفسه: نص كامل وترقيم المطبوع.')+
+      abRow('آثار الصحابة والتابعين','المرحلة القادمة','next','جمع الآثار وترقيمها وربطها بأصحابها وتراجمهم.')+
+      abRow('التخريج الموسّع','لاحقًا','next','نسبة الحديث والأثر إلى مصادرهما ومواضعهما في كتب السنة.')+
+      abRow('مقارنة الروايات','لاحقًا','next','مقابلة ألفاظ الحديث بين الطرق والروايات وإبراز الفروق بينها.')+
+      abRow('أحكام الأئمة النقاد','لاحقًا','next','ربط الحديث بأحكام التصحيح والتضعيف والتعليل عند الأئمة.')+
+      abRow('أدوات الباحث','لاحقًا','next','تصدير ومشاركة وملاحظات ومراجع، وربط المواضع بعضها ببعض.')+
+      abRow('العمل دون اتصال','لاحقًا','next','تثبيت التطبيق على الجهاز من الشاشة الرئيسية.')
+    )+'</section>';
+
   out+='<div class="abfoot">المِرفَد أداة قراءة ودراسة، ولا يُغني عن المطبوع المحقَّق ولا عن سؤال أهل العلم.<br>آخر تحديث لهذه الصفحة: ٣٠ ديسمبر ٢٠٢٦.</div>';
   out+='</div>';
   render('',out);
