@@ -61,7 +61,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
     <h1>تقدّم العمل — مِرفَد الحديث</h1>
     <p class="stamp"><span class="dot" aria-hidden="true"></span><span id="updated">آخر تحديث: …</span><span id="ago"></span></p>
     <div class="total">
-      <div class="row"><span>متوسط التقدّم في كل المشاريع</span><span class="big" id="avg">٠٪</span></div>
+      <div class="row"><span>متوسط التقدّم في المشاريع</span><span class="big" id="avg">٠٪</span></div>
       <div class="bar"><i id="avgbar"></i></div>
     </div>
   </div>
@@ -76,67 +76,67 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
     <ul class="tools" id="tools"></ul>
   </section>
   <section>
-    <h2>قرارات واقفة عند خالد</h2>
+    <h2>قرارات معلّقة عند خالد</h2>
     <ul class="decisions" id="decisions"></ul>
   </section>
 </main>
 <footer class="wrap">
-  <div>الأرقام بتتقرأ من <span dir="ltr">progress.json</span> في نفس المسار، والصفحة بتسأل عليه كل ٣٠ ثانية من غير ما تعمل refresh.</div>
+  <div>تُقرأ الأرقام من <span dir="ltr">progress.json</span> في المسار نفسه، وتتحقّق الصفحة منه كل ٣٠ ثانية دون إعادة تحميل.</div>
   <div id="stale"></div>
 </footer>
 
 <!--fallback-start-->
 <script id="fallback" type="application/json">{
- "updated_at": "2026-12-30T03:45:00+02:00",
+ "updated_at": "2026-12-30T03:56:00+02:00",
  "projects": [
   {
    "name": "تطبيق المِرفَد (الواجهة والقراءة)",
    "percent": 93,
    "status": "منشور",
-   "last_move": "٠٣:٤٤ — شاشة القراءة الجديدة اتنشرت على الموقع",
-   "note": "٧٤٠٥ حديث · ٩٧ كتاب · ٣٤٦٧ بابًا. فاضل: التخريج على الموبايل (شيت ولا عمود) ومراجعة بقية الشاشات."
+   "last_move": "٠٣:٤٤ — نُشرت شاشة القراءة الجديدة على الموقع",
+   "note": "٧٤٠٥ أحاديث · ٩٧ كتابًا · ٣٤٦٧ بابًا. المتبقي: التخريج على الهاتف (لوحة سفلية أم عمود دائم) ومراجعة بقية الشاشات."
   },
   {
    "name": "قائمة الرواة وتوحيد الصيغ",
    "percent": 80,
-   "status": "جاري",
-   "last_move": "٠٣:٤٤ — التوحيد بقى شغّال في صفحة الراوي والبحث والقوائم",
-   "note": "٢٩٣٨ صفًا موحّدًا و٣٩٣٩ صيغة اسم. فاضل: مراجعة الأسماء المفردة (عبد الله، محمد، يحيى...)."
+   "status": "جارٍ",
+   "last_move": "٠٣:٤٤ — أصبح توحيد الصيغ فعّالًا في صفحة الراوي والبحث والقوائم",
+   "note": "٢٩٣٨ صفًّا موحّدًا و٣٩٣٩ صيغة اسم. المتبقي: مراجعة الأسماء المفردة (عبد الله، محمد، يحيى...)."
   },
   {
    "name": "ربط رجال البخاري بكتب الرجال",
    "percent": 49,
-   "status": "جاري",
-   "last_move": "٠٣:٤٤ — الجدول المنشور فيه ١٤٣٢ ترجمة مربوطة",
-   "note": "١٤٣٢ من ٢٩٣٨ لهم ترجمة (الكلاباذي ١٣١٠ · ابن النحات ١٢٢). فاضل ١٥٠٦ بلا ترجمة."
+   "status": "جارٍ",
+   "last_move": "٠٣:٤٤ — الجدول المنشور يضم ١٤٣٢ ترجمة موصولة",
+   "note": "١٤٣٢ من ٢٩٣٨ لهم ترجمة (الكلاباذي ١٣١٠ · ابن النحات ١٢٢). المتبقي ١٥٠٦ بلا ترجمة."
   },
   {
    "name": "تفريغ طبعة بيت السنة",
    "percent": 100,
    "status": "مكتمل",
    "last_move": "٢٩ ديسمبر — اكتمل التفريغ",
-   "note": "٢٠١٩ صفحة، نص متصل بلا فجوة."
+   "note": "٢٠١٩ صفحة، نص متصل دون فجوة."
   },
   {
    "name": "مصادر كتب الرجال",
    "percent": 64,
-   "status": "جاري",
-   "last_move": "١٢:٠٥ — المعلم بشيوخ البخاري اتسحب واتحلّل",
-   "note": "٤ كتب اتفكّت كاملة: الكاشف · التاريخ الكبير · الجرح والتعديل · الثقات، وتهذيب الكمال جزئيًا (١٤٣٥ ترجمة). فاضل: تهذيب التهذيب وتقريب التهذيب."
+   "status": "جارٍ",
+   "last_move": "١٢:٠٥ — سُحب «المعلّم بشيوخ البخاري ومسلم» وجرى تحليله",
+   "note": "٤ كتب مكتملة: الكاشف · التاريخ الكبير · الجرح والتعديل · الثقات، وتهذيب الكمال جزئيًّا (١٤٣٥ ترجمة). المتبقي: تهذيب التهذيب وتقريب التهذيب."
   },
   {
    "name": "سجل المشروع",
    "percent": 100,
    "status": "مكتمل",
-   "last_move": "٠١:٢٤ — النسخة المصحّحة (٤ صفحات)",
-   "note": "أربع صفحات. محتاج طبعة جديدة بعد شغل النهاردة."
+   "last_move": "٠١:٢٤ — النسخة المصححة (٤ صفحات)",
+   "note": "أربع صفحات. يحتاج طبعة جديدة بعد أعمال اليوم."
   },
   {
    "name": "مزوّد النموذج المجاني (Gemini + Groq)",
    "percent": 100,
    "status": "مكتمل",
    "last_move": "٠١:٤٠ — تجربة مطابقة ١٥٠ اسمًا",
-   "note": "Gemini ٢٠/يوم · Groq ١٠٠/يوم، الاتنين شغّالين. المردود ٢–٣٪ فاتحسب في مشروع الربط."
+   "note": "Gemini ٢٠ طلبًا يوميًّا · Groq ١٠٠ طلب يوميًّا، وكلاهما يعمل. المردود ٢–٣٪ محسوب في مشروع الربط."
   }
  ],
  "tools": [
@@ -154,11 +154,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
   },
   {
    "name": "Gemini 2.5-flash-lite",
-   "note": "٢٠ طلبًا في اليوم"
+   "note": "٢٠ طلبًا يوميًّا"
   },
   {
    "name": "Groq gpt-oss-120b",
-   "note": "١٠٠ طلب في اليوم"
+   "note": "١٠٠ طلب يوميًّا"
   },
   {
    "name": "Claude",
@@ -167,15 +167,15 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
  ],
  "decisions": [
   {
-   "text": "شيت التخريج على الموبايل: زر ولا دايم",
+   "text": "شريط التخريج على الهاتف: زر عارض أم عمود دائم",
    "state": "مفتوح"
   },
   {
-   "text": "مفتاح Claude: شحن ولا مجاني",
+   "text": "مفتاح Claude: شحن أم الاكتفاء بالمزوّد المجاني",
    "state": "مفتوح"
   },
   {
-   "text": "التخريج: شاشة مستقلة ولا عمود تحت الفهرس؟",
+   "text": "التخريج: شاشة مستقلة أم عمود تحت الفهرس؟",
    "state": "مفتوح"
   }
  ]
@@ -209,18 +209,18 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
     var t = Date.parse(iso);
     if (isNaN(t)) return '';
     var s = Math.max(0, Math.round((Date.now() - t) / 1000));
-    if (s < 45) return 'دلوقتي';
+    if (s < 45) return 'الآن';
     var m = Math.round(s / 60);
-    if (m < 60) return 'قبل ' + AR(m) + (m === 1 ? ' دقيقة' : (m === 2 ? ' دقيقتين' : (m <= 10 ? ' دقايق' : ' دقيقة')));
+    if (m < 60) return 'قبل ' + AR(m) + (m === 1 ? ' دقيقة' : (m === 2 ? ' دقيقتين' : (m <= 10 ? ' دقائق' : ' دقيقة')));
     var h = Math.round(m / 60);
     if (h < 24) return 'قبل ' + AR(h) + (h === 1 ? ' ساعة' : (h === 2 ? ' ساعتين' : (h <= 10 ? ' ساعات' : ' ساعة')));
     var dd = Math.round(h / 24);
-    return 'قبل ' + AR(dd) + (dd === 1 ? ' يوم' : (dd === 2 ? ' يومين' : ' أيام'));
+    return 'قبل ' + AR(dd) + (dd === 1 ? ' يوم' : (dd === 2 ? ' يومين' : (dd <= 10 ? ' أيام' : ' يومًا')));
   }
   function chipClass(state){
     var s = String(state || '');
-    if (/مسلَّم|مكتمل|خلص|تم|منشور|شغّال/.test(s)) return 'chip ok';
-    if (/بانتظار|معلّق|مفتوح|واقف/.test(s)) return 'chip wait';
+    if (/مسلَّم|مكتمل|منشور|يعمل|جاهز/.test(s)) return 'chip ok';
+    if (/بانتظار|معلّق|مفتوح/.test(s)) return 'chip wait';
     return 'chip';
   }
 
@@ -307,7 +307,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
       }
       mv.innerHTML = '';
       if (pr.last_move){
-        mv.appendChild(el('span','clk','آخر حركة:'));
+        mv.appendChild(el('span','clk','آخر إجراء:'));
         mv.appendChild(el('span', null, pr.last_move));
       }
       note.textContent = pr.note || '';
@@ -333,7 +333,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
     });
 
     if (!live){
-      staleBox.appendChild(el('span','stale','نسخة محفوظة في الصفحة — آخر تحديث مؤكد'));
+      staleBox.appendChild(el('span','stale','نسخة محفوظة في الصفحة — آخر تحديث موثَّق'));
     }
     first = false;
     document.getElementById('ago').setAttribute('data-ts', data.updated_at || '');
@@ -351,7 +351,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
     fetch('progress.json?ts=' + Date.now(), {cache:'no-store'})
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(data){ render(data, true); })
-      .catch(function(){ /* نسيب آخر نسخة معروضة */ })
+      .catch(function(){ /* نُبقي آخر نسخة معروضة */ })
       .then(function(){ loading = false; });
   }
 
