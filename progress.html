@@ -37,6 +37,8 @@ h2:before{content:'';width:6px;height:19px;background:var(--gold);border-radius:
 .chip{font-size:13px;padding:1px 10px;border-radius:999px;background:#eef1f4;color:var(--dim);border:1px solid var(--line);line-height:1.9}
 .chip.ok{background:#e8f0ef;color:var(--ok);border-color:#d3e2e0}
 .chip.wait{background:#f6efe2;color:var(--gold);border-color:#ecdfc6}
+.card.review .pct,.card.review .bar{display:none}
+.card.review{border-style:dashed}
 .bar{height:9px;background:var(--line);border-radius:999px;overflow:hidden;margin:0 0 11px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--navy),#3f6a86);border-radius:999px;transition:width 1.1s cubic-bezier(.22,.8,.3,1)}
 .move{margin:0;font-size:14.5px;color:var(--dim);display:flex;gap:6px;align-items:flex-start}
@@ -87,14 +89,14 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
 
 <!--fallback-start-->
 <script id="fallback" type="application/json">{
- "updated_at": "2026-12-30T10:35:00+02:00",
+ "updated_at": "2026-12-30T11:18:49+02:00",
  "projects": [
   {
    "name": "تطبيق المِرفَد (الواجهة والقراءة)",
    "percent": 94,
    "status": "منشور",
    "last_move": "١٠:٣٠ — كتب التراجم دخلت المكتبة بنظام المقاطع",
-   "note": "البخاري: ٩٧ كتابًا · ٣٣٧١ بابًا · ٧٤٠٤ أحاديث. مسلم: ٥٦ كتابًا · ١٣٤٦ بابًا · ٣٠٢٣ حديثًا · ٧٦١٦ طريق. المتبقي: التخريج على الهاتف ومراجعة بقية الشاشات."
+   "note": "المكتبة تعرض كتابين: البخاري (٩٧ كتابًا · ٣٣٧١ بابًا · ٧٤٠٤ أحاديث) ومسلم (٥٦ كتابًا · ١٣٤٦ بابًا · ٣٠٢٣ حديثًا · ٧٦١٦ طريق). المتبقي: التخريج على الهاتف ومراجعة بقية الشاشات."
   },
   {
    "name": "قائمة الرواة وتوحيد الصيغ",
@@ -118,25 +120,25 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
    "note": "٢٢٨٧ من ٣٧٧٦ مدخلًا لهم ترجمة (٦٠٫٦٪)، والمتبقي ١٤٨٩ بلا ترجمة."
   },
   {
-   "name": "كتب التراجم — التقسيم والتحميل",
+   "name": "تراجم الرواة",
    "percent": 100,
-   "status": "مكتمل",
-   "last_move": "١٠:٣٠ — نُشر التقسيم وتحقق منه على الموقع",
-   "note": "خمسة عشر كتابًا، لكل كتاب ملف تعريف صغير ومقاطع نصية: ١٥ ملف تعريف و٧٤٧ ملف مقطع وأسماء، و٧٠٩ مقاطع نصية، وأكبر مقطع ٣٢٠ كيلوبايت. فتح سير أعلام النبلاء نزل من ١٨٫٩ ميجابايت في طلب واحد إلى ملف تعريف ٣ كيلوبايت ونحو ٤٥٠ كيلوبايت لأول باب، والمدخل ٨٠٠٠ في تهذيب الكمال يفتح بطلب واحد ١٥٠ كيلوبايت. حُذفت ملفات الكتب الكاملة القديمة."
+   "status": "قيد المراجعة",
+   "last_move": "١١:١٨ — الصفحة جاهزة وبانتظار المراجعة",
+   "note": "صفحة لكل راوٍ فيها ترجمته، وشيوخه وتلاميذه، وأحاديثه في الكتاب."
   },
   {
-   "name": "كتب التراجم — نظافة النصوص",
-   "percent": 100,
-   "status": "مكتمل",
-   "last_move": "١٠:٣٠ — نُشرت النسخة المنقّاة",
-   "note": "التراجم الفارغة انخفضت من ٢٤٦٦٣ إلى ٤٥٧٦، مع تنقية علامات الترقيم."
+   "name": "كتب التراجم — الإدخال في المكتبة",
+   "percent": 0,
+   "status": "جارٍ الرفع",
+   "last_move": "١١:١٥ — سُحبت الكتب الخمسة عشر من المكتبة",
+   "note": "الكتب الخمسة عشر مسحوبة من المكتبة الآن، ولا يعود كل كتاب إلا بعد إعادة سحبه من الشاملة والتحقق منه. العمل الفني السابق منجز (١٥ ملف تعريف و٧٤٧ ملف مقطع وأسماء، ٧٠٩ مقاطع نصية، والتراجم الفارغة من ٢٤٦٦٣ إلى ٤٥٧٦) لكنه غير كافٍ: النص لا يطابق الطبعة المطبوعة، والمداخل تُقطع عند فواصل الصفحات، وحقول الكنية والنسبة والوفاة خاطئة."
   },
   {
    "name": "كتب التراجم — إعادة السحب من الشاملة",
    "percent": 0,
-   "status": "جارٍ",
+   "status": "جارٍ الرفع",
    "last_move": "١٠:٣٠ — بدأت بإعادة سحب ابن النحات",
-   "note": "٠ من ١٥ كتابًا. السبب: النص الحالي لا يطابق الطبعة المطبوعة، والمداخل تُقطع عند فواصل الصفحات، وحقول الكنية والنسبة والوفاة المستخرجة خاطئة."
+   "note": "٠ من ١٥ كتابًا. السبب: النص الحالي لا يطابق الطبعة المطبوعة، والمداخل تُقطع عند فواصل الصفحات، وحقول الكنية والنسبة والوفاة المستخرجة خاطئة. بدأت بإعادة سحب ابن النحات."
   },
   {
    "name": "مدار الحديث والتخريج بين الصحيحين",
@@ -261,8 +263,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
   }
   function chipClass(state){
     var s = String(state || '');
-    if (/مسلَّم|مكتمل|منشور|يعمل|جاهز/.test(s)) return 'chip ok';
-    if (/بانتظار|معلّق|مفتوح/.test(s)) return 'chip wait';
+    if (/مسلَّم|مكتمل|منشور|يعمل|جاهز|منتهٍ/.test(s)) return 'chip ok';
+    if (/بانتظار|معلّق|مفتوح|المراجعة|غير منته/.test(s)) return 'chip wait';
     return 'chip';
   }
 
@@ -347,6 +349,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
         if (!chip){ chip = el('span', chipClass(pr.status), pr.status); card.querySelector('.meta').appendChild(chip); }
         else { chip.className = chipClass(pr.status); chip.textContent = pr.status; }
       }
+      if (/قيد المراجعة/.test(String(pr.status || ''))) card.classList.add('review');
+      else card.classList.remove('review');
       mv.innerHTML = '';
       if (pr.last_move){
         mv.appendChild(el('span','clk','آخر إجراء:'));
