@@ -895,7 +895,7 @@ function tGate(bk){
   var b=bOf(bk)||{t:''};
   var o='<div class="card empty" style="text-align:center;padding:26px 16px">';
   if(TST[bk]==='err'){
-    o+='<div style="font-size:15px;line-height:1.9">تعذّر تحميل «'+esc(b.t)+'».<br>الكتب التانية والفهرس والرواة شغالين.</div><div style="margin-top:14px"><button class="b1" id="tretry" type="button">إعادة المحاولة</button></div>';
+    o+='<div style="font-size:15px;line-height:1.9">تعذّر تحميل «'+esc(b.t)+'».<br>الكتب الأخرى والفهرس والرواة يعملون.</div><div style="margin-top:14px"><button class="b1" id="tretry" type="button">إعادة المحاولة</button></div>';
   }else{
     o+='<div style="font-size:15px;line-height:1.9">بيتحمّل «'+esc(b.t)+'»…</div><div class="mnote" style="margin-top:8px">بيُجلب فهرس الكتاب بس، والنص بيتحمّل باب باب.</div>';
   }
@@ -948,7 +948,7 @@ function viewTarjIndex(bk){
     });
   }
   function drawSearch(q){
-    var out='<div class="mnote" id="tjstat">بيدوّر…</div><div id="tjres"></div>';
+    var out='<div class="mnote" id="tjstat">جارٍ البحث…</div><div id="tjres"></div>';
     el('tjlist').innerHTML=out;
     tNames(bk,function(){
       var names=TD[bk].names||[];
@@ -1108,7 +1108,7 @@ function bookSearchOpen(bk){
   function run(){
     var q=snorm(inp.value||'');var box=el('bsr');
     if(!q){box.innerHTML='<div class="empty">اكتب كلمة أو اسمًا.</div>';return}
-    box.innerHTML='<div class="mnote">بيدوّر…</div>';
+    box.innerHTML='<div class="mnote">جارٍ البحث…</div>';
     if(bk>=101){
       tNames(bk,function(){
         var names=TD[bk].names||[],res=[],lim=200,i;
@@ -1173,7 +1173,7 @@ function tpOpen(bk){
     var w=el('tpBabWrap');
     if(w.style.display==='none'){
       w.style.display='flex';
-      el('tpBab').innerHTML=babHtml||'<div class="empty" style="padding:10px">الفهرس مش متاح.</div>';
+      el('tpBab').innerHTML=babHtml||'<div class="empty" style="padding:10px">الفهرس غير متاح.</div>';
       Array.prototype.forEach.call(el('tpBab').querySelectorAll('a[data-bab]'),function(a){
         a.onclick=function(ev){ev.preventDefault();var bi=+a.getAttribute('data-bab');var m=TD[bk].m;var f=m.babs[bi].f;close();location.hash='#/b/'+bk+'/h/'+(f+1)};
       });
@@ -1203,7 +1203,7 @@ function loadMC(cb){
 function mcGate(){
   var o='<div class="card empty" style="text-align:center;padding:26px 16px">';
   if(MCFAIL){
-    o+='<div style="font-size:15px;line-height:1.9">تعذّر تحميل نص صحيح مسلم.<br>الفهرس والرواة والمدار والتخريج شغالين، والقراءة محتاجة ملف النص.</div><div style="margin-top:14px"><button class="b1" id="mcretry" type="button">إعادة المحاولة</button></div>';
+    o+='<div style="font-size:15px;line-height:1.9">تعذّر تحميل نص صحيح مسلم.<br>الفهرس والرواة والمدار والتخريج يعملون، والقراءة تحتاج ملف النص.</div><div style="margin-top:14px"><button class="b1" id="mcretry" type="button">إعادة المحاولة</button></div>';
   } else {
     o+='<div style="font-size:15px;line-height:1.9">بيتحمّل نص صحيح مسلم…</div><div class="mnote" style="margin-top:8px">النص كاملًا يُجلب مرة واحدة ويُحفظ في المتصفح.</div>';
   }
@@ -2409,7 +2409,7 @@ function viewNarrList(){
   out+='<label><span>أسماء مشتركة</span><input type="checkbox" id="f_shr"></label>';
   out+='<label><span>له ترجمة</span><input type="checkbox" id="f_tar"></label>';
   out+='<label><span>بلا ترجمة</span><input type="checkbox" id="f_notar"></label>';
-  out+='<label><span>غير محسوم</span><input type="checkbox" id="f_amb"></label>';
+  
   out+='</aside></div>';
   render('',out);
   function draw(){
@@ -2428,7 +2428,7 @@ function viewNarrList(){
       if(F.shr&&!cMerged(i)&&!nShared(RKEY[String(i)]))continue;
       if(F.tar&&!x[25])continue;
       if(F.notar&&x[25])continue;
-      if(F.amb&&x[35]!=='غير محسوم')continue;
+      
       if(Q&&cSearch(i).indexOf(Q)<0)continue;
       items.push([i,c]);
     }
@@ -2458,7 +2458,7 @@ function viewNarrList(){
   }
   el('nq').oninput=function(){Q=snorm(el('nq').value);draw()};
   el('nsort').onchange=function(){SORT=el('nsort').value;draw()};
-  [['f_sah','sah'],['f_kh','kh'],['f_kath','kath'],['f_mad','mad'],['f_shr','shr'],['f_tar','tar'],['f_notar','notar'],['f_amb','amb']].forEach(function(p){
+  [['f_sah','sah'],['f_kh','kh'],['f_kath','kath'],['f_mad','mad'],['f_shr','shr'],['f_tar','tar'],['f_notar','notar']].forEach(function(p){
     el(p[0]).onchange=function(){F[p[1]]=el(p[0]).checked?1:0;draw()};
   });
   draw();
@@ -2522,7 +2522,7 @@ function narrPage(r,key,ri){
       var k=RKEY[String(m)],c=(k&&NAR[k])?(NAR[k].h||[]).length:0;
       out+='<span class="nitem">'+esc(RIJ[m][20]||RIJ[m][0])+(c?' <b class="nc2">'+ar(c)+'</b>':'')+'</span>';
     });
-    out+='</div><div class="leg">كل الصيغ دي لنفس الراوي، ومجموع أحاديثه '+ar(cHad(ci))+' حديثًا.</div></div>';
+    out+='</div><div class="leg">كل هذه الصيغ لنفس الراوي، ومجموع أحاديثه '+ar(cHad(ci))+' حديثًا.</div></div>';
   }
   /* relations */
   var dk=[],uk=[];
@@ -3279,7 +3279,7 @@ function scNeed(keys,cb){
   for(i=0;i<miss.length;i++)(function(kk){scLoad(kk,function(r){if(!r)ok=false;if(--left<=0&&cb)cb(ok)})})(miss[i]);
 }
 function scWaitHtml(label){return '<div class="card empty" style="text-align:center;padding:26px 16px"><div style="font-size:15px;line-height:1.9">بيتحمّل نص '+label+'…</div><div class="mnote" style="margin-top:8px">يُجلب الباب عند فتحه فقط.</div></div>'}
-function scFailHtml(label){return '<div class="card empty" style="text-align:center;padding:26px 16px"><div style="font-size:15px;line-height:1.9">تعذّر تحميل نص '+label+'.<br>الفهرس والرواة والمدار والتخريج شغالين من غير النص.</div><div style="margin-top:14px"><button class="b1" id="scretry" type="button">إعادة المحاولة</button></div></div>'}
+function scFailHtml(label){return '<div class="card empty" style="text-align:center;padding:26px 16px"><div style="font-size:15px;line-height:1.9">تعذّر تحميل نص '+label+'.<br>الفهرس والرواة والمدار والتخريج يعملون دون النص.</div><div style="margin-top:14px"><button class="b1" id="scretry" type="button">إعادة المحاولة</button></div></div>'}
 function scGate(keys,label,retry,boxId){
   var need=[],bad=[],i,k;
   for(i=0;i<keys.length;i++){k=keys[i];if(!k)continue;if(SCC[k]===2){if(bad.indexOf(k)<0)bad.push(k)}else if(SCC[k]!==1&&need.indexOf(k)<0)need.push(k)}
@@ -3546,7 +3546,7 @@ try{
       tLoad(bk,function(ok){
         if(!ok)return fail('تعذّر تحميل الكتاب.');
         var m=TD[bk].m;
-        if(!(want>=0&&want<m.n))return fail('الرقم المسجّل ('+ar(want+1)+') بره مدى الكتاب.');
+        if(!(want>=0&&want<m.n))return fail('الرقم المسجّل ('+ar(want+1)+') خارج نطاق الكتاب.');
         var ks=[];for(var d=-5;d<=5;d++){var w2=want+d;if(w2>=0&&w2<m.n)ks.push(tChunkOf(m,w2))}
         ks=ks.filter(function(x,i2,a){return x>=0&&a.indexOf(x)===i2});
         tEnsure(bk,ks,function(ok2){
@@ -3561,14 +3561,14 @@ try{
               if(ee&&plain(ee[1]||'').indexOf(fa)>=0){best=w2;break}}
             if(best>=0){want=best;e2=tEntry(bk,want)}
           }
-          if(!e2)return fail('مفيش مدخل عند الرقم ده.');
+          if(!e2)return fail('لا يوجد مدخل بهذا الرقم.');
           var b=bOf(bk)||{t:''};
           var ttl=plain(e2[1]||'');
           var okn=!!(fa&&fa.length>2&&ttl.indexOf(fa)>=0);
           var o='<div class="cd-h">من كتب التراجم</div>';
           o+='<div class="mnote" style="margin-bottom:6px">'+esc(b.t)+' · المدخل '+ar(want+1)+'</div>';
           if(!okn){
-            box.innerHTML='<div class="cd-h">من كتب التراجم</div><div class="mnote">المؤشر المسجّل بيشاور على مدخل مختلف («'+esc(tShort(e2[1]||'',60))+'»)، فمش هعرض ترجمة راجل تاني. دوّر عليه في الكتاب من هنا: <a class="b2" href="#/s/">بحث</a></div>';
+            box.innerHTML='<div class="cd-h">من كتب التراجم</div><div class="mnote">المؤشر المسجّل بيشاور على مدخل مختلف («'+esc(tShort(e2[1]||'',60))+'»)، فلن أعرض ترجمة راوٍ آخر. ابحث عنه في الكتاب من هنا: <a class="b2" href="#/s/">بحث</a></div>';
             return;
           }
           if(e2[1])o+='<div class="ptitle" style="font-size:19px;margin:6px 0">'+esc(e2[1])+'</div>';
