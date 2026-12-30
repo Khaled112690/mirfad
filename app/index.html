@@ -3391,4 +3391,70 @@ try{
   };
 }catch(e){}
 
-</script></body></html>
+</script><script>/* ===== بحث بالفهرس المدمج: شرد لكل أول حرف + مقاطع نص ===== */
+(function(){
+  var SH={},TC={};
+  function hex(ch){return ch.codePointAt(0).toString(16).padStart(4,'0');}
+  function b36d(x){var d='0123456789abcdefghijklmnopqrstuvwxyz',v=0;for(var i=0;i<x.length;i++)v=v*36+d.indexOf(x[i]);return v;}
+  function shard(t,cb){
+    var k=hex(t[0]);
+    if(SH[k])return cb(SH[k]);
+    __xhrAsync(__base+'si/'+k+'.json',function(o){SH[k]=o;cb(o)});
+  }
+  function tchunk(n,cb){
+    var k=('000'+n).slice(-3);
+    if(TC[k])return cb(TC[k]);
+    __xhrAsync(__base+'txt/'+k+'.json',function(o){TC[k]=o;cb(o)});
+  }
+  window.__sxC=function(q,cb){
+    var toks=q.split(' ').filter(function(t){return t.length>1});
+    if(!toks.length)return cb(null);
+    var lists=[],left=toks.length,failed=false;
+    toks.forEach(function(t,ix){
+      shard(t,function(o){
+        if(failed)return;
+        if(!o||!o[t]){failed=true;return cb(null)}
+        var parts=o[t].split('.'),ids=[],prev=0;
+        parts.forEach(function(p){prev+=b36d(p);ids.push(prev)});
+        lists[ix]=ids;
+        if(--left===0){
+          lists.sort(function(a,b){return a.length-b.length});
+          var base=lists[0],out=[];
+          base.forEach(function(id){
+            for(var j=1;j<lists.length;j++){if(lists[j].indexOf(id)<0)return}
+            out.push(id);
+          });
+          cb(out);
+        }
+      });
+    });
+  };
+  window.__ensureText=function(ids,cb){
+    if(!ids||!ids.length)return cb();
+    var need={},left=0;
+    ids.forEach(function(i){need[Math.floor(i/500)]=1});
+    var keys=Object.keys(need);
+    if(!keys.length)return cb();
+    keys.forEach(function(k){
+      tchunk(+k,function(o){
+        for(var key in o){var i=+key;var h=H[i];if(h){h.b=o[key][0];h.i=o[key][1];h.m=o[key][2];}}
+        if(--left===0)cb();
+      });
+      left++;
+    });
+    if(!left)cb();
+  };
+  var __origSearch=doSearch;
+  doSearch=function(){
+    if((!window.H||!H.length)&&window.__ensureHadiths){window.__ensureHadiths(function(){__origSearch()});return}
+    var q=snorm(SQ||'');
+    if(!q||STAB==='n'||STAB==='v')return __origSearch();
+    var box=el('sres');
+    if(box)box.innerHTML='<div class="empty">جارٍ البحث…</div>';
+    window.__sxC(q,function(ids){
+      if(!ids){return __origSearch()}
+      var fired=false,to=setTimeout(function(){if(!fired){fired=true;__origSearch();}},2500);
+      window.__ensureText(ids,function(){if(fired)return;fired=true;clearTimeout(to);__origSearch();});
+    });
+  };
+})();</script></body></html>
