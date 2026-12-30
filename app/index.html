@@ -3437,7 +3437,7 @@ try{
     if(!keys.length)return cb();
     keys.forEach(function(k){
       tchunk(+k,function(o){
-        for(var key in o){var i=+key;var h=H[i];if(h){h.b=o[key][0];h.i=o[key][1];h.m=o[key][2];}}
+        for(var key in o){var i=+key;var h=H[i];if(h){var a=o[key];h.x=a[0];h.i=a[1];h.m=a[2];h.b=(a[1]||'')+' '+(a[2]||'');}}
         if(--left===0)cb();
       });
       left++;
