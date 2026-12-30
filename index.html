@@ -994,9 +994,8 @@ function route(){
     if(p[2]==='k'&&p[3]){if(p[4]==='b'&&p[5]!==undefined)return viewRead(bk,+p[3],+p[5]);return viewRead(bk,+p[3])}
     if(p[2]==='h'&&p[3]){var _hn=+p[3];if(findH(bk,_hn)<0&&NOLD[_hn])_hn=+NOLD[_hn];if(bk>=101)return viewTarjama(bk,_hn);return viewHadith(bk,_hn,p[4]?decodeURIComponent(p[4]):null)}
     if(p[2]==='tree')return viewBookTree(bk);
-    if(bk>=101&&p[2]==='idx')return viewTarjIndex(bk);
-    if(bk>=101)return viewTarjama(bk,1);
-    return viewRead(bk);
+    if(p[2]==='idx')return viewTarjIndex(bk);
+    return openBook(bk);
   }
   if(p[0]==='s')return viewSearch(decodeURIComponent(p.slice(1).join('/')));
   if(p[0]==='s')return viewSearch(decodeURIComponent(p.slice(1).join('/')));
@@ -3108,5 +3107,16 @@ doCheck=function(){
 try{route()}catch(e){}
 /* لوحة أدوات القراءة تُثبَّت على body حتى لا يتأثر تثبيتها بحاويات القارئ */
 try{var _tpOpen=tpOpen;tpOpen=function(bk){var r=_tpOpen(bk);var p=el('tpanel');if(p&&p.parentNode!==document.body)document.body.appendChild(p);return r}}catch(e){}
+/* الافتراضي لأي كتاب: يفتح على النص. لا راية لكل كتاب؛ يُستدل من بيانات الكتاب نفسه */
+function openBook(bk){
+  var b=bOf(bk),i,j;
+  for(i=0;i<K.length;i++){
+    if(bkOf(K[i])!==bk)continue;
+    var bs=K[i].babs||[];
+    for(j=0;j<bs.length;j++){if(bs[j].h&&bs[j].h.length)return viewRead(bk)}
+  }
+  if(b&&b.slug)return viewTarjama(bk,1);
+  return viewBookTree(bk);
+}
 
 </script></body></html>
