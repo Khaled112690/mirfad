@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""يحدّث progress.json ونسخته المضمّنة في progress.html، ويقدر يبعتها للمستودع.
+"""يغيّر نسبة مشروع (أو حالته/ملاحظته) في progress.json ويزامن النسخة المضمّنة في progress.html.
 
 أمثلة:
-  python3 update_progress.py --project "قائمة الرواة الموحّدة" --percent 75
-  python3 update_progress.py --project "المِرفَد — تطبيق الحديث" --next "تجربة التصميم على الموبايل"
-  python3 update_progress.py --decision "مفتاح Claude: شحن ولا مجاني" --state "اتقرر: شحن"
-  python3 update_progress.py --project "قائمة الرواة الموحّدة" --percent 75 --push
+  python3 update_progress.py --list
+  python3 update_progress.py --project "ربط رجال البخاري بكتب الرجال" --percent 52
+  python3 update_progress.py --project "قائمة الرواة وتوحيد الصيغ" --percent 82 --move "٠٤:١٠ — خلصت مراجعة الأسماء المفردة"
+  python3 update_progress.py --project "مصادر كتب الرجال" --percent 71 --note "٥ من ٧ كتب" --push
 
-الـpush محتاج واحد من اتنين:
-  - متغيّر بيئة GITHUB_TOKEN (توكن fine-grained عليه Contents: Read and write للمستودع)
-  - أو يكون الملف جوه نسخة git عندك على الجهاز، والفرع متظبّط للـpush
+الرفع (--push) محتاج واحد من اتنين:
+  - متغيّر بيئة GITHUB_TOKEN (fine-grained عليه Contents: Read and write للمستودع)
+  - أو الملف جوه نسخة git على الجهاز والفرع متظبّط
 
-بلا --push بيعدّل الملفات محليًا وخلاص.
+بلا --push بيعدّل الملفين محليًا بس. الصفحة الحيّة بتقرأ progress.json كل ٣٠ ثانية،
+فبمجرد الرفع الأرقام بتتغيّر لوحدها من غير refresh.
 """
 import argparse
 import base64
@@ -28,7 +29,7 @@ from datetime import datetime
 try:
     from zoneinfo import ZoneInfo
     CAIRO = ZoneInfo("Africa/Cairo")
-except Exception:  # pragma: no cover
+except Exception:
     CAIRO = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,64 +54,25 @@ def save(path, data):
         f.write("\n")
 
 
-def find(items, key, name):
+def find(items, name):
     for it in items:
-        if it.get(key) == name:
+        if it.get("name") == name:
             return it
-    for it in items:
-        if str(it.get(key, "")).startswith(name):
-            return it
+    hits = [it for it in items if str(it.get("name", "")).startswith(name)]
+    if len(hits) == 1:
+        return hits[0]
+    if len(hits) > 1:
+        sys.exit("الاسم بيطابق أكتر من مشروع: " + " · ".join(h["name"] for h in hits))
     return None
 
 
-def apply(data, a, log):
-    if a.project:
-        pr = find(data.setdefault("projects", []), "name", a.project)
-        if pr is None:
-            sys.exit("مفيش مشروع بالاسم ده: %s" % a.project)
-        if a.percent is not None:
-            old = pr.get("percent")
-            pr["percent"] = max(0, min(100, int(a.percent)))
-            log.append("نسبة «%s»: %s ← %s" % (pr["name"], old, pr["percent"]))
-        if a.status is not None:
-            pr["status"] = a.status
-            log.append("حالة «%s»: %s" % (pr["name"], a.status))
-        if a.next is not None:
-            pr["next"] = a.next
-            log.append("الخطوة الجاية لـ«%s»: %s" % (pr["name"], a.next))
-        if a.fact:
-            pr["facts"] = list(a.fact)
-            log.append("حقائق «%s»: %d" % (pr["name"], len(a.fact)))
-        for extra in a.add_fact or []:
-            pr.setdefault("facts", []).append(extra)
-            log.append("حقيقة جديدة لـ«%s»: %s" % (pr["name"], extra))
-
-    if a.tool:
-        tl = find(data.setdefault("tools", []), "name", a.tool)
-        if tl is None:
-            tl = {"name": a.tool, "note": a.note or ""}
-            data["tools"].append(tl)
-            log.append("أداة جديدة: %s" % a.tool)
-        elif a.note is not None:
-            tl["note"] = a.note
-            log.append("ملاحظة «%s»: %s" % (a.tool, a.note))
-
-    if a.decision:
-        dc = find(data.setdefault("decisions", []), "text", a.decision)
-        if dc is None:
-            sys.exit("مفيش قرار بالنص ده: %s" % a.decision)
-        dc["state"] = a.state or dc.get("state", "")
-        log.append("قرار «%s»: %s" % (dc["text"], dc["state"]))
-
-
 def sync_html(html_path, data):
-    """يستبدل نسخة البيانات المضمّنة جوه progress.html بين العلامتين."""
     with open(html_path, encoding="utf-8") as f:
         html = f.read()
     payload = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
     pattern = re.compile(r"(<!--fallback-start-->.*?<script id=\"fallback\" type=\"application/json\">)(.*?)(</script>.*?<!--fallback-end-->)", re.S)
     if not pattern.search(html):
-        print("! ملقيتش بلوك البيانات المضمّنة في %s — سيبت الملف زي ما هو" % html_path)
+        print("! ملقيتش بلوك البيانات المضمّنة في %s" % html_path)
         return False
     html = pattern.sub(lambda m: m.group(1) + payload + m.group(3), html, count=1)
     with open(html_path, "w", encoding="utf-8") as f:
@@ -131,28 +93,23 @@ def gh_request(url, token, method="GET", body=None):
 
 
 def push_api(repo, branch, files, message, token):
-    ok = []
+    done = []
     for path in files:
         with open(path, "rb") as f:
             raw = f.read()
         api = "https://api.github.com/repos/%s/contents/%s" % (repo, os.path.basename(path))
         sha = None
         try:
-            cur = gh_request(api + "?ref=" + branch, token)
-            sha = cur.get("sha")
+            sha = gh_request(api + "?ref=" + branch, token).get("sha")
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 raise
-        body = {
-            "message": message,
-            "content": base64.b64encode(raw).decode("ascii"),
-            "branch": branch,
-        }
+        body = {"message": message, "content": base64.b64encode(raw).decode("ascii"), "branch": branch}
         if sha:
             body["sha"] = sha
         res = gh_request(api, token, method="PUT", body=body)
-        ok.append("%s (%s)" % (os.path.basename(path), (res.get("commit") or {}).get("sha", "")[:7]))
-    return ok
+        done.append("%s (%s)" % (os.path.basename(path), (res.get("commit") or {}).get("sha", "")[:7]))
+    return done
 
 
 def push_git(files, message):
@@ -164,42 +121,62 @@ def push_git(files, message):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="تحديث progress.json ورفعه")
+    ap = argparse.ArgumentParser(description="تحديث نسب progress.json")
     ap.add_argument("--file", default=os.path.join(HERE, "progress.json"))
     ap.add_argument("--html", default=os.path.join(HERE, "progress.html"))
     ap.add_argument("--project", help="اسم المشروع (أو بدايته)")
     ap.add_argument("--percent", type=int)
     ap.add_argument("--status")
-    ap.add_argument("--next")
-    ap.add_argument("--fact", action="append", help="حقيقة كاملة؛ تكرارها يستبدل القائمة")
-    ap.add_argument("--add-fact", action="append")
-    ap.add_argument("--tool")
+    ap.add_argument("--move", help="آخر حركة، مثال: «٠٤:١٠ — اتنشر»")
     ap.add_argument("--note")
-    ap.add_argument("--decision")
-    ap.add_argument("--state")
-    ap.add_argument("--message", default="تحديث لوحة التقدّم")
+    ap.add_argument("--list", action="store_true", help="اعرض المشاريع ونسبها واخرج")
+    ap.add_argument("--message", default="تحديث صفحة التقدّم")
     ap.add_argument("--repo", default=DEFAULT_REPO)
     ap.add_argument("--branch", default=DEFAULT_BRANCH)
-    ap.add_argument("--no-html", action="store_true", help="ما تلمسش progress.html")
+    ap.add_argument("--no-html", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--push", action="store_true")
     a = ap.parse_args()
 
-    if not any([a.project, a.tool, a.decision]):
-        ap.error("محتاج --project أو --tool أو --decision")
-
     data = load(a.file)
-    log = []
-    apply(data, a, log)
-    if not log:
-        sys.exit("مفيش حاجة اتغيّرت — زوّد قيمة زي --percent")
-    data["updated_at"] = now_iso()
 
+    if a.list:
+        for p in data.get("projects", []):
+            print("%3d٪  %-42s %s" % (p.get("percent", 0), p.get("name", ""), p.get("status", "")))
+        print("آخر تحديث: %s" % data.get("updated_at", ""))
+        return
+
+    if not a.project:
+        ap.error("محتاج --project (أو --list)")
+
+    pr = find(data.setdefault("projects", []), a.project)
+    if pr is None:
+        sys.exit("مفيش مشروع بالاسم ده: %s" % a.project)
+
+    log = []
+    if a.percent is not None:
+        new = max(0, min(100, int(a.percent)))
+        log.append("نسبة «%s»: %s ← %s" % (pr["name"], pr.get("percent"), new))
+        pr["percent"] = new
+    if a.status is not None:
+        pr["status"] = a.status
+        log.append("حالة «%s»: %s" % (pr["name"], a.status))
+    if a.move is not None:
+        pr["last_move"] = a.move
+        log.append("آخر حركة: %s" % a.move)
+    if a.note is not None:
+        pr["note"] = a.note
+        log.append("ملاحظة: %s" % a.note)
+
+    if not log:
+        sys.exit("مفيش حاجة اتغيّرت — زوّد --percent أو --status أو --move أو --note")
+
+    data["updated_at"] = now_iso()
     print("\n".join("- " + x for x in log))
     print("- آخر تحديث: %s" % data["updated_at"])
 
     if a.dry_run:
-        print("\n(dry-run: مفيش كتابة ولا رفع)")
+        print("(dry-run: مفيش كتابة ولا رفع)")
         return
 
     save(a.file, data)
@@ -207,7 +184,6 @@ def main():
     if not a.no_html and os.path.exists(a.html):
         if sync_html(a.html, data):
             files.append(a.html)
-
     print("اتكتب: " + ", ".join(os.path.basename(f) for f in files))
 
     if not a.push:
