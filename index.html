@@ -905,7 +905,7 @@ function viewTarjama(bk,n){
     var bs=el('tbsb');
     if(bs)bs.onclick=function(ev){ev.preventDefault();tpOpen(bk)};
     var _b1=el('tb1'),_b2=el('tb2'),_b3=el('tb3'),_b4=el('tb4');
-    if(_b1)_b1.onclick=function(){location.hash='#/b/'+bk+'/'};
+    if(_b1)_b1.onclick=function(){location.hash='#/b/'+bk+'/idx'};
     if(_b2)_b2.onclick=function(){bookSearchOpen(bk)};
     if(_b3)_b3.onclick=function(){tpOpen(bk)};
     if(_b4)_b4.onclick=function(){if(i<m.n-1)location.hash='#/b/'+bk+'/h/'+(i+2)};
