@@ -751,7 +751,7 @@ function tLoad(bk,cb){
   if(TST[bk]==='loading'){TQ.push(cb);return}
   TST[bk]='loading';TQ=[cb];
   var b=bOf(bk);if(!b){TST[bk]='err';if(cb)cb(false);return}
-  Promise.reject(0).then(function(m){
+  fetch(__base+'tarajim/'+b.slug+'.m.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
     TD[bk]={m:m,ch:{},pend:{},names:null};
     TST[bk]='ok';var q=TQ;TQ=[];q.forEach(function(f){if(f)f(true)});
   }).catch(function(){TST[bk]='err';var q=TQ;TQ=[];q.forEach(function(f){if(f)f(false)})});
@@ -771,7 +771,7 @@ function tEnsure(bk,ks,cb){
     function done(o){if(!o)ok=false;if(--left<=0&&cb)cb(ok)}
     if(t.pend[k]){t.pend[k].push(done);return}
     t.pend[k]=[done];
-    Promise.reject(0).then(function(rows){
+    fetch(__base+'tarajim/chunks/'+t.m.slug+'.'+k+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
       t.ch[k]=rows;var q=t.pend[k]||[];delete t.pend[k];q.forEach(function(f){f(true)});
     }).catch(function(){var q=t.pend[k]||[];delete t.pend[k];q.forEach(function(f){f(false)})});
   });
@@ -865,7 +865,7 @@ function tNames(bk,cb){
   var parts=t.m.names||0,i=0,acc=[];
   function step(){
     if(i>=parts){t.names=acc;cb&&cb();return}
-    Promise.reject(0).then(function(rows){
+    fetch(__base+'tarajim/chunks/'+t.m.slug+'.n'+i+'.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
       for(var j=0;j<rows.length;j++)acc.push(rows[j]);
       i++;step();
     }).catch(function(){t.names=acc;cb&&cb()});
