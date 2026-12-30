@@ -105,6 +105,11 @@ h2:before{content:'';width:5px;height:17px;background:var(--gold);border-radius:
 .acts button{font:inherit;font-size:13.5px;font-weight:600;min-height:46px;border:1px solid var(--btn);background:#fff;border-radius:9px;cursor:pointer;color:var(--ink);padding:0 8px;line-height:1.4}
 .acts button.p{background:var(--navy);border-color:var(--navy);color:#fff}
 .acts button.d{background:var(--warm);border-color:#E9D9BE;color:var(--gold)}
+.acts button.ok{background:#E6EFEE;border-color:#CBDCD9;color:var(--ok)}
+.pend{margin-top:10px;background:#F1F5F4;border:1px solid #D6E3E0;border-radius:9px;padding:8px 10px;font-size:12.5px;line-height:1.7;color:#274B47}
+.pend b{font-weight:600}
+.isshide{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);margin:0 0 10px;cursor:pointer}
+.isshide input{width:18px;height:18px;accent-color:#284459;margin:0}
 .form{background:var(--warm);border:1px solid #E9D9BE;border-radius:10px;padding:11px;margin-top:11px}
 .form .fh{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:2px}
 .form label{display:block;font-size:12px;color:var(--dim);margin:9px 0 4px}
@@ -200,6 +205,7 @@ footer{color:var(--dim);font-size:12px;text-align:center;padding:18px 14px 10px;
       <div class="card" id="isspanel" hidden>
         <div class="cd-h" id="issh">…</div>
         <div class="mnote" id="issc" style="margin:0 0 8px">…</div>
+        <label class="isshide"><input type="checkbox" id="hideDec"><span>إخفاء الصفوف اللي عليها قرار</span></label>
         <div id="isslist"></div>
       </div>
 
@@ -252,7 +258,7 @@ var APP='index.html';
 var GH='https://api.github.com/repos/Khaled112690/mirfad';
 var LS_DEC='mirfad.control.decisions.v1';
 var LS_GH='mirfad.control.gh.v1';
-var TYPES={approve:'اعتماد الاسم',merge:'دمج',hold:'حجز الصف',fix:'تصحيح التوثيق أو الوفاة'};
+var TYPES={approve:'اعتماد الاسم',rename:'تعديل الاسم',merge:'دمج',hold:'حجز الصف',fix:'تصحيح التوثيق أو الوفاة',review:'مراجعة تمّت'};
 var S={build:'',rij:[],ncard:[],runi:{c:{},g:{}},rkey:{},nar:{},hadiths:0,bk:{},books:[],tj:[],tree:null,dates:{},log:null,ghErr:'',sel:-1,iss:'',dec:[],disp:[],res:0,mer:0};
 
 function el(id){return document.getElementById(id)}
@@ -565,31 +571,39 @@ function openIss(id,quiet){
   }[id];
   if(!meta)return;
   S.iss=id;
-  var list=el('isslist'),rows='',cnt=0,total=0;
+  var hd=el('hideDec'),hide=!!(hd&&hd.checked);
+  var hidden=0,rows='',total=0,shown=0;
   if(id==='dups'){
     total=d.dups.length;
-    rows=d.dups.slice(0,200).map(function(g){
-      return '<div class="lrow"><div class="rt">'+
+    d.dups.forEach(function(g){
+      var allDec=g.rows.every(function(i){return decOn(i).length>0});
+      if(hide&&allDec){hidden++;return}
+      if(shown>=200)return;
+      shown++;
+      rows+='<div class="lrow"><div class="rt">'+
         g.rows.map(function(i){
-          return '<div><a class="nm" href="'+appLink(i)+'">'+esc(rnm(S.rij[i]))+'</a> <span class="mt">رقم '+fmt(i)+'</span></div>';
+          return '<div><a class="nm" href="'+appLink(i)+'">'+esc(rnm(S.rij[i]))+'</a> <span class="mt">رقم '+fmt(i)+'</span> '+decTag(i)+'</div>';
         }).join('')+
         '<div class="ex">نفس الترجمة: '+esc(g.ref)+'</div></div></div>';
-    }).join('');
+    });
   }else{
     var arr=d[id]||[];total=arr.length;
-    rows=arr.slice(0,200).map(function(i){
+    arr.forEach(function(i){
+      if(hide&&decOn(i).length>0){hidden++;return}
+      if(shown>=200)return;
+      shown++;
       var r=S.rij[i],ex='';
       if(id==='amb'&&r[30])ex='أرجح مرشح: '+r[30];
       else if(id==='notar'&&r[26])ex=r[26];
-      return '<div class="lrow"><div class="rt"><a class="nm" href="'+appLink(i)+'">'+esc(rnm(r))+'</a>'+
+      rows+='<div class="lrow"><div class="rt"><a class="nm" href="'+appLink(i)+'">'+esc(rnm(r))+'</a> '+decTag(i)+
         (ex?'<div class="ex">'+esc(ex)+'</div>':'')+'</div>'+
         '<div class="mt">رقم '+fmt(i)+' · '+fmt(cHad(i))+' حديثًا</div></div>';
-    }).join('');
+    });
   }
   el('issh').textContent=meta[0]+' — '+fmt(total);
-  el('issc').textContent=meta[1];
-  el('isslist').innerHTML=rows||'<div class="mnote">مفيش حاجة هنا.</div>';
-  if(total>200)el('isslist').insertAdjacentHTML('beforeend','<div class="mnote">معروض أول ٢٠٠ من '+fmt(total)+'.</div>');
+  el('issc').textContent=meta[1]+(hidden?' · مخفي '+fmt(hidden)+' عليه قرار':'');
+  el('isslist').innerHTML=rows||'<div class="mnote">'+(hidden?'كله اتغطّى بقرارات. شيل علامة الإخفاء تشوفه.':'مفيش حاجة هنا.')+'</div>';
+  if(total-shown-hidden>0&&!hide)el('isslist').insertAdjacentHTML('beforeend','<div class="mnote">معروض أول ٢٠٠ من '+fmt(total)+'.</div>');
   el('isspanel').hidden=false;
   Array.prototype.forEach.call(el('iss').querySelectorAll('button'),function(b){
     b.className=(b.getAttribute('data-iss')===id?'on':'');
@@ -636,7 +650,7 @@ function renderQ(){
   el('qres').innerHTML=rows.map(function(i){
     var r=S.rij[i],tag='رقم المدخل '+fmt(i);
     if(num!==null&&String(r[4])===String(num)&&i!==num)tag='رقم الشاملة '+fmt(num)+' · المدخل '+fmt(i);
-    return '<button type="button" data-row="'+i+'"><span class="q1">'+esc(rnm(r))+'</span>'+
+    return '<button type="button" data-row="'+i+'"><span class="q1">'+esc(rnm(r))+' '+decTag(i)+'</span>'+
       '<span class="q2">'+tag+' · '+fmt(cHad(i))+' حديثًا'+(isRes(i)?' · محجوز':'')+(isMer(i)?' · مدمج':'')+'</span></button>';
   }).join('');
   Array.prototype.forEach.call(el('qres').querySelectorAll('button'),function(b){
@@ -647,6 +661,23 @@ function fld(label,val,src,wide){
   return '<div class="f'+(wide?' wide':'')+'"><span class="fl">'+esc(label)+'</span>'+
     '<span class="fv">'+(val?esc(val):'<span style="color:#8A98A2">لا يوجد مسجّل</span>')+'</span>'+
     (src?'<div class="fs">'+esc(src)+'</div>':'')+'</div>';
+}
+function decOn(row){var o=[];S.dec.forEach(function(d){if(d.row===row)o.push(d)});return o}
+function decTag(row){
+  var ds=decOn(row);if(!ds.length)return '';
+  var rv=false,rn=false;
+  ds.forEach(function(d){if(d.type==='review')rv=true;if(d.type==='rename')rn=true});
+  return '<span class="bdg ok" style="font-size:10.5px">'+(rv?'اتّراجع':(rn?'اسم جديد':'عليه قرار'))+'</span>';
+}
+function pendBlock(i){
+  var ds=decOn(i);
+  if(!ds.length)return '';
+  return '<div class="pend"><b>قرارات مفتوحة على الصف ده:</b> '+ds.map(function(d){
+    if(d.type==='rename')return 'تعديل الاسم ← «'+esc(d.to||'')+'»';
+    if(d.type==='merge')return 'دمج في رقم '+fmt(d.into)+' «'+esc(d.into_name||'')+'»';
+    if(d.type==='review')return 'اتّراجع';
+    return TYPES[d.type]||d.type;
+  }).join(' · ')+'</div>';
 }
 function renderNarr(i){
   S.sel=i;
@@ -671,10 +702,12 @@ function renderNarr(i){
     '</div>'+
     '<div class="acts">'+
     '<button type="button" class="p" data-act="approve">اعتماد الاسم ده</button>'+
+    '<button type="button" data-act="rename">تعديل الاسم</button>'+
     '<button type="button" data-act="merge">دمج مع راوي آخر</button>'+
     '<button type="button" data-act="hold">حجز الصف</button>'+
     '<button type="button" class="d" data-act="fix">تصحيح التوثيق أو الوفاة</button>'+
-    '</div><div id="actform"></div></div>';
+    '<button type="button" class="ok" data-act="review">مراجعة تمّت</button>'+
+    '</div>'+pendBlock(i)+'<div id="actform"></div></div>';
   el('narr').innerHTML=h;
   Array.prototype.forEach.call(el('narr').querySelectorAll('[data-act]'),function(b){
     b.onclick=function(){doAct(b.getAttribute('data-act'),i)};
@@ -688,6 +721,35 @@ function doAct(kind,i){
   }
   if(kind==='hold'){
     addDec({type:'hold',row:i,name:name});
+    return;
+  }
+  if(kind==='review'){
+    addDec({type:'review',row:i,name:name});
+    return;
+  }
+  if(kind==='rename'){
+    var cur=name;
+    el('actform').innerHTML='<div class="form"><div class="fh">تعديل اسم «'+esc(cur)+'»</div>'+
+      '<label>الاسم المعروض الجديد</label>'+
+      '<input id="rname" type="text" value="'+esc(cur)+'" autocomplete="off" spellcheck="false">'+
+      '<div class="mnote" id="rhint">ده الاسم اللي هيظهر في قائمة الرواة وفي الأسانيد بعد تطبيق القرار.</div>'+
+      '<div class="fbtns"><button type="button" class="p" id="rsave">سجّل الاسم الجديد</button><button type="button" id="rcancel">إلغاء</button></div></div>';
+    el('rcancel').onclick=function(){el('actform').innerHTML=''};
+    el('rname').oninput=function(){
+      var v=el('rname').value.trim(),w='';
+      if(!v)w='الاسم فاضي.';
+      else if(v===cur)w='ده نفس الاسم الحالي.';
+      else if(v.length>60||v.indexOf(':')>=0||v.indexOf('«')>=0)w='تحذير: الاسم فيه علامة من اللي التطبيق بيعتبرها اسم مكسور (: أو « أو أطول من ٦٠ حرفًا).';
+      el('rhint').textContent=w||('الاسم الجديد: '+v);
+      el('rhint').style.color=w?'#8C2F1F':'';
+    };
+    el('rsave').onclick=function(){
+      var v=el('rname').value.trim();
+      if(!v){toast('اكتب الاسم الجديد');return}
+      if(v===cur){toast('ده نفس الاسم الحالي');return}
+      addDec({type:'rename',row:i,name:name,to:v});
+    };
+    el('rname').focus();
     return;
   }
   if(kind==='merge'){
@@ -736,6 +798,7 @@ function addDec(d){
   d.build=S.build;
   S.dec.unshift(d);saveDec();renderDec();
   el('actform').innerHTML='';
+  if(S.sel>=0&&S.rij[S.sel])renderNarr(S.sel);
   toast('اتسجّل القرار — في قائمة القرارات تحت');
 }
 function decLine(d){
@@ -749,6 +812,8 @@ function decLine(d){
     return b+'<div class="dm">'+p.join(' · ')+'</div>';
   }
   if(d.type==='approve')return b+'<div class="dm">الاسم المعتمد: '+esc(d.full||d.name||'')+'</div>';
+  if(d.type==='rename')return b+'<div class="dm">الاسم الجديد: «'+esc(d.to||'')+'»</div>';
+  if(d.type==='review')return b+'<div class="dm">اتّراجع — مفيش تدخل تاني</div>';
   return b;
 }
 function renderDec(){
@@ -780,7 +845,7 @@ function exportDec(){
     exported_at:new Date().toISOString(),
     source:'control.html',
     count:S.dec.length,
-    types:{approve:'اعتماد الاسم المعروض',merge:'دمج الصف في صف تاني',hold:'حجز الصف (مش يظهر)',fix:'تصحيح التوثيق أو الوفاة'},
+    types:{approve:'اعتماد الاسم المعروض',rename:'تعديل الاسم المعروض',merge:'دمج الصف في صف تاني',hold:'حجز الصف (مش يظهر)',fix:'تصحيح التوثيق أو الوفاة',review:'اتّراجع — مفيش تدخل تاني'},
     decisions:S.dec.slice().reverse()
   };
   var d=new Date(),pad=function(x){return (x<10?'0':'')+x};
@@ -807,6 +872,7 @@ function boot(){
   el('tab-m').onclick=function(){setPane('m')};
   el('tab-a').onclick=function(){setPane('a')};
   el('q').oninput=renderQ;
+  if(el('hideDec'))el('hideDec').onchange=function(){if(S.iss)openIss(S.iss,1)};
   el('exp').onclick=exportDec;
   el('reload').onclick=function(){location.reload()};
   if(location.hash==='#admin'||location.search.indexOf('tab=a')>=0)setPane('a');
