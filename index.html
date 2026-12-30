@@ -2278,7 +2278,8 @@ function ensureRel(){
   });
 }
 
-function cShort(i){var r=RIJ[cIdx(i)];return r?(rnm(r)||rfull(r)):''}
+function nmShort(s){s=String(s||'').replace(/\s+/g,' ').trim();s=s.replace(/^(أبا|أبي|ابا|ابي)\s+/,'أبو ');var t=s.split(' ').filter(Boolean);if(t.length<=4)return s;var ix=-1;for(var i=0;i<t.length;i++){if(t[i]==='بن'||t[i]==='ابن'){ix=i;break}}var e=ix>=0?Math.min(ix+2,4):4;return t.slice(0,e).join(' ')+'…'}
+function cShort(i){var r=RIJ[cIdx(i)];return r?nmShort(rnm(r)||rfull(r)):''}
 
 var RELC={};
 function cRelG(i,f){
