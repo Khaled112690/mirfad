@@ -3445,17 +3445,30 @@ try{
         if(!ok)return fail('تعذّر تحميل الكتاب.');
         var m=TD[bk].m;
         if(!(want>=0&&want<m.n))return fail('الرقم المسجّل ('+ar(want+1)+') بره مدى الكتاب.');
-        tEnsure(bk,[tChunkOf(m,want)],function(){
-          var e2=tEntry(bk,want);
+        var ks=[];for(var d=-5;d<=5;d++){var w2=want+d;if(w2>=0&&w2<m.n)ks.push(tChunkOf(m,w2))}
+        ks=ks.filter(function(x,i2,a){return x>=0&&a.indexOf(x)===i2});
+        tEnsure(bk,ks,function(ok2){
+          if(!ok2)return fail('تعذّر تحميل الكتاب.');
+          var nm0=plain(RIJ[ci][0]||''), tw=nm0.split(' ').filter(Boolean), fa='';
+          for(var q=0;q<tw.length-1;q++){if(tw[q]==='بن'||tw[q]==='ابن'){fa=tw[q+1];break}}
+          if(!fa){for(var q2=0;q2<tw.length;q2++){if(tw[q2].length>2&&tw[q2]!=='عبد'){fa=tw[q2];break}}}
+          var e2=tEntry(bk,want), best=-1;
+          if(fa&&fa.length>2){
+            for(var d=-5;d<=5;d++){var w2=want+d;if(w2<0||w2>=m.n)continue;
+              var ee=tEntry(bk,w2);
+              if(ee&&plain(ee[1]||'').indexOf(fa)>=0){best=w2;break}}
+            if(best>=0){want=best;e2=tEntry(bk,want)}
+          }
           if(!e2)return fail('مفيش مدخل عند الرقم ده.');
           var b=bOf(bk)||{t:''};
-          var nm=plain(RIJ[ci][0]||''), ttl=plain(e2[1]||'');
-          var stop={'ابو':1,'ابي':1,'ابا':1,'بن':1,'ابن':1,'عبد':1,'ام':1};
-          var okn=false;
-          nm.split(' ').forEach(function(w){if(!okn&&w.length>2&&!stop[w]&&ttl.indexOf(w)>=0)okn=true});
+          var ttl=plain(e2[1]||'');
+          var okn=!!(fa&&fa.length>2&&ttl.indexOf(fa)>=0);
           var o='<div class="cd-h">من كتب التراجم</div>';
           o+='<div class="mnote" style="margin-bottom:6px">'+esc(b.t)+' · المدخل '+ar(want+1)+'</div>';
-          if(!okn)o+='<div class="mnote" style="color:#b45309;margin-bottom:6px">الاسم في المدخل مختلف عن اسم الراوي — راجعه.</div>';
+          if(!okn){
+            box.innerHTML='<div class="cd-h">من كتب التراجم</div><div class="mnote">المؤشر المسجّل بيشاور على مدخل مختلف («'+esc(tShort(e2[1]||'',60))+'»)، فمش هعرض ترجمة راجل تاني. دوّر عليه في الكتاب من هنا: <a class="b2" href="#/s/">بحث</a></div>';
+            return;
+          }
           if(e2[1])o+='<div class="ptitle" style="font-size:19px;margin:6px 0">'+esc(e2[1])+'</div>';
           if(e2[2])o+='<div class="stat">'+esc(tClean(e2[2]))+'</div>';
           o+='<div class="matn tjtext" style="white-space:pre-line;line-height:2">'+esc(e2[3]||'')+'</div>';
