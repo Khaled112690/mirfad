@@ -39,6 +39,7 @@ h2:before{content:'';width:6px;height:19px;background:var(--gold);border-radius:
 .facts a:hover{border-bottom-color:var(--gold)}
 .facts a.url{display:block;direction:ltr;text-align:left;font-size:14.5px;word-break:break-all;margin:1px 0 3px}
 .facts .num{display:inline-block;direction:ltr;unicode-bidi:isolate}
+.facts .lat{unicode-bidi:isolate;white-space:nowrap}
 .next{margin:11px 0 0;font-size:15px;color:var(--dim);border-top:1px dashed var(--line);padding-top:9px}
 .next b{color:var(--navy);font-weight:700}
 ul.tools,ul.decisions{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -81,39 +82,40 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
 
 <!--fallback-start-->
 <script id="fallback" type="application/json">{
- "updated_at": "2026-12-30T02:02:50+02:00",
+ "updated_at": "2026-12-30T02:50:14+02:00",
  "projects": [
   {
    "name": "المِرفَد — تطبيق الحديث",
-   "percent": 85,
+   "percent": 90,
    "status": "منشور",
    "facts": [
     "منشور على https://khaled112690.github.io/mirfad/",
-    "الخط Noto Naskh مضمّن",
+    "خطوط التصميم الجديد مضمّنة: Amiri للمتون وIBM Plex Sans Arabic للواجهة",
     "التخريج عمود تحت الفهرس على الديسكتوب وشيت على الموبايل",
-    "جدول الرواة داخل التطبيق"
+    "التصميم الجديد مطبّق على كل الشاشات",
+    "جدول الرواة المصحّح ٢٩٣٨ مدخلًا جوه التطبيق"
    ],
-   "next": "تطبيق التصميم الجديد"
+   "next": "ضبط تفاصيل التخريج على الموبايل"
   },
   {
    "name": "قائمة الرواة الموحّدة",
-   "percent": 70,
+   "percent": 75,
    "status": "جاري",
    "facts": [
-    "صف واحد لكل راوي بعد الدمج",
-    "جاري تصليح الأسماء المفردة والأسماء المقطوعة"
+    "صف واحد لكل راوي بكل صيغه",
+    "أخطاء الاستخراج اتفصلت في شاشة لوحدها"
    ],
-   "next": "نسخة نهائية معتمدة"
+   "next": "اعتماد النسخة النهائية"
   },
   {
    "name": "مراجعة أسماء الرواة بالنماذج",
-   "percent": 25,
+   "percent": 30,
    "status": "جاري",
    "facts": [
     "Gemini وGroq مربوطين",
     "المردود ٢–٣٪ لأن مفيش بيانات علاقات"
    ],
-   "next": "الاعتماد على شبكة الأسانيد من داخل الكتاب"
+   "next": "شبكة الأسانيد من داخل الكتاب"
   },
   {
    "name": "تفريغ طبعة بيت السنة",
@@ -145,7 +147,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
   },
   {
    "name": "GitHub Pages",
-   "note": "استضافة المِرفَد"
+   "note": "نشر التطبيق وصفحة التقدّم"
   },
   {
    "name": "Gemini 2.5-flash-lite",
@@ -170,8 +172,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
    "state": "مفتوح"
   },
   {
-   "text": "التصميم الجديد",
-   "state": "بانتظار اعتماده"
+   "text": "التخريج: شاشة مستقلة ولا عمود تحت الفهرس؟",
+   "state": "مفتوح"
   }
  ]
 }</script>
@@ -185,11 +187,24 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
     if (text !== undefined && text !== null) e.textContent = text;
     return e;
   }
+  var LAT = /[A-Za-z][A-Za-z0-9+.\-]*(?:[ ][A-Za-z0-9+.\-]+)*/g;
+  function appendText(node, txt){
+    var last = 0, m;
+    LAT.lastIndex = 0;
+    while ((m = LAT.exec(txt)) !== null){
+      if (m.index > last) node.appendChild(document.createTextNode(txt.slice(last, m.index)));
+      var sp = el('span','lat', m[0]);
+      sp.dir = 'ltr';
+      node.appendChild(sp);
+      last = m.index + m[0].length;
+    }
+    if (last < txt.length) node.appendChild(document.createTextNode(txt.slice(last)));
+  }
   function linkify(ul, text){
     var li = el('li');
     var re = /https?:\/\/[^\s]+|[\u0660-\u0669\d]+[\u2013-][\u0660-\u0669\d]+\u066a?/g, last = 0, m;
     while ((m = re.exec(text)) !== null){
-      if (m.index > last) li.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (m.index > last) appendText(li, text.slice(last, m.index));
       if (m[0].indexOf('http') === 0){
         var a = el('a', 'url', m[0]);
         a.href = m[0]; a.target = '_blank'; a.rel = 'noopener';
@@ -201,14 +216,16 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
       }
       last = m.index + m[0].length;
     }
-    if (last < text.length) li.appendChild(document.createTextNode(text.slice(last)));
+    if (last < text.length) appendText(li, text.slice(last));
     ul.appendChild(li);
   }
   function stamp(iso){
     var d = new Date(iso);
     if (isNaN(d.getTime())) return iso || '';
     try {
-      return new Intl.DateTimeFormat('ar-EG', {timeZone:'Africa/Cairo', day:'numeric', month:'long', year:'numeric', hour:'numeric', minute:'2-digit'}).format(d);
+      var day = new Intl.DateTimeFormat('ar-EG', {timeZone:'Africa/Cairo', day:'numeric', month:'long', year:'numeric'}).format(d);
+      var tm = new Intl.DateTimeFormat('ar-EG', {timeZone:'Africa/Cairo', hour:'numeric', minute:'2-digit'}).format(d);
+      return day + '، ' + tm;
     } catch(e){ return d.toISOString(); }
   }
   function chipClass(state){
@@ -219,6 +236,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
   }
   function render(data, live){
     document.getElementById('updated').textContent = 'آخر تحديث: ' + stamp(data.updated_at);
+    var staleBox = document.getElementById('stale');
+    staleBox.innerHTML = '';
     var p = document.getElementById('projects'); p.innerHTML = '';
     (data.projects || []).forEach(function(pr){
       var c = el('article','card');
@@ -260,9 +279,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 34px;color:var(--dim);fon
       d.appendChild(li);
     });
     if (!live){
-      var s = document.getElementById('stale');
-      s.innerHTML = '';
-      s.appendChild(el('span','stale','نسخة محفوظة في الصفحة — آخر تحديث مؤكد'));
+      staleBox.appendChild(el('span','stale','نسخة محفوظة في الصفحة — آخر تحديث مؤكد'));
     }
   }
   function fallback(){
