@@ -886,7 +886,7 @@ function rdRenderPage(i){
   });
   var box=el('rdunits');if(!box)return;
   box.innerHTML=out;
-  var c=el('pgc');if(c)c.textContent=(p.pg?'صفحة '+p.pg+' · ':'')+ar(i+1)+' / '+ar(pages.length);
+  var c=el('pgc');if(c)c.textContent=p.pg?ar(p.pg):ar(i+1);
   var pv=el('pgp'),nx=el('pgn');
   if(pv)pv.disabled=(i<=0);
   if(nx)nx.disabled=(i>=pages.length-1);
