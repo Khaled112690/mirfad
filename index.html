@@ -1489,6 +1489,39 @@ function reportPanel(i){
   try{document.getElementById('greason').focus({preventScroll:true})}catch(e){}
 }
 
+
+function reportHadith(bk,h,label){
+  var d=document.getElementById('gpanel');
+  if(!d){d=document.createElement('div');d.id='gpanel';document.body.appendChild(d);}
+  var url=location.origin+location.pathname+'#/h/'+bk+'/'+h.n;
+  var TYPES=["مدار السند خطأ", "الطرق مجموعة خطأ", "السند ناقص راوٍ", "السند فيه زيادة راوٍ", "راوٍ في السند خطأ", "نص السند مصحّف", "اسم الراوي في السند ناقص", "المتن خطأ", "رقم الحديث أو الصفحة خطأ", "الكتاب أو الباب خطأ", "الحديث مكرر", "التخريج خطأ", "العزو إلى المصدر خطأ", "الحكم على الحديث خطأ", "ترتيب الطرق خطأ", "ليس حديثًا (كلام مصنّف)"];
+  d.style.cssText='position:fixed;inset-inline:10px;bottom:10px;z-index:9999;background:#fff8e6;border:1px solid #e6d3a3;border-radius:12px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);max-height:62vh;overflow:auto;text-align:right;direction:rtl';
+  d.innerHTML='<div style="font-weight:700;margin-bottom:6px">'+esc(label)+'</div>'
+   +'<div style="font-size:12px;color:#666;margin-bottom:8px">'+esc(url)+'</div>'
+   +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'
+   +TYPES.map(function(t){return '<button type="button" class="qg" data-t="'+t+'" style="border:1px solid #c9b98a;background:#fff;color:#5a4a1a;border-radius:14px;padding:4px 10px;font-family:inherit;font-size:13px;cursor:pointer">'+t+'</button>'}).join('')+'</div>'
+   +'<textarea id="greason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب التفصيل: الصواب وما الدليل"></textarea>'
+   +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
+   +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسالها على تليجرام</a>'
+   +'<button id="gcopy" class="rbtn">نسخ البلاغ</button>'
+   +'<button id="gclose" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
+   +'<div id="gmsg" style="margin-top:6px;font-size:13px;color:#2a7"></div>';
+  var T='';
+  function txt(){return 'بلاغ خطأ في الحديث\n'+label+'\nالرابط: '+url+(T?'\nالنوع: '+T:'')+'\nالسبب: '+(document.getElementById('greason').value||'(بدون)');}
+  function upd(){document.getElementById('gsend').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(txt());}
+  Array.prototype.forEach.call(d.querySelectorAll('.qg'),function(q){q.onclick=function(){
+    var on=q.getAttribute('data-on')==='1';
+    Array.prototype.forEach.call(d.querySelectorAll('.qg'),function(z){z.setAttribute('data-on','0');z.style.background='#fff';z.style.color='#5a4a1a'});
+    if(on){T='';}else{q.setAttribute('data-on','1');q.style.background='#5a4a1a';q.style.color='#fff';T=q.getAttribute('data-t');}
+    upd();
+  }});
+  document.getElementById('greason').oninput=upd;
+  document.getElementById('gcopy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(txt());document.getElementById('gmsg').textContent='تم النسخ.';};
+  document.getElementById('gsend').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(txt());document.getElementById('gmsg').textContent='فُتح في تبويب جديد.';setTimeout(upd,50);};
+  document.getElementById('gclose').onclick=function(){d.remove();};
+  upd();try{document.getElementById('greason').focus({preventScroll:true})}catch(e){}
+}
+
 function viewLibrary(){
   var out='<div class="ptitle">الكتب</div>';
   var _LB=BOOKS.filter(function(b){return b.listed!==false}).length;out+='<div class="stat">مكتبة المِرفَد · '+ar(_LB)+(_LB===1?' كتاب':' كتب')+'</div>';
@@ -2106,7 +2139,7 @@ function viewHadith(bk,n,cur){var _h0=(byN[n]!==undefined)?H[byN[n]]:null;if(_h0
   out+='<div class="card hcd"><div class="cd-h">الحديث '+ar(hno(h))+'</div>';
   out+='<div class="isn">'+esc(h.i||'')+'</div>';
   out+='<div class="matn">«'+esc((h.m||h.s||'')+(h.x?' '+h.x:''))+'»</div>';
-  out+='<div class="acts"><button class="b1" id="ac">نسخ مع المصدر</button><button class="b2" id="ad">إضافة إلى الدفتر</button><button class="b2" id="ap">صورة الصفحة المطبوعة</button></div></div>';
+  out+='<div class="acts"><button class="b1" id="ac">نسخ مع المصدر</button><button class="b2" id="ad">إضافة إلى الدفتر</button><button class="b2" id="ap">صورة الصفحة المطبوعة</button><button class="b2" id="hrp">بلّغ عن خطأ</button></div></div>';
   out+='<div class="card hcd"><div class="cd-h">خريطة السند</div><div class="chain v">'+chainH(h,true,cur)+'</div></div>';
   out+='<div id="hbody"></div>';
   var pv=H[i-1],nx=H[i+1];
@@ -2115,6 +2148,7 @@ function viewHadith(bk,n,cur){var _h0=(byN[n]!==undefined)?H[byN[n]]:null;if(_h0
   render(marksPanel(bk,h,pg)+sideKitab(k,curBi),out);
 
   function wireActs(){
+    if(el('hrp'))el('hrp').onclick=function(){reportHadith(bk,h,'الحديث '+ar(hno(h))+' — '+((bOf(bk)||{}).t||'')+' — '+bt)};
     el('ac').onclick=function(){
       var t2=copyText(h);
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t2).then(function(){toast('تم النسخ مع المصدر')},fb)}else fb();
