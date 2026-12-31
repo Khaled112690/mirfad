@@ -1417,7 +1417,7 @@ function viewAdmin(){
       +'<textarea id="areason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب سبب الغلط: الاسم الصح إيه، وإيه الدليل"></textarea>'
       +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
       +'<button id="acopy" class="rbtn">انسخ البلاغ</button>'
-      +'<a id="asend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">ابعتها على تليجرام</a>'
+      +'<a id="asend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
       +'<button id="aclose" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
       +'<div id="amsg" style="margin-top:6px;font-size:13px;color:#2a7"></div>';
     var RTYPE='';
@@ -1457,7 +1457,7 @@ function viewAdmin(){
 
 
 
-var WORKER_URL='';
+var WORKER_URL='https://mirfad-reports.suefprofessional112690-fbc.workers.dev/';
 function postReport(txt,el2){
   if(!WORKER_URL)return false;
   fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})})
@@ -1493,7 +1493,7 @@ function reportPanel(i){
    +["اسم مفرد مبهم","كنية مبهمة","مكرر — مدمج في اسم آخر","صيغة أخرى لنفس الراوي","مشهور وله ترجمة","نص سند وليس اسم راوٍ","ليس راويًا","الاسم مكتوب خطأً","الاسم ناقص","الكنية خطأ","النسبة أو اللقب خطأ","سنة الوفاة خطأ","سنة الوفاة غير محددة","الطبقة خطأ","الحكم (جرح وتعديل) خطأ","الحكم ناقص","الشيوخ خطأ","التلاميذ خطأ","الربط براوٍ آخر خطأ","ترجمة راوٍ آخر","مصدر الترجمة خطأ","صحابي أو تابعي خطأ","مدار الحديث خطأ"].map(function(t){return '<button type="button" class="qg" data-t="'+t+'" style="border:1px solid #c9b98a;background:#fff;color:#5a4a1a;border-radius:14px;padding:4px 10px;font-family:inherit;font-size:13px;cursor:pointer">'+t+'</button>'}).join('')+'</div>'
    +'<textarea id="greason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب التفصيل: الصواب وما الدليل"></textarea>'
    +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-   +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسالها على تليجرام</a>'
+   +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
    +'<button id="gcopy" class="rbtn">نسخ البلاغ</button>'
    +'<button id="gclose" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
    +'<div id="gmsg" style="margin-top:6px;font-size:13px;color:#2a7"></div>';
@@ -1527,7 +1527,7 @@ function reportHadith(bk,h,label){
    +TYPES.map(function(t){return '<button type="button" class="qg" data-t="'+t+'" style="border:1px solid #c9b98a;background:#fff;color:#5a4a1a;border-radius:14px;padding:4px 10px;font-family:inherit;font-size:13px;cursor:pointer">'+t+'</button>'}).join('')+'</div>'
    +'<textarea id="greason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب التفصيل: الصواب وما الدليل"></textarea>'
    +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-   +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسالها على تليجرام</a>'
+   +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
    +'<button id="gcopy" class="rbtn">نسخ البلاغ</button>'
    +'<button id="gclose" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
    +'<div id="gmsg" style="margin-top:6px;font-size:13px;color:#2a7"></div>';
@@ -2762,7 +2762,7 @@ function narrPage(r,key,ri){
     +["اسم مفرد مبهم","كنية مبهمة","مكرر — مدمج في اسم آخر","صيغة أخرى لنفس الراوي","مشهور وله ترجمة","نص سند وليس اسم راوٍ","ليس راويًا","الاسم مكتوب خطأً","الاسم ناقص","الكنية خطأ","النسبة أو اللقب خطأ","سنة الوفاة خطأ","سنة الوفاة غير محددة","الطبقة خطأ","الحكم (جرح وتعديل) خطأ","الحكم ناقص","الشيوخ خطأ","التلاميذ خطأ","الربط براوٍ آخر خطأ","ترجمة راوٍ آخر","مصدر الترجمة خطأ","صحابي أو تابعي خطأ","مدار الحديث خطأ"].map(function(t){return '<button type="button" class="qrt" data-t="'+t+'" style="border:1px solid #c9b98a;background:#fff;color:#5a4a1a;border-radius:14px;padding:4px 10px;font-family:inherit;font-size:13px;cursor:pointer">'+t+'</button>'}).join('')+'</div>'
     +'<textarea id="nrptx" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب الغلط: إيه الصح، وإيه الدليل"></textarea>'
     +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-    +'<a id="nrps" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">ابعتها على تليجرام</a>'
+    +'<a id="nrps" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
     +'<button id="nrpc" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
     +'<div id="nrpm" style="margin-top:6px;font-size:13px;color:#2a7"></div></div>';
   if(madc)out+='<div class="nsub"><span class="bdg gold">مدار حديث '+ar(madc)+'</span></div>';
