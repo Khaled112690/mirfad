@@ -1482,10 +1482,18 @@ function tgSend(txt,done){
   }catch(e){done(false)}
 }
 function postReport(txt,link){
-  var after=function(ok){ if(ok){reportOK();return;} tgSend(txt,function(ok2){ if(ok2)reportOK(); else reportFallback(txt,link); }); };
-  if(!WORKER_URL){ after(false); return true; }
+  var st={tg:false,wk:false,n:0};
+  var fin=function(){
+    st.n++;
+    if(st.n<2)return;
+    if(st.tg||st.wk){reportOK();return;}
+    reportFallback(txt,link);
+  };
+  tgSend(txt,function(ok){ st.tg=ok; fin(); });
+  if(!WORKER_URL){ st.wk=false; fin(); return true; }
   fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})})
-    .then(function(r){return r.json()}).then(function(j){ after(!!(j&&j.ok)); }).catch(function(){ after(false); });
+    .then(function(r){return r.json()}).then(function(j){ st.wk=!!(j&&j.ok); fin(); })
+    .catch(function(){ st.wk=false; fin(); });
   return true;
 }
 document.addEventListener('input',function(e){
