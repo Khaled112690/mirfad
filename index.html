@@ -1380,7 +1380,9 @@ function viewAdmin(){
     };
     el('asend').onclick=function(){
       var t=report();
-      window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(t),'_blank');
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      window.open('https://t.me/instinct_telegram_bot?text='+encodeURIComponent(t),'_blank');
+      el('amsg').textContent='اتفتح تليجرام والبلاغ جاهز — لو مش مكتوب، الصقه (هو متنسخ خلاص).';
     };
     el('aclose').onclick=function(){p.style.display='none'};
     el('areason').focus();
