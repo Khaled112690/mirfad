@@ -1460,18 +1460,23 @@ function viewAdmin(){
 
 
 var WORKER_URL='https://mirfad-reports.suefprofessional112690-fbc.workers.dev/';
-function postReport(txt,el2){
+function reportFallback(txt,link){
+  var m=document.getElementById('gmsg')||document.getElementById('amsg')||document.getElementById('nrpm');
+  if(m)m.textContent='تعذّر الإرسال — فتحتُ تليجرام بدلًا منه، أرسله من هناك.';
+  try{ if(link)window.open(link,'_blank'); }catch(e){}
+  if(!link){try{prompt('انسخ البلاغ وأرسله:',txt)}catch(e){}}
+}
+function postReport(txt,link){
   if(!WORKER_URL)return false;
   fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})})
     .then(function(r){return r.json()}).then(function(j){
-      var m=document.getElementById('gmsg')||document.getElementById('amsg')||document.getElementById('nrpm');
-      if(m)m.textContent=j&&j.ok?'تم إرسال البلاغ.':'تعذّر الإرسال — جرّب تليجرام.';
-      var g=document.getElementById('gpanel'); if(g&&j&&j.ok)setTimeout(function(){g.remove()},900);
-      var p=document.getElementById('apanel'); if(p&&j&&j.ok)p.style.display='none';
-    }).catch(function(){
-      var m=document.getElementById('gmsg')||document.getElementById('amsg')||document.getElementById('nrpm');
-      if(m)m.textContent='تعذّر الإرسال — جرّب تليجرام.';
-    });
+      if(j&&j.ok){
+        var m=document.getElementById('gmsg')||document.getElementById('amsg')||document.getElementById('nrpm');
+        if(m)m.textContent='تم إرسال البلاغ.';
+        var g=document.getElementById('gpanel'); if(g)setTimeout(function(){g.remove()},900);
+        var p=document.getElementById('apanel'); if(p)p.style.display='none';
+      }else{reportFallback(txt,link);}
+    }).catch(function(){reportFallback(txt,link);});
   return true;
 }
 document.addEventListener('input',function(e){
