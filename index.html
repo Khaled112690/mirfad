@@ -1522,11 +1522,13 @@ function gDeath(x){
   for(var j=0;j<ws.length;j++){if(W[ws[j]]!==undefined){s+=W[ws[j]];got=true}}
   return got?s:99999;
 }
-var GTB={'صحابي':0,'الأولى':1,'الثانية':2,'الثالثة':3,'الرابعة':4,'الخامسة':5,'السادسة':6,'السابعة':7,'الثامنة':8,'التاسعة':9,'العاشرة':10};
+var GTB={'صحابي':0,'الأولى':1,'الثانية':2,'الثالثة':3,'الرابعة':4,'الخامسة':5,'السادسة':6,'السابعة':7,'الثامنة':8,'التاسعة':9,'العاشرة':10,'الحادية عشرة':11,'الثانية عشرة':12};
 function gTab(x){
-  var t=String(x[6]||'').replace('من ','').trim();
+  var t=String(x[6]||'').replace(/^من\s+/,'').trim();
+  var o=String(x[5]||'');
+  if(/صحب|مخضرم|له رؤية|رأى النبي|أم المؤمنين|بدري|أحد العشرة|شهد بدرا/.test(t))return 0;
+  if(t.indexOf('صحاب')>=0||o.indexOf('صحاب')>=0)return 0;
   for(var k in GTB){if(t.indexOf(k)>=0)return GTB[k]}
-  if(String(x[5]||'').indexOf('صحاب')>=0)return 0;
   return 99;
 }
 
