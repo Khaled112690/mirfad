@@ -2637,6 +2637,13 @@ function narrPage(r,key,ri){
   var mm=madarMap(),madc=0;
   selfKeys.forEach(function(k){madc+=(mm[k]||0)});
   var out='<div class="ntitle">'+esc(nm)+'</div>';
+  out+='<div class="nsub"><button class="rbtn" id="nrpt">بلّغ عن خطأ</button></div>';
+  out+='<div id="nrptp" style="display:none;background:#fff8e6;border:1px solid #e6d3a3;border-radius:10px;padding:12px;margin:10px 0">'
+    +'<textarea id="nrptx" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب الغلط: إيه الصح، وإيه الدليل"></textarea>'
+    +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
+    +'<a id="nrps" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">ابعتها على تليجرام</a>'
+    +'<button id="nrpc" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
+    +'<div id="nrpm" style="margin-top:6px;font-size:13px;color:#2a7"></div></div>';
   if(madc)out+='<div class="nsub"><span class="bdg gold">مدار حديث '+ar(madc)+'</span></div>';
   if(ri&&ri[35]==='غير محسوم')out+='<div class="nsub"><span class="bdg amb">غير محسوم — الاسم لا يكفي للجزم</span></div>';
   if(forms.length>1)out+='<div class="nsub"><span class="bdg">'+ar(forms.length)+' صيغ لنفس الراوي · '+ar(cHad(ci))+' حديثًا</span></div>';
@@ -2725,6 +2732,16 @@ function narrPage(r,key,ri){
     out+='</div></div><div class="leg">مستخرج من تجاور الأسماء في أسانيد الكتاب، وليس من تهذيب الكمال — فما هو بشهادة على السماع. الأسماء المتحدة في صف واحد هي صيغ لنفس الراوي، والعدد مجموع أحاديثه مع هذا الراوي. ~ موضع يجمعهما في سند واحد.</div></div>';
   }
   render('','<div class="npage">'+out+'</div>');
+  (function(){
+    var b=el('nrpt');if(!b)return;
+    var url=location.origin+location.pathname+'#/rp/'+pidOf(ci>=0?ci:0);
+    function rep(){return 'بلاغ خطأ في الرواة\nالراوي: '+nm+'\nالرابط: '+url+'\nالسبب: '+((el('nrptx')||{}).value||'(بدون)')}
+    b.onclick=function(){var p=el('nrptp');p.style.display=p.style.display==='none'?'block':'none';el('nrptx').focus()};
+    el('nrpc').onclick=function(){el('nrptp').style.display='none'};
+    el('nrptx').oninput=function(){el('nrps').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(rep())};
+    el('nrps').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(rep());el('nrpm').textContent='اتفتح في تاب جديد — الصفحة فاضلة زي ما هي.'};
+    el('nrps').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(rep());
+  })();
   var hm=el('hmore');
   if(hm){
     var shown=20;
