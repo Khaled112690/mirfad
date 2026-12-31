@@ -3126,7 +3126,7 @@ function viewNotebook(){
     b.onclick=function(){var n=b.getAttribute('data-n'),arr=nbGet().filter(function(x){return x!==n});nbSet(arr);toast('حُذف من الدفتر');viewNotebook()};
   });
 }
-var ERRLIST=(function(){var a=[];for(var i=0;i<RIJ.length;i++){var x=RIJ[i];if(x[23])continue;var n=rnm(x);if(n.indexOf(':')>=0||n.indexOf('«')>=0||n.length>60)a.push(i)}return a})();
+var ERRLIST=(function(){var a=[];for(var i=0;i<RIJ.length;i++){var x=RIJ[i];if(x[23])continue;var n=rnm(x);var t=String(x[27]||'');if(n.indexOf(':')>=0||n.indexOf('«')>=0||n.length>60||t.indexOf('نص سند')>=0||t.indexOf('مركّب')>=0)a.push(i)}return a})();
 var ERRN=ERRLIST.length;
 function viewErr(){
   var out='<div class="ptitle">أخطاء الاستخراج</div>';
