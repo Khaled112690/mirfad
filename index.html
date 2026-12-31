@@ -1417,15 +1417,15 @@ function viewAdmin(){
       +'<input id="whoname" type="text" placeholder="اسمك (اختياري)" style="width:100%;margin-bottom:8px;font-family:inherit;font-size:14px;padding:7px 9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box" value="'+esc(localStorage.getItem("mrfad_who")||"")+'">'
    +'<textarea id="areason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب سبب الغلط: الاسم الصح إيه، وإيه الدليل"></textarea>'
       +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-      +'<button id="acopy" class="rbtn">انسخ البلاغ</button>'
-      +'<a id="asend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
+      
+      +'<a id="asend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center;padding:10px 18px;border-radius:10px;background:#284358;color:#fff;font-size:16px">إرسال البلاغ</a>'
       +'<button id="aclose" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
       +'<div id="amsg" style="margin-top:6px;font-size:13px;color:#2a7"></div>';
     var RTYPE='';
     function report(){
       return 'بلاغ خطأ في الرواة\nالراوي: '+nm+'\nالرابط: '+url+(RTYPE?'\nالنوع: '+RTYPE:'')+'\nالسبب: '+(el('areason').value||'(بدون)');
     }
-    el('acopy').onclick=function(){
+    if(el('acopy'))el('acopy').onclick=function(){
       var t=report();
       if(navigator.clipboard){navigator.clipboard.writeText(t);}
       else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
@@ -1520,8 +1520,8 @@ function reportPanel(i){
    +'<input id="whoname" type="text" placeholder="اسمك (اختياري)" style="width:100%;margin-bottom:8px;font-family:inherit;font-size:14px;padding:7px 9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box" value="'+esc(localStorage.getItem("mrfad_who")||"")+'">'
    +'<textarea id="greason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب التفصيل: الصواب وما الدليل"></textarea>'
    +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-   +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
-   +'<button id="gcopy" class="rbtn">نسخ البلاغ</button>'
+   +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center;padding:10px 18px;border-radius:10px;background:#284358;color:#fff;font-size:16px">إرسال البلاغ</a>'
+   
    +'<button id="gclose" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
    +'<div id="gmsg" style="margin-top:6px;font-size:13px;color:#2a7"></div>';
   var T='';
@@ -1534,7 +1534,7 @@ function reportPanel(i){
     upd();
   }});
   document.getElementById('greason').oninput=upd;
-  document.getElementById('gcopy').onclick=function(){var t=txt();if(navigator.clipboard){navigator.clipboard.writeText(t);}document.getElementById('gmsg').textContent='تم النسخ.';};
+  if(document.getElementById('gcopy'))document.getElementById('gcopy').onclick=function(){var t=txt();if(navigator.clipboard){navigator.clipboard.writeText(t);}document.getElementById('gmsg').textContent='تم النسخ.';};
   document.getElementById('gsend').onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(txt());}document.getElementById('gmsg').textContent='فُتح في تبويب جديد.';setTimeout(upd,50);};
   document.getElementById('gclose').onclick=function(){d.remove();};
   upd();
@@ -1555,8 +1555,8 @@ function reportHadith(bk,h,label){
    +'<input id="whoname" type="text" placeholder="اسمك (اختياري)" style="width:100%;margin-bottom:8px;font-family:inherit;font-size:14px;padding:7px 9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box" value="'+esc(localStorage.getItem("mrfad_who")||"")+'">'
    +'<textarea id="greason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب التفصيل: الصواب وما الدليل"></textarea>'
    +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-   +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
-   +'<button id="gcopy" class="rbtn">نسخ البلاغ</button>'
+   +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center;padding:10px 18px;border-radius:10px;background:#284358;color:#fff;font-size:16px">إرسال البلاغ</a>'
+   
    +'<button id="gclose" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
    +'<div id="gmsg" style="margin-top:6px;font-size:13px;color:#2a7"></div>';
   var T='';
@@ -1569,7 +1569,7 @@ function reportHadith(bk,h,label){
     upd();
   }});
   document.getElementById('greason').oninput=upd;
-  document.getElementById('gcopy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(txt());document.getElementById('gmsg').textContent='تم النسخ.';};
+  if(document.getElementById('gcopy'))document.getElementById('gcopy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(txt());document.getElementById('gmsg').textContent='تم النسخ.';};
   document.getElementById('gsend').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(txt());document.getElementById('gmsg').textContent='فُتح في تبويب جديد.';setTimeout(upd,50);};
   document.getElementById('gclose').onclick=function(){d.remove();};
   upd();try{document.getElementById('greason').focus({preventScroll:true})}catch(e){}
@@ -2815,7 +2815,7 @@ function narrPage(r,key,ri){
     +'<input id="whoname" type="text" placeholder="اسمك (اختياري)" style="width:100%;margin-bottom:8px;font-family:inherit;font-size:14px;padding:7px 9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box" value="'+esc(localStorage.getItem("mrfad_who")||"")+'">'
    +'<textarea id="nrptx" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب الغلط: إيه الصح، وإيه الدليل"></textarea>'
     +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
-    +'<a id="nrps" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
+    +'<a id="nrps" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center;padding:10px 18px;border-radius:10px;background:#284358;color:#fff;font-size:16px">إرسال البلاغ</a>'
     +'<button id="nrpc" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
     +'<div id="nrpm" style="margin-top:6px;font-size:13px;color:#2a7"></div></div>';
   if(madc)out+='<div class="nsub"><span class="bdg gold">مدار حديث '+ar(madc)+'</span></div>';
