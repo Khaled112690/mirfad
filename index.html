@@ -987,6 +987,12 @@ function tNames(bk,cb){
 }
 var SKIP0={101:1,102:1,103:1,104:1,105:1,108:1,109:1,110:1,111:1,112:1,115:1};
 function tSkip(bk,i){return !!SKIP0[bk]&&i===0}
+function tDupTitle(t,b){
+  t=String(t||'').replace(/\s+/g,' ').trim();
+  b=String(b||'').replace(/\s+/g,' ').trim();
+  if(!t) return true;
+  return b.indexOf(t)===0;
+}
 function viewTarjama(bk,n){
   if(TST[bk]!=='ok'){tGate(bk);return}
   var m=TD[bk].m,b=bOf(bk)||{t:''},i=n-1;
@@ -1084,7 +1090,7 @@ function viewTarjama(bk,n){
     if(!body)return;
     if(!h){body.innerHTML='<div class="card empty">تعذّر تحميل الترجمة.</div>';return}
     var sub=[];if(h[2])sub.push(tClean(h[2]));
-    var out='<div class="card"><div class="tjhead2">'+esc(h[1]||'')+'</div>';
+    var out='<div class="card">'+(tDupTitle(h[1],h[3])?'':'<div class="tjhead2">'+esc(h[1]||'')+'</div>');
     if(sub.length)out+='<div class="stat tjmeta">'+esc(sub.join(' · '))+'</div>';
     out+='<div class="matn tjtext" id="tjtext">'+esc(tClean(h[3]))+'</div></div>';
     out+='<div class="rdpager" id="rdpager" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 6px"><button id="pvb2" type="button" style="min-height:46px;padding:0 18px;border:1px solid var(--btn);border-radius:10px;background:#fff;color:var(--navy);font-family:\'IBM Plex Sans Arabic\',sans-serif;font-size:15px;font-weight:600;cursor:pointer"'+((i<=0)?' disabled':'')+'>‹ السابق</button><span class="pgc" id="pgc2" style="font-family:\'IBM Plex Sans Arabic\',sans-serif;font-size:13px;color:var(--dim)">'+ar(i+1)+' / '+ar(m.n)+'</span><button id="nxb2" type="button" style="min-height:46px;padding:0 18px;border:1px solid var(--navy);border-radius:10px;background:var(--navy);color:#fff;font-family:\'IBM Plex Sans Arabic\',sans-serif;font-size:15px;font-weight:600;cursor:pointer"'+((i>=m.n-1)?' disabled':'')+'>التالي ›</button></div>';
@@ -3642,7 +3648,7 @@ try{if(location.hash&&typeof route==='function')route()}catch(e){}
     tEnsure(bk,[k,nk],function(){
       var h=tEntry(bk,i),box=el('tjbody');if(!box)return;
       if(!h){box.innerHTML='<div class="card empty">تعذّر تحميل الترجمة.</div>';return}
-      var o='<div class="ptitle tjhead" style="margin:10px 0 6px">'+esc(h[1]||'')+'</div>';
+      var o=(tDupTitle(h[1],h[3])?'':'<div class="ptitle tjhead" style="margin:10px 0 6px">'+esc(h[1]||'')+'</div>');
       if(h[2])o+='<div class="stat">'+esc(tClean(h[2]))+'</div>';
       o+='<div class="matn tjtext" style="white-space:pre-line;line-height:2">'+esc(h[3]||'')+'</div>';
       box.innerHTML=o;
