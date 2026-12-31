@@ -919,6 +919,7 @@ function viewTarjIndex(bk){
   function ent(ix){
     var e=tEntry(bk,ix);
     if(!e)return '<div class="kt" style="opacity:.5"><span class="kt2">…</span></div>';
+    if(String(e[1]||'').indexOf('مفتاح الرموز')>=0)return '';
     return '<a class="kt" href="#/b/'+bk+'/h/'+(ix+1)+'"><span class="kt2">'+esc(e[1]||'')+'</span><span class="kc">'+esc(tShort(e[2]))+'</span></a>';
   }
   function drawBabs(){
