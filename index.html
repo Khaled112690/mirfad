@@ -2581,7 +2581,7 @@ function narrPage(r,key,ri){
   }
   if(ri&&hasKh(ri))out+='<div class="leg">«خ» = روى عنه البخاري مباشرة (من شيوخه).</div>';
   else if(ri&&hasSix(ri))out+='<div class="leg">رمز «ع» = أخرج له الستة، ومنهم البخاري.</div>';
-  /* hadith numbers (after the tarjama) */
+  /* كتب التراجم */ try{ if(ci>=0){ var _tj=tTrij(),_tl=[]; for(var _b in _tj){ if(_tj[_b]&&_tj[_b][String(ci)]!==undefined){ var _bo=bOf(_b); if(_bo)_tl.push([_bo,_tj[_b][String(ci)]]); } } _tl.sort(function(a,b){return String(a[0].t).localeCompare(String(b[0].t),'ar')}); if(_tl.length){ out+='<div class="card"><div class="cd-h">ترجمته في كتب الرجال ('+ar(_tl.length)+')</div><div class="nlist">'; _tl.forEach(function(z){ out+='<a class="nitem" href="#/b/'+z[0].id+'/h/'+(z[1]+1)+'">'+esc(z[0].t)+'</a>'; }); out+='</div><div class="leg">مداخل مطابقة بالاسم في كتب التراجم المنشورة.</div></div>'; } }catch(e){} /* hadith numbers (after the tarjama) */
   var hset={};
   selfKeys.forEach(function(k){((NAR[k]&&NAR[k].h)||[]).forEach(function(n){hset[n]=1})});
   var hlist=Object.keys(hset).map(Number).sort(function(a,b){return a-b});
