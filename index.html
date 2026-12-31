@@ -2533,7 +2533,7 @@ function narrPage(r,key,ri){
   var dk=[],uk=[];
   selfKeys.forEach(function(k){var rr=NAR[k];if(!rr)return;(rr.d||[]).forEach(function(x){if(dk.indexOf(x)<0)dk.push(x)});(rr.u||[]).forEach(function(x){if(uk.indexOf(x)<0)uk.push(x)})});
   var dg=relGroups(dk,selfSet),ug=relGroups(uk,selfSet);
-  if(dg.length||ug.length){
+  if(false){
     out+='<div class="card"><div class="cd-h">السند</div><div class="snd">';
     if(dg.length)out+='<div class="lb">شيخه</div><a class="bx" href="'+(dg[0].row>=0?('#/rp/'+pidOf(dg[0].row)):('#/r/'+encodeURIComponent(dg[0].keys[0])))+'">'+esc(dg[0].row>=0?cName(dg[0].row):disp(dg[0].keys[0]))+'</a><div class="ar">↓</div>';
     out+='<div class="lb">الراوي</div><div class="bx me">'+esc(nm)+'</div>';
