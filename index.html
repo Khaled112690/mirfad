@@ -2735,11 +2735,32 @@ function narrPage(r,key,ri){
   (function(){
     var b=el('nrpt');if(!b)return;
     var url=location.origin+location.pathname+'#/rp/'+pidOf(ci>=0?ci:0);
-    function rep(){return 'بلاغ خطأ في الرواة\nالراوي: '+nm+'\nالرابط: '+url+'\nالسبب: '+((el('nrptx')||{}).value||'(بدون)')}
-    b.onclick=function(){var p=el('nrptp');p.style.display=p.style.display==='none'?'block':'none';el('nrptx').focus()};
+    var CUR='';
+    function rep(){
+      return 'بلاغ خطأ في الرواة\nالراوي: '+nm+'\nالخانة: '+(CUR||'—')+'\nالرابط: '+url+'\nالسبب: '+((el('nrptx')||{}).value||'(بدون)');
+    }
+    function openFor(lbl){
+      CUR=lbl||'';
+      var p=el('nrptp');p.style.display='block';
+      el('nrptx').placeholder=(lbl?('الغلط في «'+lbl+'»: '):'اكتب الغلط: إيه الصح، وإليه الدليل');
+      el('nrps').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(rep());
+      el('nrptx').focus();
+      p.scrollIntoView({block:'center'});
+    }
+    b.onclick=function(){var p=el('nrptp');p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')openFor('')};
     el('nrpc').onclick=function(){el('nrptp').style.display='none'};
     el('nrptx').oninput=function(){el('nrps').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(rep())};
     el('nrps').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(rep());el('nrpm').textContent='اتفتح في تاب جديد — الصفحة فاضلة زي ما هي.'};
+    var targets=document.querySelectorAll('.fk2, .cd-h');
+    Array.prototype.forEach.call(targets,function(td){
+      if(td.querySelector('.rbtn'))return;
+      var lbl=(td.textContent||'').trim().replace(/\s+/g,' ').slice(0,50);
+      var bt=document.createElement('button');
+      bt.className='rbtn';bt.textContent='بلّغ';
+      bt.style.cssText='margin-inline-start:8px;font-size:11px;padding:1px 8px;font-weight:400';
+      bt.onclick=function(ev){ev.preventDefault();openFor(lbl)};
+      td.appendChild(bt);
+    });
     el('nrps').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(rep());
   })();
   var hm=el('hmore');
