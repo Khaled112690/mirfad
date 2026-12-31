@@ -3547,6 +3547,18 @@ try{
       box.className='card'; box.id='tbiocard';
       box.innerHTML='<div class="cd-h">من كتب التراجم</div><div class="mnote">بيتحمّل…</div>';
       main.appendChild(box);
+      try{
+        var _tjx=tTrij(),_ln=[];
+        for(var _bx in _tjx){ if(_tjx[_bx]&&_tjx[_bx][String(ci)]!==undefined){ var _bo=bOf(+_bx); if(_bo)_ln.push([_bo,_tjx[_bx][String(ci)]]); } }
+        if(_ln.length>1){
+          _ln.sort(function(a,b){return String(a[0].t).localeCompare(String(b[0].t),'ar')});
+          var _bx2=document.createElement('div'); _bx2.className='card'; _bx2.id='tbooks';
+          var _oh='<div class="cd-h">ترجمته في كتب الرجال ('+ar(_ln.length)+')</div><div class="nlist">';
+          _ln.forEach(function(z){ _oh+='<a class="nitem" href="#/b/'+z[0].id+'/h/'+(z[1]+1)+'">'+esc(z[0].t)+'</a>'; });
+          _oh+='</div>';
+          _bx2.innerHTML=_oh; main.appendChild(_bx2);
+        }
+      }catch(e){}
       function fail(t){box.innerHTML='<div class="cd-h">من كتب التراجم</div><div class="mnote">'+t+'</div>'}
       tLoad(bk,function(ok){
         if(!ok)return fail('تعذّر تحميل الكتاب.');
