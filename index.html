@@ -3612,6 +3612,7 @@ try{if(location.hash&&typeof route==='function')route()}catch(e){}
     if(TST[bk]!=='ok'){tGate(bk);return}
     var m=TD[bk].m,b=bOf(bk)||{t:''},i=n-1;
     if(!(i>=0&&i<m.n)){i=0;n=1}
+    if(typeof tSkip==='function'&&tSkip(bk,i)){location.hash='#/b/'+bk+'/h/2';return}
     var letters=(m.babs||[]).map(function(x){
       return '<a class="kt" href="#/b/'+bk+'/h/'+((x.f||0)+1)+'"><span class="kt2">'+esc(x.t)+'</span><span class="kc">'+ar(x.c||0)+'</span></a>';
     }).join('');
