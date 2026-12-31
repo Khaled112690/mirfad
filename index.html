@@ -1317,12 +1317,78 @@ function route(){
   if(p[0]==='rn')return viewNarrList();
   if(p[0]==='t'){return p[1]?viewTuruq(+p[1]):viewMadarList()}
   if(p[0]==='err')return viewErr();
+  if(p[0]==='admin')return viewAdmin();
   if(p[0]==='d')return viewNotebook();
   if(p[0]==='about')return viewAbout();
   if(p[0]==='u'&&p[1])return viewUnres(+p[1],p[2]||'');
   if(p[0]==='m'&&p[1]!==undefined)return viewMadarRow(+p[1]);
   viewLibrary();
 }
+function viewAdmin(){
+  var out='<div class="nwrap"><div class="ncard">';
+  out+='<div class="npt">لوحة المدير — بلاغات الرواة</div>';
+  out+='<div class="mnote" style="margin:-8px 0 12px">ابحث عن الراوي، دوس «بلّغ»، اكتب سبب الغلط، وابعت البلاغ على تليجرام.</div>';
+  out+='<div class="nsrow"><input id="aq" type="text" placeholder="ابحث باسم الراوي" autocomplete="off"></div>';
+  out+='<div id="apanel" style="display:none;background:#fff8e6;border:1px solid #e6d3a3;border-radius:10px;padding:12px;margin:10px 0"></div>';
+  out+='<table class="ntab"><thead><tr><th>الراوي</th><th class="nc">أحاديثه</th><th class="nc">الترجمة</th><th class="nc">بلاغ</th></tr></thead><tbody id="arows"></tbody></table>';
+  out+='</div></div>';
+  render('',out);
+  var Q='';
+  function draw(){
+    var items=[];
+    for(var i=0;i<RIJ.length;i++){
+      var x=RIJ[i];
+      if((x[20]||'').indexOf('محجوز')>=0||(x[20]||'').indexOf('مدمج')>=0)continue;
+      if((x[27]||'').indexOf('نص سند')>=0||(x[27]||'').indexOf('مركّب')>=0)continue;
+      if(Q&&snorm(x[0]||'').indexOf(Q)<0)continue;
+      items.push(i);
+    }
+    items.sort(function(a,b){return (RIJ[b][17]||0)-(RIJ[a][17]||0)});
+    items=items.slice(0,80);
+    el('arows').innerHTML=items.map(function(i){
+      var x=RIJ[i],pid=pidOf(i);
+      var tr=x[25]?'<span style="color:#2a7">✓</span>':'<span style="color:#b33">—</span>';
+      return '<tr><td class="nm2"><a class="nr2" href="#/rp/'+pid+'">'+esc(cShort(i))+'</a></td>'
+        +'<td class="nc">'+ar(x[17]||0)+'</td><td class="nc">'+tr+'</td>'
+        +'<td class="nc"><button class="rbtn" data-i="'+i+'">بلّغ</button></td></tr>';
+    }).join('')||'<tr><td colspan="4"><div class="empty">لا نتائج.</div></td></tr>';
+    Array.prototype.forEach.call(document.querySelectorAll('.rbtn'),function(b){
+      b.onclick=function(){openPanel(+b.getAttribute('data-i'))};
+    });
+  }
+  function openPanel(i){
+    var x=RIJ[i],pid=pidOf(i),nm=cShort(i);
+    var url=location.origin+location.pathname+'#/rp/'+pid;
+    var p=el('apanel');
+    p.style.display='block';
+    p.innerHTML='<div style="font-weight:700;margin-bottom:6px">الراوي: '+esc(nm)+'</div>'
+      +'<div style="font-size:12px;color:#666;margin-bottom:8px">'+esc(url)+'</div>'
+      +'<textarea id="areason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب سبب الغلط: الاسم الصح إيه، وإيه الدليل"></textarea>'
+      +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
+      +'<button id="acopy" class="rbtn">انسخ البلاغ</button>'
+      +'<button id="asend" class="rbtn">ابعتها على تليجرام</button>'
+      +'<button id="aclose" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
+      +'<div id="amsg" style="margin-top:6px;font-size:13px;color:#2a7"></div>';
+    function report(){
+      return 'بلاغ خطأ في الرواة\nالراوي: '+nm+'\nالرابط: '+url+'\nالسبب: '+(el('areason').value||'(بدون)');
+    }
+    el('acopy').onclick=function(){
+      var t=report();
+      if(navigator.clipboard){navigator.clipboard.writeText(t);}
+      else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+      el('amsg').textContent='اتنسخ. الصقه في المحادثة.';
+    };
+    el('asend').onclick=function(){
+      var t=report();
+      window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(t),'_blank');
+    };
+    el('aclose').onclick=function(){p.style.display='none'};
+    el('areason').focus();
+  }
+  el('aq').oninput=function(){Q=snorm(el('aq').value);draw()};
+  draw();
+}
+
 function viewLibrary(){
   var out='<div class="ptitle">الكتب</div>';
   var _LB=BOOKS.filter(function(b){return b.listed!==false}).length;out+='<div class="stat">مكتبة المِرفَد · '+ar(_LB)+(_LB===1?' كتاب':' كتب')+'</div>';
@@ -2417,7 +2483,7 @@ function viewNarrList(){
   var out='<div class="nwrap">';
   out+='<div class="ncard">';
   out+='<div class="npt">الرواة</div>';
-  out+='<div class="mnote" style="margin:-8px 0 12px">'+ar(RIJ.filter(function(z){return (z[20]||'').indexOf('محجوز')<0&&(z[20]||'').indexOf('مدمج')<0&&(z[27]||'').indexOf('نص سند')<0&&(z[27]||'').indexOf('مركّب')<0}).length)+' مدخلًا · <a href="#/err">أخطاء الاستخراج ('+ar(ERRN)+')</a></div>';
+  out+='<div class="mnote" style="margin:-8px 0 12px">'+ar(RIJ.filter(function(z){return (z[20]||'').indexOf('محجوز')<0&&(z[20]||'').indexOf('مدمج')<0&&(z[27]||'').indexOf('نص سند')<0&&(z[27]||'').indexOf('مركّب')<0}).length)+' مدخلًا · <a href="#/err">أخطاء الاستخراج ('+ar(ERRN)+')</a> · <a href="#/admin">لوحة المدير</a></div>';
   out+='<div class="nsrow"><input id="nq" type="text" placeholder="ابحث باسم الراوي أو إحدى صيغه" autocomplete="off"><select id="nsort"><option value="a">أبجديًا</option><option value="h">الأكثر أحاديث</option><option value="s">الأكثر شيوخًا</option></select></div>';
   out+='<table class="ntab"><thead><tr><th>الراوي</th><th>الوصف</th><th class="nc">أحاديثه</th><th class="nc">شيوخه</th><th class="nc">تلاميذه</th></tr></thead><tbody id="nrows"></tbody></table>';
   out+='<div class="nfoot" id="ncnt"></div>';
