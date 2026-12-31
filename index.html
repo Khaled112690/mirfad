@@ -3816,7 +3816,7 @@ try{if(location.hash&&typeof route==='function')route()}catch(e){}
     WAIT.push(cb);
     if(TRIED)return;
     TRIED=true;
-    fetch('sahih/audio.json?v=1').then(function(r){return r.json()}).then(function(j){AM=j;flush()}).catch(function(){AM={eps:[],h:{}};flush()});
+    fetch('sahih/audio.json?v=2').then(function(r){return r.json()}).then(function(j){AM=j;flush()}).catch(function(){AM={eps:[],h:{}};flush()});
   }
   function flush(){var q=WAIT;WAIT=[];q.forEach(function(f){try{f(AM)}catch(e){}})}
   function pad(x){return x<10?'0'+x:''+x}
