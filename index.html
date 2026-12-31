@@ -1456,6 +1456,31 @@ function viewAdmin(){
 }
 
 
+
+var WORKER_URL='';
+function postReport(txt,el2){
+  if(!WORKER_URL)return false;
+  fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})})
+    .then(function(r){return r.json()}).then(function(j){
+      var m=document.getElementById('gmsg')||document.getElementById('amsg')||document.getElementById('nrpm');
+      if(m)m.textContent=j&&j.ok?'تم إرسال البلاغ.':'تعذّر الإرسال — جرّب تليجرام.';
+      var g=document.getElementById('gpanel'); if(g&&j&&j.ok)setTimeout(function(){g.remove()},900);
+      var p=document.getElementById('apanel'); if(p&&j&&j.ok)p.style.display='none';
+    }).catch(function(){
+      var m=document.getElementById('gmsg')||document.getElementById('amsg')||document.getElementById('nrpm');
+      if(m)m.textContent='تعذّر الإرسال — جرّب تليجرام.';
+    });
+  return true;
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a[href^="https://t.me/instinct_telegram_bot"]'):null;
+  if(!a||!WORKER_URL)return;
+  e.preventDefault();
+  var txt='';try{txt=decodeURIComponent(a.href.split('text=')[1]||'')}catch(err){}
+  if(navigator.clipboard){try{navigator.clipboard.writeText(txt)}catch(err){}}
+  postReport(txt,a);
+},true);
+
 function reportPanel(i){
   var x=RIJ[i],pid=pidOf(i),nm=cShort(i);
   var url=location.origin+location.pathname+'#/rp/'+pid;
