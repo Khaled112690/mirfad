@@ -1435,9 +1435,10 @@ function viewAdmin(){
       el('asend').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(report());
     }
     Array.prototype.forEach.call(p.querySelectorAll('.qr'),function(q){q.onclick=function(){
-      var on=q.getAttribute('data-on')==='1';
-      Array.prototype.forEach.call(p.querySelectorAll('.qr'),function(z){z.setAttribute('data-on','0');z.style.background='#fff';z.style.color='#5a4a1a'});
-      if(on){RTYPE='';}else{q.setAttribute('data-on','1');q.style.background='#5a4a1a';q.style.color='#fff';RTYPE=q.getAttribute('data-t');}
+      if(q.getAttribute('data-on')==='1'){q.setAttribute('data-on','0');q.style.background='#fff';q.style.color='#5a4a1a';}
+      else{q.setAttribute('data-on','1');q.style.background='#5a4a1a';q.style.color='#fff';}
+      var _ts=[];Array.prototype.forEach.call(p.querySelectorAll('.qr'),function(z){if(z.getAttribute('data-on')==='1')_ts.push(z.getAttribute('data-t'))});
+      RTYPE=_ts.join(' · ');
       upd();
     }});
     el('areason').oninput=upd; upd();
@@ -1528,10 +1529,11 @@ function reportPanel(i){
   function txt(){return 'بلاغ خطأ في الرواة\nالراوي: '+nm+'\nالرابط: '+url+(T?'\nالنوع: '+T:'')+'\nالسبب: '+(document.getElementById('greason').value||'(بدون)');}
   function upd(){document.getElementById('gsend').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(txt());}
   Array.prototype.forEach.call(d.querySelectorAll('.qg'),function(q){q.onclick=function(){
-    var on=q.getAttribute('data-on')==='1';
-    Array.prototype.forEach.call(d.querySelectorAll('.qg'),function(z){z.setAttribute('data-on','0');z.style.background='#fff';z.style.color='#5a4a1a'});
-    if(on){T='';}else{q.setAttribute('data-on','1');q.style.background='#5a4a1a';q.style.color='#fff';T=q.getAttribute('data-t');}
-    upd();
+    if(q.getAttribute('data-on')==='1'){q.setAttribute('data-on','0');q.style.background='#fff';q.style.color='#5a4a1a';}
+      else{q.setAttribute('data-on','1');q.style.background='#5a4a1a';q.style.color='#fff';}
+      var _ts=[];Array.prototype.forEach.call(d.querySelectorAll('.qg'),function(z){if(z.getAttribute('data-on')==='1')_ts.push(z.getAttribute('data-t'))});
+      T=_ts.join(' · ');
+      upd();
   }});
   document.getElementById('greason').oninput=upd;
   if(document.getElementById('gcopy'))document.getElementById('gcopy').onclick=function(){var t=txt();if(navigator.clipboard){navigator.clipboard.writeText(t);}document.getElementById('gmsg').textContent='تم النسخ.';};
@@ -1563,10 +1565,11 @@ function reportHadith(bk,h,label){
   function txt(){return 'بلاغ خطأ في الحديث\n'+label+'\nالرابط: '+url+(T?'\nالنوع: '+T:'')+'\nالسبب: '+(document.getElementById('greason').value||'(بدون)');}
   function upd(){document.getElementById('gsend').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(txt());}
   Array.prototype.forEach.call(d.querySelectorAll('.qg'),function(q){q.onclick=function(){
-    var on=q.getAttribute('data-on')==='1';
-    Array.prototype.forEach.call(d.querySelectorAll('.qg'),function(z){z.setAttribute('data-on','0');z.style.background='#fff';z.style.color='#5a4a1a'});
-    if(on){T='';}else{q.setAttribute('data-on','1');q.style.background='#5a4a1a';q.style.color='#fff';T=q.getAttribute('data-t');}
-    upd();
+    if(q.getAttribute('data-on')==='1'){q.setAttribute('data-on','0');q.style.background='#fff';q.style.color='#5a4a1a';}
+      else{q.setAttribute('data-on','1');q.style.background='#5a4a1a';q.style.color='#fff';}
+      var _ts=[];Array.prototype.forEach.call(d.querySelectorAll('.qg'),function(z){if(z.getAttribute('data-on')==='1')_ts.push(z.getAttribute('data-t'))});
+      T=_ts.join(' · ');
+      upd();
   }});
   document.getElementById('greason').oninput=upd;
   if(document.getElementById('gcopy'))document.getElementById('gcopy').onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(txt());document.getElementById('gmsg').textContent='تم النسخ.';};
@@ -2926,9 +2929,10 @@ function narrPage(r,key,ri){
     b.onclick=function(){var p=el('nrptp');p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')openFor('')};
     el('nrpc').onclick=function(){el('nrptp').style.display='none'};
     Array.prototype.forEach.call(document.querySelectorAll('.qrt'),function(q){q.onclick=function(){
-      var on=q.getAttribute('data-on')==='1';
-      Array.prototype.forEach.call(document.querySelectorAll('.qrt'),function(z){z.setAttribute('data-on','0');z.style.background='#fff';z.style.color='#5a4a1a'});
-      if(on){RTYPEN='';}else{q.setAttribute('data-on','1');q.style.background='#5a4a1a';q.style.color='#fff';RTYPEN=q.getAttribute('data-t');}
+      if(q.getAttribute('data-on')==='1'){q.setAttribute('data-on','0');q.style.background='#fff';q.style.color='#5a4a1a';}
+      else{q.setAttribute('data-on','1');q.style.background='#5a4a1a';q.style.color='#fff';}
+      var _ts=[];Array.prototype.forEach.call(document.querySelectorAll('.qrt'),function(z){if(z.getAttribute('data-on')==='1')_ts.push(z.getAttribute('data-t'))});
+      RTYPEN=_ts.join(' · ');
       el('nrps').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(rep());
     }});
     el('nrptx').oninput=function(){el('nrps').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(rep())};
