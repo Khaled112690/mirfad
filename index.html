@@ -1328,7 +1328,16 @@ function viewAdmin(){
   var out='<div class="nwrap"><div class="ncard">';
   out+='<div class="npt">لوحة المدير — بلاغات الرواة</div>';
   out+='<div class="mnote" style="margin:-8px 0 12px">ابحث عن الراوي، دوس «بلّغ»، اكتب سبب الغلط، وابعت البلاغ على تليجرام.</div>';
-  out+='<div class="nsrow"><input id="aq" type="text" placeholder="ابحث باسم الراوي" autocomplete="off"><select id="af" style="margin-inline-start:8px"><option value="all">الكل</option><option value="no">بلا ترجمة</option><option value="yes">لها ترجمة</option></select><select id="asort" style="margin-inline-start:8px"><option value="h">الأكثر أحاديث</option><option value="a">أبجديًا</option><option value="t">الطبقة</option><option value="d">سنة الوفاة</option></select></div>';
+  out+='<div class="nsrow"><input id="aq" type="text" placeholder="ابحث باسم الراوي" autocomplete="off"><select id="af" style="margin-inline-start:8px"><option value="all">الكل</option><option value="no">بلا ترجمة</option><option value="yes">لها ترجمة</option><option value="single">اسم مفرد</option><option value="kunya">كنية</option><option value="famous">مشاهير بلا ترجمة</option><option value="ad">ألفاظ أداء</option><option value="merged">مدمج في غيره</option></select><select id="asort" style="margin-inline-start:8px"><option value="h">الأكثر أحاديث</option><option value="a">أبجديًا</option><option value="t">الطبقة</option><option value="d">سنة الوفاة</option></select></div>';
+  out+='<div class="nsrow" style="flex-wrap:wrap;gap:6px;margin-top:8px">'
+   +'<button type="button" class="qf" data-f="all" style="border:1px solid #284358;background:#fff;color:#284358;border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;cursor:pointer">الكل</button>'
+   +'<button type="button" class="qf" data-f="single" style="border:1px solid #284358;background:#fff;color:#284358;border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;cursor:pointer">اسم مفرد</button>'
+   +'<button type="button" class="qf" data-f="kunya" style="border:1px solid #284358;background:#fff;color:#284358;border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;cursor:pointer">كنية</button>'
+   +'<button type="button" class="qf" data-f="no" style="border:1px solid #284358;background:#fff;color:#284358;border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;cursor:pointer">بلا ترجمة</button>'
+   +'<button type="button" class="qf" data-f="famous" style="border:1px solid #284358;background:#fff;color:#284358;border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;cursor:pointer">مشاهير بلا ترجمة</button>'
+   +'<button type="button" class="qf" data-f="ad" style="border:1px solid #284358;background:#fff;color:#284358;border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;cursor:pointer">ألفاظ أداء</button>'
+   +'<button type="button" class="qf" data-f="merged" style="border:1px solid #284358;background:#fff;color:#284358;border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;cursor:pointer">مدمج في غيره</button>'
+   +'</div>';
   out+='<div id="apanel" style="display:none;position:fixed;inset-inline:10px;bottom:10px;z-index:9999;background:#fff8e6;border:1px solid #e6d3a3;border-radius:12px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.18);max-height:62vh;overflow:auto"></div>';
   out+='<table class="ntab"><thead><tr><th class="nc">#</th><th>الراوي</th><th class="nc">أحاديثه</th><th class="nc">الترجمة</th><th class="nc">بلاغ</th></tr></thead><tbody id="arows"></tbody></table>';
   out+='<div id="afoot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px;font-size:13px;color:#555"></div>';
@@ -1358,11 +1367,16 @@ function viewAdmin(){
       var x=RIJ[i];
       if((x[20]||'').indexOf('محجوز')>=0||(x[20]||'').indexOf('مدمج')>=0)continue;
       if((x[27]||'').indexOf('نص سند')>=0||(x[27]||'').indexOf('مركّب')>=0)continue;
-      if(cIdx(i)!==i)continue;
-      if((x[35]||'')==='مبهم')continue;
+      if(FL!=='merged'&&cIdx(i)!==i)continue;
+      if(FL!=='merged'&&(x[35]||'')==='مبهم')continue;
       if(Q&&snorm((x[0]||'')+' '+(x[20]||'')+' '+(x[24]||'')).indexOf(Q)<0)continue;
       if(FL==='no'&&x[25])continue;
       if(FL==='yes'&&!x[25])continue;
+      if(FL==='single'&&snorm(x[0]||'').split(' ').length>1)continue;
+      if(FL==='kunya'&&!/^(ابو|ابي|ام|ابن|ابنه) /.test(snorm(x[0]||'')))continue;
+      if(FL==='famous'&&(x[25]||(x[17]||0)<10))continue;
+      if(FL==='ad'&&!/حدثنا|أخبرنا|سمعت|أنبأنا|قال |عن /.test(x[0]||''))continue;
+      if(FL==='merged'&&cIdx(i)===i)continue;
       items.push(i);
     }
     if(SORT==='a'){items.sort(function(a,b){return String(RIJ[a][0]||'').localeCompare(String(RIJ[b][0]||''),'ar')})}
@@ -1398,6 +1412,8 @@ function viewAdmin(){
     p.style.display='block';
     p.innerHTML='<div style="font-weight:700;margin-bottom:6px">الراوي: '+esc(nm)+'</div>'
       +'<div style="font-size:12px;color:#666;margin-bottom:8px">'+esc(url)+'</div>'
+      +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'
+      +['اسم مفرد','كنية مبهمة','مشهور وله ترجمة','مدمج في اسم آخر','عليه ألفاظ أداء','الاسم غلط','ليس راويًا'].map(function(t){return '<button type="button" class="qr" data-t="'+t+'" style="border:1px solid #c9b98a;background:#fff;color:#5a4a1a;border-radius:14px;padding:4px 10px;font-family:inherit;font-size:13px;cursor:pointer">'+t+'</button>'}).join('')+'</div>'
       +'<textarea id="areason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب سبب الغلط: الاسم الصح إيه، وإيه الدليل"></textarea>'
       +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
       +'<button id="acopy" class="rbtn">انسخ البلاغ</button>'
@@ -1416,6 +1432,7 @@ function viewAdmin(){
     function upd(){
       el('asend').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(report());
     }
+    Array.prototype.forEach.call(p.querySelectorAll('.qr'),function(q){q.onclick=function(){var t=el('areason'),v=t.value.trim();t.value=v?(v+' · '+q.getAttribute('data-t')):q.getAttribute('data-t');upd();try{t.focus({preventScroll:true})}catch(e){}}});
     el('areason').oninput=upd; upd();
     el('asend').onclick=function(){
       if(navigator.clipboard){navigator.clipboard.writeText(report());}
@@ -1427,6 +1444,7 @@ function viewAdmin(){
   }
   el('aq').oninput=function(){Q=snorm(el('aq').value);PG=0;draw()};
   el('af').onchange=function(){FL=el('af').value;PG=0;draw()};
+  Array.prototype.forEach.call(document.querySelectorAll('.qf'),function(b){b.onclick=function(){FL=b.getAttribute('data-f');PG=0;if(el('af'))el('af').value=FL;draw();Array.prototype.forEach.call(document.querySelectorAll('.qf'),function(z){z.style.background=(z===b)?'#284358':'';z.style.color=(z===b)?'#fff':''})}});
   el('asort').onchange=function(){SORT=el('asort').value;PG=0;draw()};
   draw();
 }
