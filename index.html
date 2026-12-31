@@ -1330,10 +1330,11 @@ function viewAdmin(){
   out+='<div class="mnote" style="margin:-8px 0 12px">ابحث عن الراوي، دوس «بلّغ»، اكتب سبب الغلط، وابعت البلاغ على تليجرام.</div>';
   out+='<div class="nsrow"><input id="aq" type="text" placeholder="ابحث باسم الراوي" autocomplete="off"></div>';
   out+='<div id="apanel" style="display:none;background:#fff8e6;border:1px solid #e6d3a3;border-radius:10px;padding:12px;margin:10px 0"></div>';
-  out+='<table class="ntab"><thead><tr><th>الراوي</th><th class="nc">أحاديثه</th><th class="nc">الترجمة</th><th class="nc">بلاغ</th></tr></thead><tbody id="arows"></tbody></table>';
+  out+='<table class="ntab"><thead><tr><th class="nc">#</th><th>الراوي</th><th class="nc">أحاديثه</th><th class="nc">الترجمة</th><th class="nc">بلاغ</th></tr></thead><tbody id="arows"></tbody></table>';
+  out+='<div id="afoot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px;font-size:13px;color:#555"></div>';
   out+='</div></div>';
   render('',out);
-  var Q='';
+  var Q='',PG=0,PER=60;
   function draw(){
     var items=[];
     for(var i=0;i<RIJ.length;i++){
@@ -1344,17 +1345,27 @@ function viewAdmin(){
       items.push(i);
     }
     items.sort(function(a,b){return (RIJ[b][17]||0)-(RIJ[a][17]||0)});
-    items=items.slice(0,80);
-    el('arows').innerHTML=items.map(function(i){
+    var total=items.length,notar=0;
+    for(var z=0;z<items.length;z++){if(!RIJ[items[z]][25])notar++}
+    var pages=Math.max(1,Math.ceil(total/PER));
+    if(PG>=pages)PG=pages-1; if(PG<0)PG=0;
+    var from=PG*PER, shown=items.slice(from,from+PER);
+    items=shown;
+    el('arows').innerHTML=items.map(function(i,k){
       var x=RIJ[i],pid=pidOf(i);
       var tr=x[25]?'<span style="color:#2a7">✓</span>':'<span style="color:#b33">—</span>';
-      return '<tr><td class="nm2"><a class="nr2" href="#/rp/'+pid+'">'+esc(cShort(i))+'</a></td>'
+      return '<tr><td class="nc" style="color:#888">'+ar(from+k+1)+'</td><td class="nm2"><a class="nr2" href="#/rp/'+pid+'">'+esc(cShort(i))+'</a></td>'
         +'<td class="nc">'+ar(x[17]||0)+'</td><td class="nc">'+tr+'</td>'
         +'<td class="nc"><button class="rbtn" data-i="'+i+'">بلّغ</button></td></tr>';
-    }).join('')||'<tr><td colspan="4"><div class="empty">لا نتائج.</div></td></tr>';
+    }).join('')||'<tr><td colspan="5"><div class="empty">لا نتائج.</div></td></tr>';
     Array.prototype.forEach.call(document.querySelectorAll('.rbtn'),function(b){
       b.onclick=function(){openPanel(+b.getAttribute('data-i'))};
     });
+    var f=el('afoot');
+    f.innerHTML='<span>'+ar(total?from+1:0)+'–'+ar(Math.min(from+PER,total))+' من '+ar(total)+' · بلا ترجمة: '+ar(notar)+'</span>'
+      +'<span><button id="aprev" class="rbtn"'+(PG<=0?' disabled':'')+'>السابق</button> <button id="anext" class="rbtn"'+(PG>=pages-1?' disabled':'')+'>التالي</button></span>';
+    el('aprev').onclick=function(){if(PG>0){PG--;draw()}};
+    el('anext').onclick=function(){if(PG<pages-1){PG++;draw()}};
   }
   function openPanel(i){
     var x=RIJ[i],pid=pidOf(i),nm=cShort(i);
@@ -1390,7 +1401,7 @@ function viewAdmin(){
     el('aclose').onclick=function(){p.style.display='none'};
     el('areason').focus();
   }
-  el('aq').oninput=function(){Q=snorm(el('aq').value);draw()};
+  el('aq').oninput=function(){Q=snorm(el('aq').value);PG=0;draw()};
   draw();
 }
 
