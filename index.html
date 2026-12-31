@@ -926,7 +926,7 @@ function viewTarjIndex(bk){
     var out='';
     m.babs.forEach(function(x,bi){
       var isOpen=!!open[bi];
-      out+='<div class="card"><div class="cd-h" data-bab="'+bi+'" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><span>'+esc(x.t||'')+'</span><span style="font-weight:400;color:#7b8894">'+ar(x.c)+'</span></div><div id="tjb'+bi+'"></div></div>';
+      out+='<div class="card"><div class="cd-h" data-bab="'+bi+'" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><span>'+esc(x.t||'')+'</span><span style="font-weight:400;color:#7b8894">'+(x.p1?('ص '+ar(x.p1)+'–'+ar(x.p2)):ar(x.c))+'</span></div><div id="tjb'+bi+'"></div></div>';
     });
     el('tjlist').innerHTML=out;
     Array.prototype.forEach.call(document.querySelectorAll('#tjlist .cd-h[data-bab]'),function(h){
@@ -1003,7 +1003,7 @@ function viewTarjama(bk,n){
   var letters=(_toc.length?_toc.map(function(x){
     return '<a href="#/b/'+bk+'/h/'+((x.u|0)+1)+'" class="tjl" data-t="'+esc(x.t||'')+'" style="display:block;padding:8px;border-bottom:1px solid #eef2f5;text-decoration:none;color:#1d2a33;font-size:14px;line-height:1.7">'+esc(x.t||'')+'</a>';
   }):babs.map(function(x){
-    return '<a href="#" class="tjl" data-f="'+x.f+'" style="display:flex;align-items:center;justify-content:space-between;padding:9px 8px;border-bottom:1px solid #eef2f5;text-decoration:none;color:#1d2a33"><span style="font-family:Amiri,serif;font-size:20px;font-weight:700">'+esc(x.t||'')+'</span><span style="font-size:13px;color:#7b8894">'+ar(x.c)+'</span></a>';
+    return '<a href="#" class="tjl" data-f="'+x.f+'" style="display:flex;align-items:center;justify-content:space-between;padding:9px 8px;border-bottom:1px solid #eef2f5;text-decoration:none;color:#1d2a33"><span style="font-family:Amiri,serif;font-size:20px;font-weight:700">'+esc(x.t||'')+'</span><span style="font-size:13px;color:#7b8894">'+(x.p1?('ص '+ar(x.p1)+'–'+ar(x.p2)):ar(x.c))+'</span></a>';
   })).join('');
   var _ed=m.ed||null;
   if(_ed&&_ed.publisher){letters='<div style="font-size:12.5px;color:#5b6b78;line-height:1.9;padding:6px 8px 10px;border-bottom:1px solid #eef2f5">'+esc(_ed.publisher||'')+( _ed.edition?' · '+esc(_ed.edition):'')+( _ed.pages?' · '+ar(_ed.pages)+' صفحة':'')+'</div>'+letters}
