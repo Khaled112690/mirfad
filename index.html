@@ -3795,4 +3795,96 @@ try{if(location.hash&&typeof route==='function')route()}catch(e){}
   };
 })();
 </script>
+<style id="apcss">
+#apl{position:fixed;left:0;right:0;bottom:0;z-index:95;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.16);display:none;padding:10px 12px 14px}
+#apl.on{display:block}
+#apl .aph{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--navy);margin:0 0 8px;flex-wrap:wrap}
+#apl .aph .apt{color:var(--dim)}
+#apl .apx{margin-inline-start:auto;background:#fff;border:1px solid var(--btn);border-radius:8px;min-height:34px;padding:0 12px;font-size:13px;color:var(--ink);cursor:pointer}
+#apl .apf{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:10px;overflow:hidden}
+#apl .apf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hlis{font:inherit;font-size:12px;line-height:1;border:1px solid var(--btn);background:#fff;color:var(--navy);border-radius:6px;padding:3px 7px;margin-inline-end:6px;cursor:pointer;vertical-align:middle}
+@media print{#apl,.hlis{display:none!important}}
+</style>
+<div id="apl"><div class="aph" id="aplh"></div><div class="apf" id="aplf"></div></div>
+<script id="apsnd">
+(function(){
+  var AM=null,WAIT=[],TRIED=false;
+  var PL='https://www.youtube.com/playlist?list=PLtf3AxgTit7Pl_cw3CXQS2sORTvsmEnLo';
+  function load(cb){
+    if(AM)return cb(AM);
+    WAIT.push(cb);
+    if(TRIED)return;
+    TRIED=true;
+    fetch('sahih/audio.json?v=1').then(function(r){return r.json()}).then(function(j){AM=j;flush()}).catch(function(){AM={eps:[],h:{}};flush()});
+  }
+  function flush(){var q=WAIT;WAIT=[];q.forEach(function(f){try{f(AM)}catch(e){}})}
+  function pad(x){return x<10?'0'+x:''+x}
+  function fmt(t){t=Math.max(0,Math.round(t));var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':':'')+pad(m)+':'+pad(s)}
+  function close(){
+    var ap=document.getElementById('apl');if(!ap)return;
+    ap.className='';document.getElementById('aplf').innerHTML='';
+  }
+  function open(ep,v,off,n){
+    var ap=document.getElementById('apl');if(!ap)return;
+    document.getElementById('aplh').innerHTML=
+      '<span>الحلقة '+ar(ep)+' · الحديث '+ar(n)+'</span>'+
+      '<span class="apt">يبدأ عند '+ar(fmt(off))+'</span>'+
+      '<a class="apt" href="'+PL+'" target="_blank" rel="noopener">القائمة كاملة</a>'+
+      '<button class="apx" id="aplx">إغلاق ✕</button>';
+    document.getElementById('aplf').innerHTML='<iframe src="https://www.youtube.com/embed/'+v+'?start='+Math.floor(off)+'&autoplay=1&rel=0&modestbranding=1" title="تلاوة صحيح البخاري" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    ap.className='on';
+    document.getElementById('aplx').onclick=close;
+  }
+  window.__listen=function(n){
+    load(function(m){
+      var e=m.h&&m.h[String(n)];
+      if(!e){toast('توقيت الحديث ده مش متسجل');return}
+      var ep=null,i;
+      for(i=0;i<m.eps.length;i++){if(m.eps[i][0]===e[0]){ep=m.eps[i];break}}
+      if(!ep){toast('الحلقة مش موجودة');return}
+      open(ep[0],ep[1],e[1],n);
+    });
+  };
+  window.__listenClose=close;
+  document.addEventListener('click',function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest('.hlis'):null;
+    if(!b)return;
+    ev.preventDefault();ev.stopPropagation();
+    window.__listen(+b.getAttribute('data-ln'));
+  },true);
+  /* زر في صفحة الحديث */
+  try{
+    var _vh=viewHadith;
+    viewHadith=function(bk,n,cur){
+      var r=_vh(bk,n,cur);
+      try{
+        if(bk===1){
+          var acts=document.querySelector('.main .acts')||document.querySelector('.acts');
+          if(acts&&!document.getElementById('al')){
+            var b=document.createElement('button');
+            b.className='b1';b.id='al';b.textContent='استمع للحديث';
+            b.onclick=function(){window.__listen(n)};
+            acts.insertBefore(b,acts.firstChild);
+          }
+        }
+      }catch(e){}
+      return r;
+    };
+  }catch(e){}
+  /* زر داخل القراءة المتصلة */
+  try{
+    var _hd=hdHtml;
+    hdHtml=function(h){
+      var s=_hd(h);
+      try{
+        if(h&&(!h.bk||h.bk===1)){
+          s=s.replace('<div class="hisn">','<div class="hisn"><button class="hlis" type="button" data-ln="'+h.n+'" title="استمع للحديث">▶</button>');
+        }
+      }catch(e){}
+      return s;
+    };
+  }catch(e){}
+})();
+</script>
 </body></html>
