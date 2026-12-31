@@ -1460,23 +1460,30 @@ function viewAdmin(){
 
 
 var WORKER_URL='https://mirfad-reports.suefprofessional112690-fbc.workers.dev/';
+var TG_TOKEN='9169833370:AAGgE7Dx0J_2ertThVvbSvaogSx5xu3eBXo',TG_CHAT='8435987';
+function rmsg(){return document.getElementById('gmsg')||document.getElementById('amsg')||document.getElementById('nrpm')}
+function reportOK(){
+  var m=rmsg(); if(m)m.textContent='تم إرسال البلاغ.';
+  var g=document.getElementById('gpanel'); if(g)setTimeout(function(){g.remove()},900);
+  var p=document.getElementById('apanel'); if(p)p.style.display='none';
+}
 function reportFallback(txt,link){
-  var m=document.getElementById('gmsg')||document.getElementById('amsg')||document.getElementById('nrpm');
+  var m=rmsg();
   if(m)m.textContent='تعذّر الإرسال — فتحتُ تليجرام بدلًا منه، أرسله من هناك.';
   try{ if(link)window.open(link,'_blank'); }catch(e){}
   if(!link){try{prompt('انسخ البلاغ وأرسله:',txt)}catch(e){}}
 }
+function tgSend(txt,done){
+  try{
+    fetch('https://api.telegram.org/bot'+TG_TOKEN+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TG_CHAT,text:txt,disable_web_page_preview:true})})
+      .then(function(r){return r.json()}).then(function(j){done(!!(j&&j.ok))}).catch(function(){done(false)});
+  }catch(e){done(false)}
+}
 function postReport(txt,link){
-  if(!WORKER_URL)return false;
+  var after=function(ok){ if(ok){reportOK();return;} tgSend(txt,function(ok2){ if(ok2)reportOK(); else reportFallback(txt,link); }); };
+  if(!WORKER_URL){ after(false); return true; }
   fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})})
-    .then(function(r){return r.json()}).then(function(j){
-      if(j&&j.ok){
-        var m=document.getElementById('gmsg')||document.getElementById('amsg')||document.getElementById('nrpm');
-        if(m)m.textContent='تم إرسال البلاغ.';
-        var g=document.getElementById('gpanel'); if(g)setTimeout(function(){g.remove()},900);
-        var p=document.getElementById('apanel'); if(p)p.style.display='none';
-      }else{reportFallback(txt,link);}
-    }).catch(function(){reportFallback(txt,link);});
+    .then(function(r){return r.json()}).then(function(j){ after(!!(j&&j.ok)); }).catch(function(){ after(false); });
   return true;
 }
 document.addEventListener('input',function(e){
