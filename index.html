@@ -1487,6 +1487,26 @@ document.addEventListener('click',function(e){
   postReport(txt,a);
 },true);
 
+
+var ARD='٠١٢٣٤٥٦٧٨٩';
+function gDeath(x){
+  var t=String(x[7]||'');
+  if(!t||t==='—')return 99999;
+  var num='';for(var i=0;i<t.length;i++){var k=ARD.indexOf(t[i]);if(k>=0)num+=k;else if(num)break;}
+  if(num)return parseInt(num,10);
+  var W={'عشر':10,'عشرين':20,'ثلاثين':30,'أربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'ثمانين':80,'تسعين':90,'مئة':100,'مائة':100,'مئتين':200,'مائتين':200};
+  var ws=t.replace(/[^ء-ي\s]/g,' ').split(/\s+/),s=0,got=false;
+  for(var j=0;j<ws.length;j++){if(W[ws[j]]!==undefined){s+=W[ws[j]];got=true}}
+  return got?s:99999;
+}
+var GTB={'صحابي':0,'الأولى':1,'الثانية':2,'الثالثة':3,'الرابعة':4,'الخامسة':5,'السادسة':6,'السابعة':7,'الثامنة':8,'التاسعة':9,'العاشرة':10};
+function gTab(x){
+  var t=String(x[6]||'').replace('من ','').trim();
+  for(var k in GTB){if(t.indexOf(k)>=0)return GTB[k]}
+  if(String(x[5]||'').indexOf('صحاب')>=0)return 0;
+  return 99;
+}
+
 function reportPanel(i){
   var x=RIJ[i],pid=pidOf(i),nm=cShort(i);
   var url=location.origin+location.pathname+'#/rp/'+pid;
@@ -2651,7 +2671,7 @@ function viewNarrList(){
   out+='<div class="ncard">';
   out+='<div class="npt">الرواة</div>';
   out+='<div class="mnote" style="margin:-8px 0 12px">'+ar(RIJ.filter(function(z){return (z[20]||'').indexOf('محجوز')<0&&(z[20]||'').indexOf('مدمج')<0&&(z[27]||'').indexOf('نص سند')<0&&(z[27]||'').indexOf('مركّب')<0}).length)+' مدخلًا · <a href="#/err">أخطاء الاستخراج ('+ar(ERRN)+')</a> · <a href="#/admin">لوحة المدير</a></div>';
-  out+='<div class="nsrow"><input id="nq" type="text" placeholder="ابحث باسم الراوي أو إحدى صيغه" autocomplete="off"><select id="nsort"><option value="a">أبجديًا</option><option value="h">الأكثر أحاديث</option><option value="s">الأكثر شيوخًا</option></select></div>';
+  out+='<div class="nsrow"><input id="nq" type="text" placeholder="ابحث باسم الراوي أو إحدى صيغه" autocomplete="off"><select id="nsort"><option value="a">أبجديًا</option><option value="h">الأكثر أحاديث</option><option value="s">الأكثر شيوخًا</option><option value="d">الأقدم وفاة</option><option value="D">الأحدث وفاة</option><option value="t">الطبقة</option></select></div>';
 out+='<div class="nsrow" style="flex-wrap:wrap;gap:6px;margin-top:8px">'
    +'<button type="button" class="nqf" data-f="all" style="border:1px solid #284358;background:#fff;color:#284358;border-radius:8px;padding:5px 9px;font-family:inherit;font-size:13.5px;cursor:pointer">الكل</button>'
    +'<button type="button" class="nqf" data-f="single" style="border:1px solid #284358;background:#fff;color:#284358;border-radius:8px;padding:5px 9px;font-family:inherit;font-size:13.5px;cursor:pointer">اسم مفرد</button>'
@@ -2704,6 +2724,9 @@ out+='<div class="nsrow" style="flex-wrap:wrap;gap:6px;margin-top:8px">'
     items.sort(function(a,b){
       if(SORT==='h')return b[1][0]-a[1][0];
       if(SORT==='s')return b[1][1]-a[1][1];
+      if(SORT==='d')return gDeath(RIJ[a[0]])-gDeath(RIJ[b[0]])||b[1][0]-a[1][0];
+      if(SORT==='D'){var da=gDeath(RIJ[a[0]]),db=gDeath(RIJ[b[0]]);if(da===99999)da=-1;if(db===99999)db=-1;return db-da||b[1][0]-a[1][0];}
+      if(SORT==='t')return gTab(RIJ[a[0]])-gTab(RIJ[b[0]])||b[1][0]-a[1][0];
       var na=snorm(cName(a[0])),nb=snorm(cName(b[0]));
       return na<nb?-1:(na>nb?1:0);
     });
@@ -2722,8 +2745,8 @@ out+='<div class="nsrow" style="flex-wrap:wrap;gap:6px;margin-top:8px">'
       return '<tr><td class="nm2"><a class="nr2" href="#/rp/'+pidOf(i)+'">'+esc(cShort(i))+'</a>'+fsub+(x[35]==='غير محسوم'&&x[30]?'<div class="ambc">اقتراح: '+esc(x[30])+'</div>':'')+'</td><td>'+bd+'</td>'+cell(c[0])+cell(c[1])+cell(c[2])+'<td class="nc"><button type="button" class="rbtn" onclick="reportPanel('+i+')">بلّغ</button></td></tr>';
     }).join('');
     el('nrows').innerHTML=rows||'<tr><td colspan="5"><div class="empty">لا نتائج.</div></td></tr>';
-    var _tar=0,_amb=0;for(var _i=0;_i<RIJ.length;_i++){if(RIJ[_i][35]==='غير محسوم')_amb++;else if(RIJ[_i][25])_tar++}
-    el('ncnt').textContent=ar(items.length)+' راويًا معروضًا (بعد توحيد الصيغ) من '+ar(RIJ.length)+' مدخلًا — '+ar(_tar)+' له ترجمة، '+ar(RIJ.length-_tar-_amb)+' بلا ترجمة، '+ar(_amb)+' غير محسوم. أعداد الأحاديث والشيوخ والتلاميذ محسوبة من أسانيد الكتاب بعد توحيد صيغ الأسماء، لا من كتب الرجال.';
+    var _tar=0,_not=0;for(var _i=0;_i<items.length;_i++){if(RIJ[items[_i][0]][25])_tar++;else _not++}
+    el('ncnt').textContent=ar(items.length)+' راويًا معروضًا من '+ar(RIJ.length)+' مدخلًا — '+ar(_tar)+' له ترجمة، '+ar(_not)+' بلا ترجمة. أعداد الأحاديث والشيوخ والتلاميذ محسوبة من أسانيد الكتاب بعد توحيد صيغ الأسماء، لا من كتب الرجال.';
   }
   Array.prototype.forEach.call(document.querySelectorAll('.nqf'),function(b){b.onclick=function(){
     QF=b.getAttribute('data-f');
