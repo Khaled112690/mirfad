@@ -1096,9 +1096,9 @@ function viewTarjama(bk,n){
     if(!body)return;
     if(!h){body.innerHTML='<div class="card empty">تعذّر تحميل الترجمة.</div>';return}
     var sub=[];if(h[2])sub.push(tClean(h[2]));
-    var out='<div class="card">'+(tDupTitle(h[1],h[3])?'':'<div class="tjhead2">'+esc(h[1]||'')+'</div>');
+    var _noBody=!String(h[3]||'').trim();var out='<div class="card">'+((_noBody||tDupTitle(h[1],h[3]))?'':'<div class="tjhead2">'+esc(h[1]||'')+'</div>');
     if(sub.length)out+='<div class="stat tjmeta">'+esc(sub.join(' · '))+'</div>';
-    out+='<div class="matn tjtext" id="tjtext">'+esc(tClean(h[3]))+'</div>';if(h[4]&&String(h[4]).trim()){var _fl=String(h[4]).split(/\n+/),_fh='';for(var _fi=0;_fi<_fl.length;_fi++){if(_fl[_fi].trim())_fh+='<div class="fni2">'+esc(tClean(_fl[_fi]))+'</div>'}out+='<div class="tjfn">'+_fh+'</div>'}out+='</div>';
+    out+='<div class="matn tjtext" id="tjtext">'+esc(_noBody?tClean(h[1]):tClean(h[3]))+'</div>';if(h[4]&&String(h[4]).trim()){var _fl=String(h[4]).split(/\n+/),_fh='';for(var _fi=0;_fi<_fl.length;_fi++){if(_fl[_fi].trim())_fh+='<div class="fni2">'+esc(tClean(_fl[_fi]))+'</div>'}out+='<div class="tjfn">'+_fh+'</div>'}out+='</div>';
     out+='<div class="rdpager" id="rdpager" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 6px"><button id="pvb2" type="button" style="min-height:46px;padding:0 18px;border:1px solid var(--btn);border-radius:10px;background:#fff;color:var(--navy);font-family:\'IBM Plex Sans Arabic\',sans-serif;font-size:15px;font-weight:600;cursor:pointer"'+((i<=0)?' disabled':'')+'>‹ السابق</button><span class="pgc" id="pgc2" style="font-family:\'IBM Plex Sans Arabic\',sans-serif;font-size:13px;color:var(--dim)">'+ar(i+1)+' / '+ar(m.n)+'</span><button id="nxb2" type="button" style="min-height:46px;padding:0 18px;border:1px solid var(--navy);border-radius:10px;background:var(--navy);color:#fff;font-family:\'IBM Plex Sans Arabic\',sans-serif;font-size:15px;font-weight:600;cursor:pointer"'+((i>=m.n-1)?' disabled':'')+'>التالي ›</button></div>';
     body.innerHTML=out;
     var tx=el('tjtext');
@@ -3654,9 +3654,9 @@ try{if(location.hash&&typeof route==='function')route()}catch(e){}
     tEnsure(bk,[k,nk],function(){
       var h=tEntry(bk,i),box=el('tjbody');if(!box)return;
       if(!h){box.innerHTML='<div class="card empty">تعذّر تحميل الترجمة.</div>';return}
-      var o=(tDupTitle(h[1],h[3])?'':'<div class="ptitle tjhead" style="margin:10px 0 6px">'+esc(h[1]||'')+'</div>');
+      var _nb=!String(h[3]||'').trim();var o=((_nb||tDupTitle(h[1],h[3]))?'':'<div class="ptitle tjhead" style="margin:10px 0 6px">'+esc(h[1]||'')+'</div>');
       if(h[2])o+='<div class="stat">'+esc(tClean(h[2]))+'</div>';
-      o+='<div class="matn tjtext" style="white-space:pre-line;line-height:2">'+esc(h[3]||'')+'</div>';if(h[4]&&String(h[4]).trim()){var _fl2=String(h[4]).split(/\n+/),_fh2='';for(var _fj=0;_fj<_fl2.length;_fj++){if(_fl2[_fj].trim())_fh2+='<div class="fni2">'+esc(tClean(_fl2[_fj]))+'</div>'}o+='<div class="tjfn">'+_fh2+'</div>'}
+      o+='<div class="matn tjtext" style="white-space:pre-line;line-height:2">'+esc(_nb?(h[1]||''):(h[3]||''))+'</div>';if(h[4]&&String(h[4]).trim()){var _fl2=String(h[4]).split(/\n+/),_fh2='';for(var _fj=0;_fj<_fl2.length;_fj++){if(_fl2[_fj].trim())_fh2+='<div class="fni2">'+esc(tClean(_fl2[_fj]))+'</div>'}o+='<div class="tjfn">'+_fh2+'</div>'}
       box.innerHTML=o;
     });
     var rds=el('rds');
