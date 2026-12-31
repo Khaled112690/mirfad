@@ -1475,7 +1475,9 @@ function reportFallback(txt,link){
 }
 function tgSend(txt,done){
   try{
-    fetch('https://api.telegram.org/bot'+TG_TOKEN+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TG_CHAT,text:txt,disable_web_page_preview:true})})
+    var fd=new URLSearchParams();
+    fd.append('chat_id',TG_CHAT);fd.append('text',txt);fd.append('disable_web_page_preview','true');
+    fetch('https://api.telegram.org/bot'+TG_TOKEN+'/sendMessage',{method:'POST',body:fd})
       .then(function(r){return r.json()}).then(function(j){done(!!(j&&j.ok))}).catch(function(){done(false)});
   }catch(e){done(false)}
 }
