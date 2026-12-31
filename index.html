@@ -2402,7 +2402,7 @@ function viewNarrList(){
   var out='<div class="nwrap">';
   out+='<div class="ncard">';
   out+='<div class="npt">الرواة</div>';
-  out+='<div class="mnote" style="margin:-8px 0 12px">'+ar(RIJ.filter(function(z){return (z[20]||'').indexOf('محجوز')<0&&(z[20]||'').indexOf('مدمج')<0&&(z[27]||'').indexOf('نص سند')<0}).length)+' مدخلًا · <a href="#/err">أخطاء الاستخراج ('+ar(ERRN)+')</a></div>';
+  out+='<div class="mnote" style="margin:-8px 0 12px">'+ar(RIJ.filter(function(z){return (z[20]||'').indexOf('محجوز')<0&&(z[20]||'').indexOf('مدمج')<0&&(z[27]||'').indexOf('نص سند')<0&&(z[27]||'').indexOf('مركّب')<0}).length)+' مدخلًا · <a href="#/err">أخطاء الاستخراج ('+ar(ERRN)+')</a></div>';
   out+='<div class="nsrow"><input id="nq" type="text" placeholder="ابحث باسم الراوي أو إحدى صيغه" autocomplete="off"><select id="nsort"><option value="a">أبجديًا</option><option value="h">الأكثر أحاديث</option><option value="s">الأكثر شيوخًا</option></select></div>';
   out+='<table class="ntab"><thead><tr><th>الراوي</th><th>الوصف</th><th class="nc">أحاديثه</th><th class="nc">شيوخه</th><th class="nc">تلاميذه</th></tr></thead><tbody id="nrows"></tbody></table>';
   out+='<div class="nfoot" id="ncnt"></div>';
@@ -2424,7 +2424,7 @@ function viewNarrList(){
     for(var i=0;i<RIJ.length;i++){
       var x=RIJ[i];
       if(x[23])continue;
-      if((x[20]||'').indexOf('محجوز')>=0||(x[20]||'').indexOf('مدمج')>=0)continue;       if((x[27]||'').indexOf('نص سند')>=0)continue;
+      if((x[20]||'').indexOf('محجوز')>=0||(x[20]||'').indexOf('مدمج')>=0)continue;       if((x[27]||'').indexOf('نص سند')>=0)continue;       if((x[27]||'').indexOf('مركّب')>=0)continue;
       if(cIdx(i)!==i)continue;
       var c=[cHad(i),cRelG(i,'d'),cRelG(i,'u')];
       if(F.sah&&!((x[5]||'').indexOf('صحابي')>=0))continue;
