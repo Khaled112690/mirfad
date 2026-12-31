@@ -2452,7 +2452,7 @@ function viewNarrList(){
       if(cMerged(i))bd+=(bd?' ':'')+'<span class="bdg gold">'+ar(cMem(i).length)+' صيغ</span>';
       if(nShared(RKEY[String(i)]))bd+=(bd?' ':'')+'<span class="bdg">اسم مشترك</span>';
       if(x[35]==='غير محسوم')bd+=(bd?' ':'')+'<span class="bdg amb">غير محسوم</span>';
-      else if(!x[25])bd+=(bd?' ':'')+'<span class="bdg muted">بلا ترجمة</span>';
+      else if(!x[25]&&!cMem(i).some(function(mm){return RIJ[mm]&&RIJ[mm][25]}))bd+=(bd?' ':'')+'<span class="bdg muted">بلا ترجمة</span>';
       function cell(v){return (v===null||v===0)?'<td class="nc"><span class="nz">—</span></td>':'<td class="nc">'+ar(v)+'</td>'}
       var forms=cForms(i);
       var fsub=(forms.length>1)?'<div class="nform">'+esc(forms.slice(1,4).join(' · '))+'</div>':'';
