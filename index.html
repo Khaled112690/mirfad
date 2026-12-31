@@ -1414,7 +1414,8 @@ function viewAdmin(){
       +'<div style="font-size:12px;color:#666;margin-bottom:8px">'+esc(url)+'</div>'
       +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'
       +["اسم مفرد مبهم","كنية مبهمة","مكرر — مدمج في اسم آخر","صيغة أخرى لنفس الراوي","مشهور وله ترجمة","نص سند وليس اسم راوٍ","ليس راويًا","الاسم مكتوب خطأً","الاسم ناقص","الكنية خطأ","النسبة أو اللقب خطأ","سنة الوفاة خطأ","سنة الوفاة غير محددة","الطبقة خطأ","الحكم (جرح وتعديل) خطأ","الحكم ناقص","الشيوخ خطأ","التلاميذ خطأ","الربط براوٍ آخر خطأ","ترجمة راوٍ آخر","مصدر الترجمة خطأ","صحابي أو تابعي خطأ","مدار الحديث خطأ"].map(function(t){return '<button type="button" class="qr" data-t="'+t+'" style="border:1px solid #c9b98a;background:#fff;color:#5a4a1a;border-radius:14px;padding:4px 10px;font-family:inherit;font-size:13px;cursor:pointer">'+t+'</button>'}).join('')+'</div>'
-      +'<textarea id="areason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب سبب الغلط: الاسم الصح إيه، وإيه الدليل"></textarea>'
+      '<input id="whoname" type="text" placeholder="اسمك (اختياري)" style="width:100%;margin-bottom:8px;font-family:inherit;font-size:14px;padding:7px 9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box" value="'+(localStorage.getItem('mrfad_who')||'')+'">'
+   +'<textarea id="areason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب سبب الغلط: الاسم الصح إيه، وإيه الدليل"></textarea>'
       +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
       +'<button id="acopy" class="rbtn">انسخ البلاغ</button>'
       +'<a id="asend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
@@ -1472,11 +1473,16 @@ function postReport(txt,el2){
     });
   return true;
 }
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='whoname'){try{localStorage.setItem('mrfad_who',e.target.value)}catch(err){}}
+},true);
 document.addEventListener('click',function(e){
   var a=e.target.closest?e.target.closest('a[href^="https://t.me/instinct_telegram_bot"]'):null;
   if(!a||!WORKER_URL)return;
   e.preventDefault();
   var txt='';try{txt=decodeURIComponent(a.href.split('text=')[1]||'')}catch(err){}
+  var who='';try{who=localStorage.getItem('mrfad_who')||''}catch(err){}
+  if(who)txt+='\nالمُبلِّغ: '+who;
   if(navigator.clipboard){try{navigator.clipboard.writeText(txt)}catch(err){}}
   postReport(txt,a);
 },true);
@@ -1491,6 +1497,7 @@ function reportPanel(i){
    +'<div style="font-size:12px;color:#666;margin-bottom:8px">'+esc(url)+'</div>'
    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'
    +["اسم مفرد مبهم","كنية مبهمة","مكرر — مدمج في اسم آخر","صيغة أخرى لنفس الراوي","مشهور وله ترجمة","نص سند وليس اسم راوٍ","ليس راويًا","الاسم مكتوب خطأً","الاسم ناقص","الكنية خطأ","النسبة أو اللقب خطأ","سنة الوفاة خطأ","سنة الوفاة غير محددة","الطبقة خطأ","الحكم (جرح وتعديل) خطأ","الحكم ناقص","الشيوخ خطأ","التلاميذ خطأ","الربط براوٍ آخر خطأ","ترجمة راوٍ آخر","مصدر الترجمة خطأ","صحابي أو تابعي خطأ","مدار الحديث خطأ"].map(function(t){return '<button type="button" class="qg" data-t="'+t+'" style="border:1px solid #c9b98a;background:#fff;color:#5a4a1a;border-radius:14px;padding:4px 10px;font-family:inherit;font-size:13px;cursor:pointer">'+t+'</button>'}).join('')+'</div>'
+   '<input id="whoname" type="text" placeholder="اسمك (اختياري)" style="width:100%;margin-bottom:8px;font-family:inherit;font-size:14px;padding:7px 9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box" value="'+(localStorage.getItem('mrfad_who')||'')+'">'
    +'<textarea id="greason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب التفصيل: الصواب وما الدليل"></textarea>'
    +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
    +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
@@ -1525,6 +1532,7 @@ function reportHadith(bk,h,label){
    +'<div style="font-size:12px;color:#666;margin-bottom:8px">'+esc(url)+'</div>'
    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'
    +TYPES.map(function(t){return '<button type="button" class="qg" data-t="'+t+'" style="border:1px solid #c9b98a;background:#fff;color:#5a4a1a;border-radius:14px;padding:4px 10px;font-family:inherit;font-size:13px;cursor:pointer">'+t+'</button>'}).join('')+'</div>'
+   '<input id="whoname" type="text" placeholder="اسمك (اختياري)" style="width:100%;margin-bottom:8px;font-family:inherit;font-size:14px;padding:7px 9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box" value="'+(localStorage.getItem('mrfad_who')||'')+'">'
    +'<textarea id="greason" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب التفصيل: الصواب وما الدليل"></textarea>'
    +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
    +'<a id="gsend" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
@@ -2760,7 +2768,8 @@ function narrPage(r,key,ri){
   out+='<div id="nrptp" style="display:none;background:#fff8e6;border:1px solid #e6d3a3;border-radius:10px;padding:12px;margin:10px 0">'
     +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'
     +["اسم مفرد مبهم","كنية مبهمة","مكرر — مدمج في اسم آخر","صيغة أخرى لنفس الراوي","مشهور وله ترجمة","نص سند وليس اسم راوٍ","ليس راويًا","الاسم مكتوب خطأً","الاسم ناقص","الكنية خطأ","النسبة أو اللقب خطأ","سنة الوفاة خطأ","سنة الوفاة غير محددة","الطبقة خطأ","الحكم (جرح وتعديل) خطأ","الحكم ناقص","الشيوخ خطأ","التلاميذ خطأ","الربط براوٍ آخر خطأ","ترجمة راوٍ آخر","مصدر الترجمة خطأ","صحابي أو تابعي خطأ","مدار الحديث خطأ"].map(function(t){return '<button type="button" class="qrt" data-t="'+t+'" style="border:1px solid #c9b98a;background:#fff;color:#5a4a1a;border-radius:14px;padding:4px 10px;font-family:inherit;font-size:13px;cursor:pointer">'+t+'</button>'}).join('')+'</div>'
-    +'<textarea id="nrptx" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب الغلط: إيه الصح، وإيه الدليل"></textarea>'
+    '<input id="whoname" type="text" placeholder="اسمك (اختياري)" style="width:100%;margin-bottom:8px;font-family:inherit;font-size:14px;padding:7px 9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box" value="'+(localStorage.getItem('mrfad_who')||'')+'">'
+   +'<textarea id="nrptx" rows="3" style="width:100%;font-family:inherit;font-size:15px;padding:8px;border:1px solid #ccc;border-radius:8px" placeholder="اكتب الغلط: إيه الصح، وإيه الدليل"></textarea>'
     +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
     +'<a id="nrps" class="rbtn" target="_blank" rel="noopener" href="#" style="display:inline-block;text-decoration:none;text-align:center">إرسال البلاغ</a>'
     +'<button id="nrpc" class="rbtn" style="background:#eee;color:#333">إلغاء</button></div>'
