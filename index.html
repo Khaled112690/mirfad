@@ -1328,13 +1328,13 @@ function viewAdmin(){
   var out='<div class="nwrap"><div class="ncard">';
   out+='<div class="npt">لوحة المدير — بلاغات الرواة</div>';
   out+='<div class="mnote" style="margin:-8px 0 12px">ابحث عن الراوي، دوس «بلّغ»، اكتب سبب الغلط، وابعت البلاغ على تليجرام.</div>';
-  out+='<div class="nsrow"><input id="aq" type="text" placeholder="ابحث باسم الراوي" autocomplete="off"></div>';
+  out+='<div class="nsrow"><input id="aq" type="text" placeholder="ابحث باسم الراوي" autocomplete="off"><select id="af" style="margin-inline-start:8px"><option value="all">الكل</option><option value="no">بلا ترجمة</option><option value="yes">لها ترجمة</option></select></div>';
   out+='<div id="apanel" style="display:none;background:#fff8e6;border:1px solid #e6d3a3;border-radius:10px;padding:12px;margin:10px 0"></div>';
   out+='<table class="ntab"><thead><tr><th class="nc">#</th><th>الراوي</th><th class="nc">أحاديثه</th><th class="nc">الترجمة</th><th class="nc">بلاغ</th></tr></thead><tbody id="arows"></tbody></table>';
   out+='<div id="afoot" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px;font-size:13px;color:#555"></div>';
   out+='</div></div>';
   render('',out);
-  var Q='',PG=0,PER=60;
+  var Q='',PG=0,PER=60,FL='all';
   function draw(){
     var items=[];
     for(var i=0;i<RIJ.length;i++){
@@ -1342,6 +1342,8 @@ function viewAdmin(){
       if((x[20]||'').indexOf('محجوز')>=0||(x[20]||'').indexOf('مدمج')>=0)continue;
       if((x[27]||'').indexOf('نص سند')>=0||(x[27]||'').indexOf('مركّب')>=0)continue;
       if(Q&&snorm(x[0]||'').indexOf(Q)<0)continue;
+      if(FL==='no'&&x[25])continue;
+      if(FL==='yes'&&!x[25])continue;
       items.push(i);
     }
     items.sort(function(a,b){return (RIJ[b][17]||0)-(RIJ[a][17]||0)});
@@ -1402,6 +1404,7 @@ function viewAdmin(){
     el('areason').focus();
   }
   el('aq').oninput=function(){Q=snorm(el('aq').value);PG=0;draw()};
+  el('af').onchange=function(){FL=el('af').value;PG=0;draw()};
   draw();
 }
 
