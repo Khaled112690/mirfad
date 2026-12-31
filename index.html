@@ -1512,14 +1512,31 @@ document.addEventListener('click',function(e){
 
 
 var ARD='٠١٢٣٤٥٦٧٨٩';
+var AW={'إحدى':1,'احدى':1,'واحدة':1,'اثنتين':2,'اثنين':2,'اثنتان':2,'ثلاث':3,'ثلاثة':3,'أربع':4,'أربعة':4,'خمس':5,'خمسة':5,'ست':6,'ستة':6,'سبع':7,'سبعة':7,'ثمان':8,'ثمانية':8,'تسع':9,'تسعة':9,'عشر':10,'عشرة':10,'عشرين':20,'ثلاثين':30,'أربعين':40,'اربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'ثمانين':80,'تسعين':90,'مئة':100,'مائة':100,'مئتين':200,'مائتين':200,'مئتان':200,'مأتين':200};
+function awNum(w){
+  if(!w)return 0;
+  if(AW[w]!==undefined)return AW[w];
+  var t=w;
+  ['و','ف','ب','ك','ل'].forEach(function(p){if(AW[t]===undefined&&t.charAt(0)===p)t=t.slice(1)});
+  if(AW[t]!==undefined)return AW[t];
+  if(t.slice(0,2)==='ال'&&AW[t.slice(2)]!==undefined)return AW[t.slice(2)];
+  if(t.slice(0,3)==='وال'&&AW[t.slice(3)]!==undefined)return AW[t.slice(3)];
+  return 0;
+}
 function gDeath(x){
   var t=String(x[7]||'');
   if(!t||t==='—')return 99999;
-  var num='';for(var i=0;i<t.length;i++){var k=ARD.indexOf(t[i]);if(k>=0)num+=k;else if(num)break;}
+  var cut=t.split(/وله|وكان|وعاش|وهو ابن|وله من/)[0];
+  var m=cut.match(/[0-9]+/);
+  if(m)return parseInt(m[0],10);
+  var num='';
+  for(var i=0;i<cut.length;i++){var k=ARD.indexOf(cut[i]);if(k>=0)num+=k;else if(num)break;}
   if(num)return parseInt(num,10);
-  var W={'عشر':10,'عشرين':20,'ثلاثين':30,'أربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'ثمانين':80,'تسعين':90,'مئة':100,'مائة':100,'مئتين':200,'مائتين':200};
-  var ws=t.replace(/[^ء-ي\s]/g,' ').split(/\s+/),s=0,got=false;
-  for(var j=0;j<ws.length;j++){if(W[ws[j]]!==undefined){s+=W[ws[j]];got=true}}
+  var ws=cut.replace(/[^\u0621-\u064A\s]/g,' ').split(/\s+/),s=0,got=false;
+  for(var j=0;j<ws.length;j++){
+    var v=awNum(ws[j]);
+    if(v){s+=v;got=true}
+  }
   return got?s:99999;
 }
 var GTB={'صحابي':0,'الأولى':1,'الثانية':2,'الثالثة':3,'الرابعة':4,'الخامسة':5,'السادسة':6,'السابعة':7,'الثامنة':8,'التاسعة':9,'العاشرة':10,'الحادية عشرة':11,'الثانية عشرة':12};
