@@ -2761,6 +2761,15 @@ function narrPage(r,key,ri){
       bt.onclick=function(ev){ev.preventDefault();openFor(lbl)};
       td.appendChild(bt);
     });
+    var rels=document.querySelectorAll('.ng a.nrow');
+    Array.prototype.forEach.call(rels,function(a){
+      var lbl=(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,50);
+      var bt=document.createElement('button');
+      bt.className='rbtn';bt.textContent='بلّغ';
+      bt.style.cssText='font-size:11px;padding:1px 8px;font-weight:400;margin:0 6px 6px';
+      bt.onclick=function(ev){ev.preventDefault();ev.stopPropagation();openFor('شيوخه وتلاميذه: '+lbl)};
+      a.parentNode.insertBefore(bt,a.nextSibling);
+    });
     el('nrps').href='https://t.me/instinct_telegram_bot?text='+encodeURIComponent(rep());
   })();
   var hm=el('hmore');
