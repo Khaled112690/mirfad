@@ -59,7 +59,38 @@ def audio_of(msg):
     return None, None
 
 
+OUTBOX = os.path.join(BASE, "outbox.json")
+
+
+def drain_outbox():
+    """Post queued messages to TARGET and mark them sent."""
+    try:
+        with open(OUTBOX, encoding="utf-8") as f:
+            items = json.load(f)
+    except Exception:
+        return 0
+    sent = 0
+    for it in items:
+        if it.get("sent"):
+            continue
+        r = call("sendMessage", chat_id=TARGET, text=it["text"], disable_web_page_preview="true")
+        if r.get("ok"):
+            it["sent"] = True
+            it["message_id"] = r["result"]["message_id"]
+            sent += 1
+            print("outbox posted:", it["text"][:50].replace("\n", " "))
+        else:
+            print("outbox failed:", r)
+            break
+        time.sleep(1.5)
+    if sent:
+        with open(OUTBOX, "w", encoding="utf-8") as f:
+            json.dump(items, f, ensure_ascii=False, indent=1)
+    return sent
+
+
 def main():
+    drain_outbox()
     s = load_state()
     res = call("getUpdates", offset=s["offset"], limit=100, timeout=0)
     if not res.get("ok"):
