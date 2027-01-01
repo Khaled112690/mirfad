@@ -1,4 +1,27 @@
 {
  "divider_sticker": "CAACAgQAAxkBFAZL7Gs39U4l7PakgTurt6FoZtNVqonaAAJ6BAACQr3bCxeKo_9DFG5fPQQ",
- "divider_note": "فاصل القناة: استيكر الخط. يُرسل عبر helper-bot action=sendSticker بين الأقسام."
+ "divider_note": "فاصل القناة: استيكر الخط. يُرسل عبر helper-bot action=sendSticker بين الأقسام.",
+ "index": {
+  "hub": 4,
+  "shuruh": 7,
+  "salasil": 8,
+  "khawatir": 9,
+  "shuruh_cats": {
+   "العقيدة": 375,
+   "الفقه": 418,
+   "أصول الفقه": 419,
+   "الحديث": 420,
+   "مصطلح الحديث": 421,
+   "علوم القرآن": 422,
+   "السيرة النبوية": 423,
+   "الزهد والرقائق": 424,
+   "أدب طلب العلم": 425
+  },
+  "maqalat_blog_hub": 475,
+  "maqalat_tg_hub": 517,
+  "blog_sections": 45,
+  "tg_sections": 41,
+  "blog_posts": 2346,
+  "tg_posts": 2493
+ }
 }
