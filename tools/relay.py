@@ -9,7 +9,16 @@ state/relay.json and is committed back by the workflow.
 """
 import json, os, sys, time, urllib.parse, urllib.request
 
-TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+def _token():
+    t = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if t:
+        return t.strip()
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".tg_token")
+    with open(here, encoding="utf-8") as f:
+        return f.read().strip()
+
+
+TOKEN = _token()
 TARGET = os.environ.get("TARGET_CHAT", "@turath_alsalaf")
 OWNER = os.environ.get("OWNER_CHAT", "8435987")
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "state")
