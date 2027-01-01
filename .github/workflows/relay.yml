@@ -1,0 +1,29 @@
+name: relay
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: relay
+  cancel-in-progress: false
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run relay
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TARGET_CHAT: ${{ vars.TARGET_CHAT || '@turath_alsalaf' }}
+        run: python3 tools/relay.py
+      - name: Commit state
+        run: |
+          git config user.name "mirfad-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state/relay.json state/inbox.jsonl 2>/dev/null || git add state/relay.json
+          if ! git diff --staged --quiet; then
+            git commit -m "relay: state $(date -u +%FT%TZ)"
+            git push
+          fi
