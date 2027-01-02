@@ -1,0 +1,440 @@
+{
+ "generated": "2027-01-02",
+ "count": 62,
+ "rows": [
+  {
+   "row": 9,
+   "full": "عائشة بنت أبي بكر الصديق أم المؤمنين",
+   "book": "tahdhib_kamal",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 71,
+   "full": "عبد الله بن عبد الله بن جبر",
+   "book": "jarh",
+   "hukm": "ثقة",
+   "wafat": ""
+  },
+  {
+   "row": 174,
+   "full": "فليح بن سليمان المدني",
+   "book": "tahdhib_kamal",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 327,
+   "full": "عبد الله بن عباس بن عبد المطلب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة سَبعينَ، وهُوَ بِالطَّائِفِ"
+  },
+  {
+   "row": 482,
+   "full": "منصور بن صفية",
+   "book": "tahdhib_tahdhib",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 484,
+   "full": "عائشة بنت أبي بكر الصديق",
+   "book": "thiqat",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 489,
+   "full": "أبو إسحاق الشيباني.",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 554,
+   "full": "إسماعيل بن علية",
+   "book": "thiqat",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 593,
+   "full": "عبد الله بن عباس بن عبد المطلب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة سَبعينَ، وهُوَ بِالطَّائِفِ"
+  },
+  {
+   "row": 597,
+   "full": "عبيد الله الخولاني",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 626,
+   "full": "عبد الله بن زيد بن عاصم",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 688,
+   "full": "أبو عثمان الخراساني",
+   "book": "tahdhib_kamal",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 690,
+   "full": "عبد الله بن عمر بن الخطاب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة ثَلاثٍ وسَبْعينَ"
+  },
+  {
+   "row": 699,
+   "full": "أيوب بن أبي تميمة السختياني",
+   "book": "jarh",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 730,
+   "full": "أيوب بن أبي تميمة السختياني",
+   "book": "jarh",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 875,
+   "full": "حسين بن الحسن",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 979,
+   "full": "أبو إسحاق الشيباني.",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 994,
+   "full": "أبو إسحاق الشيباني.",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 996,
+   "full": "زبيد اليامي",
+   "book": "jarh",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1014,
+   "full": "عبد الله بن عباس بن عبد المطلب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة سَبعينَ، وهُوَ بِالطَّائِفِ"
+  },
+  {
+   "row": 1037,
+   "full": "أبو عاصم النبيل",
+   "book": "siyar",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1109,
+   "full": "أحمد بن صالح",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1132,
+   "full": "أم الفضل",
+   "book": "tahdhib_tahdhib",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1170,
+   "full": "عبد الله بن عباس بن عبد المطلب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة سَبعينَ، وهُوَ بِالطَّائِفِ"
+  },
+  {
+   "row": 1266,
+   "full": "هشام الدستوائي",
+   "book": "jarh",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1327,
+   "full": "عبد الله بن ذكوان أبو الزناد",
+   "book": "jarh",
+   "hukm": "ثقة",
+   "wafat": ""
+  },
+  {
+   "row": 1352,
+   "full": "أبو بكر بن محمد بن عمرو بن حزم",
+   "book": "thiqat",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1518,
+   "full": "عائشة بنت أبي بكر الصديق",
+   "book": "thiqat",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1546,
+   "full": "عبدان بن عثمان",
+   "book": "tahdhib_tahdhib",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1582,
+   "full": "عبد القدوس بن الحجاج أبو المغيرة الخولاني",
+   "book": "jarh",
+   "hukm": "صدوق",
+   "wafat": ""
+  },
+  {
+   "row": 1595,
+   "full": "أبو سلمة بن عبد الرحمن بن عوف القرشي",
+   "book": "tahdhib_kamal",
+   "hukm": "ثقة",
+   "wafat": "سنة أربع ومئة (٢) ، وهو ابن ا"
+  },
+  {
+   "row": 1603,
+   "full": "ابن كثير",
+   "book": "tahdhib_tahdhib",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1660,
+   "full": "أبو الصديق الناجي",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1681,
+   "full": "عبد الله بن عباس بن عبد المطلب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة سَبعينَ، وهُوَ بِالطَّائِفِ"
+  },
+  {
+   "row": 1710,
+   "full": "عبد الرحمن بن أبي صعصعة",
+   "book": "tahdhib_tahdhib",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1740,
+   "full": "عبد الله بن عمر بن الخطاب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة ثَلاثٍ وسَبْعينَ"
+  },
+  {
+   "row": 1749,
+   "full": "عبد الله بن سالم",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1901,
+   "full": "عبد الله بن عباس بن عبد المطلب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة سَبعينَ، وهُوَ بِالطَّائِفِ"
+  },
+  {
+   "row": 1923,
+   "full": "أبو رجاء العطاردي",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1928,
+   "full": "طارق بن شهاب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1931,
+   "full": "عبد الله بن عمر بن الخطاب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة ثَلاثٍ وسَبْعينَ"
+  },
+  {
+   "row": 1953,
+   "full": "النفيلي",
+   "book": "tahdhib_tahdhib",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1967,
+   "full": "حيوة بن شريح",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 1984,
+   "full": "بكر بن عمرو",
+   "book": "tahdhib_kamal",
+   "hukm": "ثقة",
+   "wafat": ""
+  },
+  {
+   "row": 1989,
+   "full": "أحمد بن أبي شعيب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2010,
+   "full": "ابن أبزى",
+   "book": "tahdhib_tahdhib",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2012,
+   "full": "عمر بن محمد بن زيد بن عبد الله بن عمر",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2033,
+   "full": "عبد الله بن مسعود",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2035,
+   "full": "ابن إسحاق",
+   "book": "tahdhib_tahdhib",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2039,
+   "full": "علي بن أبي طالب",
+   "book": "tahdhib_kamal",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2047,
+   "full": "أحمد بن أبي داود أبو جعفر المنادي",
+   "book": "hidaya",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2048,
+   "full": "عاصم بن أبي النجود",
+   "book": "tahdhib_kamal",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2075,
+   "full": "يحيى الكندي",
+   "book": "tahdhib_kamal",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2102,
+   "full": "قراد أبو نوح",
+   "book": "tahdhib_tahdhib",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2115,
+   "full": "عبد الله بن يزيد الأنصاري",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2134,
+   "full": "إبراهيم بن عبد الرحمن بن عبد الله بن أبي ربيعة",
+   "book": "jarh",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2219,
+   "full": "عبد الله بن الزبير بن العوام",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2363,
+   "full": "عائشة بنت أبي بكر الصديق",
+   "book": "thiqat",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2372,
+   "full": "القاسم التميمي",
+   "book": "tahdhib_kamal",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2409,
+   "full": "عبد الله بن عباس بن عبد المطلب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة سَبعينَ، وهُوَ بِالطَّائِفِ"
+  },
+  {
+   "row": 2427,
+   "full": "عبد الرحمن بن يزيد بن جابر",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": ""
+  },
+  {
+   "row": 2450,
+   "full": "عبد الله بن عمر بن الخطاب",
+   "book": "tarikh_kabir",
+   "hukm": "",
+   "wafat": "سنة ثَلاثٍ وسَبْعينَ"
+  }
+ ]
+}
