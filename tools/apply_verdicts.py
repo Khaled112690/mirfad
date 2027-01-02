@@ -21,7 +21,7 @@ def main():
         ev=(v.get('evidence') or '').strip()
         if len(ev)<25: skipped.append((i,'thin evidence')); continue
         rank=(v.get('rank') or '').strip(); death=(v.get('death') or '').strip()
-        if ident==x[0] and not rank and not death: skipped.append((i,'no gain')); continue
+        if ident==x[0] and not rank and not death and not (v.get('source') or '').strip(): skipped.append((i,'no gain')); continue
         tab=(v.get('tabaqa') or '').strip()
         if tab and LAYER.search(tab) and not tab.startswith('من '): tab='من '+tab
         src='المكتبة الشاملة (shamela.ws) — ترجمة الراوي: '+(v.get('source') or '').strip()+' | '+ev
