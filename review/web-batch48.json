@@ -1,0 +1,56 @@
+{
+ "round": 48,
+ "date": "2027-01-02",
+ "reclassified": [
+  {
+   "row": 527,
+   "name": "را مولى ابن عباس",
+   "kind": "fragment"
+  },
+  {
+   "row": 949,
+   "name": "أختي حفصة",
+   "kind": "fragment"
+  },
+  {
+   "row": 1488,
+   "name": "ر بن الأسود العنسي",
+   "kind": "fragment"
+  },
+  {
+   "row": 2178,
+   "name": "ر مولى ابن عباس",
+   "kind": "fragment"
+  },
+  {
+   "row": 2928,
+   "name": "رايت مروان بن حكم جالسا في مسجد فاقبلت حتي",
+   "kind": "fragment"
+  },
+  {
+   "row": 2933,
+   "name": "عبدرحمن بن ابو بكر ا",
+   "kind": "fragment"
+  },
+  {
+   "row": 2935,
+   "name": "فحدثت هذا حديث عروه بن زبير",
+   "kind": "fragment"
+  },
+  {
+   "row": 2937,
+   "name": "فخرجت فوجدت محمد بن مسلمه فجيت به فشهد معي",
+   "kind": "fragment"
+  },
+  {
+   "row": 2034,
+   "name": "حفص",
+   "kind": "compound"
+  },
+  {
+   "row": 2196,
+   "name": "عمرو",
+   "kind": "compound"
+  }
+ ]
+}
